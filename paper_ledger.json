@@ -1,0 +1,14 @@
+{
+  "initial_capital": 100000.0,
+  "equity": 100000.0,
+  "risk_per_trade": 0.0075,
+  "max_open_positions": 6,
+  "pending_orders": {},
+  "open_positions": {},
+  "last_run_utc": "2026-12-15T14:46:37.616054+00:00",
+  "total_closed_trades": 0,
+  "last_ml_summary": {
+    "status": "insufficient_data",
+    "samples": 5
+  }
+}
