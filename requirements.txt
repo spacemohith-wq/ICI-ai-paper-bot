@@ -6,3 +6,4 @@ scikit-learn
 requests
 mplfinance
 matplotlib
+six
