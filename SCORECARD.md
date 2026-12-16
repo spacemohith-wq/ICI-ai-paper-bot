@@ -1,6 +1,6 @@
 # ICT + LightGBM Global Paper-Trading Scorecard (1H Execution + 4H/Daily HTF)
 
-**Last Updated (UTC):** `2026-12-16T13:42:56.201848+00:00`  
+**Last Updated (UTC):** `2026-12-16T22:08:31.915367+00:00`  
 **Virtual Account Balance:** `INR 100,000.00` (Started at `INR 100,000.00`)
 
 ---
