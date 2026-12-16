@@ -1,6 +1,6 @@
 # ICT + LightGBM Global Paper-Trading Scorecard
 
-**Last Updated (UTC):** `2026-12-16T12:51:56.173014+00:00`  
+**Last Updated (UTC):** `2026-12-16T13:03:43.975555+00:00`  
 **Virtual Account Balance:** `INR 100,000.00` (Started at `INR 100,000.00`)
 
 ---
@@ -16,7 +16,7 @@
 
 *Out-of-sample test across India, US, Crypto, and Forex (strict zero-lookahead):*
 
-- *AI Status:* `{'status': 'insufficient_data', 'samples': 5}`
+- *AI Status:* `{'status': 'insufficient_data', 'samples': 9}`
 
 ---
 
