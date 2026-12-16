@@ -5,10 +5,41 @@
   "max_open_positions": 6,
   "pending_orders": {},
   "open_positions": {},
-  "last_run_utc": "2026-12-16T13:03:43.975555+00:00",
+  "last_run_utc": "2026-12-16T13:11:47.866103+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
-    "status": "insufficient_data",
-    "samples": 9
+    "status": "trained",
+    "samples": 229,
+    "raw_historical_win_rate_pct": 51.53,
+    "oof_total_setups": 191,
+    "oof_baseline_win_rate_pct": 50.79,
+    "oof_passed_gate": 71,
+    "oof_filtered_win_rate_pct": 43.66,
+    "oof_by_market": {
+      "CRYPTO": {
+        "oof_setups": 105,
+        "baseline_wr_pct": 49.52,
+        "ai_approved": 40,
+        "ai_wr_pct": 42.5
+      },
+      "FOREX": {
+        "oof_setups": 51,
+        "baseline_wr_pct": 52.94,
+        "ai_approved": 19,
+        "ai_wr_pct": 47.37
+      },
+      "INDIA": {
+        "oof_setups": 8,
+        "baseline_wr_pct": 50.0,
+        "ai_approved": 3,
+        "ai_wr_pct": 66.67
+      },
+      "US": {
+        "oof_setups": 27,
+        "baseline_wr_pct": 51.85,
+        "ai_approved": 9,
+        "ai_wr_pct": 33.33
+      }
+    }
   }
 }
