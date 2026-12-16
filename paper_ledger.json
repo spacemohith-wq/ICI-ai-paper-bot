@@ -2,43 +2,43 @@
   "initial_capital": 100000.0,
   "equity": 100000.0,
   "risk_per_trade": 0.0075,
-  "max_open_positions": 6,
+  "max_open_positions": 8,
   "pending_orders": {},
   "open_positions": {},
-  "last_run_utc": "2026-12-16T13:11:47.866103+00:00",
+  "last_run_utc": "2026-12-16T13:42:56.201848+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 229,
-    "raw_historical_win_rate_pct": 51.53,
-    "oof_total_setups": 191,
-    "oof_baseline_win_rate_pct": 50.79,
-    "oof_passed_gate": 71,
-    "oof_filtered_win_rate_pct": 43.66,
+    "samples": 2762,
+    "active_threshold": 0.0,
+    "oof_total_setups": 2302,
+    "oof_baseline_win_rate_pct": 64.55,
+    "oof_passed_gate": 2302,
+    "oof_filtered_win_rate_pct": 64.55,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 105,
-        "baseline_wr_pct": 49.52,
-        "ai_approved": 40,
-        "ai_wr_pct": 42.5
+        "oof_setups": 1104,
+        "baseline_wr_pct": 64.58,
+        "ai_approved": 1104,
+        "ai_wr_pct": 64.58
       },
       "FOREX": {
-        "oof_setups": 51,
-        "baseline_wr_pct": 52.94,
-        "ai_approved": 19,
-        "ai_wr_pct": 47.37
+        "oof_setups": 661,
+        "baseline_wr_pct": 62.48,
+        "ai_approved": 661,
+        "ai_wr_pct": 62.48
       },
       "INDIA": {
-        "oof_setups": 8,
-        "baseline_wr_pct": 50.0,
-        "ai_approved": 3,
+        "oof_setups": 264,
+        "baseline_wr_pct": 66.67,
+        "ai_approved": 264,
         "ai_wr_pct": 66.67
       },
       "US": {
-        "oof_setups": 27,
-        "baseline_wr_pct": 51.85,
-        "ai_approved": 9,
-        "ai_wr_pct": 33.33
+        "oof_setups": 273,
+        "baseline_wr_pct": 67.4,
+        "ai_approved": 273,
+        "ai_wr_pct": 67.4
       }
     }
   }
