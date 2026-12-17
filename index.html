@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICT Pulse — Live Paper-Trading Dashboard | Y.MOHITH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>
+    // Apply saved theme synchronously before first paint (zero flash)
+    (function() {
+      try {
+        var t = localStorage.getItem("ict_pulse_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-outer: #050508;
+      --bg-frame: #09090D;
+      --bg-card: #131319;
+      --bg-card-hover: #191922;
+      --bg-pill: #1C1C24;
+      --bg-input: #0D0D12;
+      --border: #23232D;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text-primary: #F5F5F7;
+      --text-secondary: #8A8A98;
+      --text-muted: #5C5C6B;
+      --accent-purple: #8B6BFF;
+      --accent-purple-soft: rgba(139, 107, 255, 0.18);
+      --accent-lime: #C5F56B;
+      --accent-blue: #5AB4FF;
+      --accent-green: #4ADE80;
+      --accent-red: #F87171;
+      --accent-amber: #FBBF24;
+      --pill-active-bg: #FFFFFF;
+      --pill-active-text: #09090D;
+      --heat-0: #1C1C26;
+      --heat-1: #2D254D;
+      --heat-2: #4F3A9C;
+      --heat-3: #7D5DFF;
+      --heat-4: #B8A5FF;
+      --shadow-frame: 0 28px 80px rgba(0, 0, 0, 0.65);
+      --shadow-lift: 0 22px 46px rgba(0, 0, 0, 0.55);
+      --skeleton-base: #1A1A23;
+      --skeleton-shine: #272736;
+    }
+
+    [data-theme="light"] {
+      --bg-outer: #EFEFF5;
+      --bg-frame: #FFFFFF;
+      --bg-card: #F6F6FA;
+      --bg-card-hover: #EDEDF5;
+      --bg-pill: #ECECF3;
+      --bg-input: #FFFFFF;
+      --border: #E2E2EC;
+      --border-soft: rgba(9, 9, 13, 0.08);
+      --text-primary: #111118;
+      --text-secondary: #5B5B6E;
+      --text-muted: #88889A;
+      --accent-purple: #6F4DFF;
+      --accent-purple-soft: rgba(111, 77, 255, 0.12);
+      --accent-lime: #65A30D;
+      --accent-blue: #2563EB;
+      --accent-green: #16A34A;
+      --accent-red: #DC2626;
+      --accent-amber: #D97706;
+      --pill-active-bg: #111118;
+      --pill-active-text: #FFFFFF;
+      --heat-0: #E6E6F0;
+      --heat-1: #D4C9FF;
+      --heat-2: #AD96FF;
+      --heat-3: #8362FF;
+      --heat-4: #5C38EB;
+      --shadow-frame: 0 24px 70px rgba(20, 20, 40, 0.12);
+      --shadow-lift: 0 18px 38px rgba(20, 20, 40, 0.16);
+      --skeleton-base: #E7E7F1;
+      --skeleton-shine: #F4F4FA;
+    }
+
+    /* 11. Dark Mode Circular Wipe (View Transitions API) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: theme-wipe 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes theme-wipe {
+      from { clip-path: circle(0px at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+      to   { clip-path: circle(var(--wipe-r, 150vmax) at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(197, 245, 107, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(139, 107, 255, 0.2), transparent 40%),
+        var(--bg-outer);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 1240px;
+      background: var(--bg-frame);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px 28px 20px;
+      box-shadow: var(--shadow-frame);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(115deg, #F5F5F7 48%, #8B6BFF 52%);
+      box-shadow: 0 0 18px rgba(139, 107, 255, 0.42);
+      flex-shrink: 0;
+    }
+
+    /* 4. Tap Pill Glide (Nav & Range) */
+    .glide-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-pill);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .glide-track::-webkit-scrollbar { display: none; }
+
+    .glide-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--pill-active-bg);
+      transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1), width 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+      z-index: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .glide-track.subtle .glide-thumb {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .nav-pill, .range-pill {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 200ms ease;
+      white-space: nowrap;
+    }
+    .range-pill { padding: 6px 14px; font-size: 12px; }
+    .nav-pill:hover, .range-pill:hover { color: var(--text-primary); }
+    .nav-pill.active { color: var(--pill-active-text); font-weight: 600; }
+    .range-pill.active { color: var(--text-primary); font-weight: 600; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      flex-shrink: 0;
+    }
+    .live-dot.connected {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+    }
+    .live-dot.error { background: var(--accent-red); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--bg-card-hover); }
+
+    /* 15. Avatar Fan-Out */
+    .avatar-cluster {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .avatar-fan-item {
+      position: absolute;
+      right: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text-primary);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0) scale(0.75) rotate(0deg);
+      transition: transform 340ms cubic-bezier(0.34, 1.5, 0.64, 1), opacity 220ms ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .avatar-cluster.open .avatar-fan-item,
+    .avatar-cluster:hover .avatar-fan-item {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .avatar-cluster.open .avatar-fan-item:nth-child(1),
+    .avatar-cluster:hover .avatar-fan-item:nth-child(1) { transform: translateX(-34px) rotate(-6deg); transition-delay: 0ms; }
+    .avatar-cluster.open .avatar-fan-item:nth-child(2),
+    .avatar-cluster:hover .avatar-fan-item:nth-child(2) { transform: translateX(-64px) rotate(-3deg); transition-delay: 35ms; }
+    .avatar-cluster.open .avatar-fan-item:nth-child(3),
+    .avatar-cluster:hover .avatar-fan-item:nth-child(3) { transform: translateX(-94px) rotate(3deg); transition-delay: 70ms; }
+    .avatar-cluster.open .avatar-fan-item:nth-child(4),
+    .avatar-cluster:hover .avatar-fan-item:nth-child(4) { transform: translateX(-124px) rotate(6deg); transition-delay: 105ms; }
+
+    .avatar-main {
+      position: relative;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8B6BFF, #4E34B8);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 220ms cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+    .avatar-cluster:hover .avatar-main { transform: scale(1.06); }
+
+    /* Sync Banner (supports 20. Delete Collapse) */
+    .sync-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--accent-purple-soft);
+      border: 1px solid rgba(139, 107, 255, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-primary);
+      overflow: hidden;
+      transition: max-height 280ms ease, opacity 240ms ease, margin 280ms ease, padding 280ms ease, transform 240ms ease;
+    }
+    .sync-banner.visible { display: flex; }
+
+    /* Hero Greeting */
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .hero-title span { color: var(--text-secondary); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.95fr;
+      gap: 28px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+
+    .equity-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .equity-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    /* 12. Number Odometer */
+    .equity-value {
+      font-size: clamp(32px, 4.4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: baseline;
+      line-height: 1.1;
+    }
+
+    .odo-digit-wrap {
+      display: inline-block;
+      height: 1.12em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .odo-digit-reel {
+      display: flex;
+      flex-direction: column;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .odo-digit-reel span {
+      height: 1.12em;
+      line-height: 1.12em;
+      display: block;
+      text-align: center;
+    }
+    .odo-static {
+      display: inline-block;
+      line-height: 1.12em;
+    }
+
+    .equity-delta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+    .equity-delta.neg { color: var(--accent-red); }
+    .equity-delta.pos { color: var(--accent-green); }
+
+    .equity-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .equity-sub strong { color: var(--text-primary); font-weight: 500; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* 3. Magnetic Button & 6. Button to Progress */
+    .btn-white {
+      position: relative;
+      border: none;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      overflow: hidden;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, width 260ms ease, background-color 220ms ease;
+      min-height: 38px;
+      user-select: none;
+    }
+    .btn-white:active { transform: scale(0.96); }
+
+    .btn-progress {
+      min-width: 122px;
+    }
+    .btn-progress .btn-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-purple), #A78BFA);
+      transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      opacity: 0;
+      z-index: 0;
+    }
+    .btn-progress.loading .btn-fill { opacity: 1; }
+    .btn-progress.loading { color: #FFFFFF; }
+    .btn-progress.done { background: var(--accent-green); color: #09090D; }
+    .btn-progress .btn-label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-ghost:hover { background: var(--bg-card-hover); }
+
+    /* 18. Checkmark Draw SVG */
+    .check-svg {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .check-path {
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: draw-check 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes draw-check {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* 7. Origin Aware Menu */
+    .origin-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 196px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      transform: scale(0.84);
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 180ms ease;
+    }
+    .origin-menu.open {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .origin-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 150ms ease;
+    }
+    .origin-menu-item:hover { background: var(--bg-card-hover); }
+    .origin-menu-item span.muted { color: var(--text-muted); font-size: 11px; }
+
+    /* Right Performance Visual Bars */
+    .perf-bars-wrap { position: relative; padding-top: 8px; }
+    .perf-bars-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 0.7fr;
+      gap: 14px;
+      align-items: end;
+      position: relative;
+    }
+    .perf-divider-line {
+      position: absolute;
+      left: 0; right: 0; top: 46px;
+      border-top: 1px dashed var(--border);
+      pointer-events: none;
+    }
+    .avg-tag {
+      position: absolute;
+      right: 22%; top: 34px;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .perf-col {
+      border-left: 1px solid var(--border-soft);
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+    }
+    .perf-top-val {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 24px;
+    }
+    .perf-caption {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .perf-caption strong { color: var(--text-primary); font-weight: 600; }
+    .solid-bar {
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7C5CFF, #9D7BFF);
+      width: 100%;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+    }
+    .eq-bar {
+      flex: 1;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent-purple);
+      opacity: 0.92;
+    }
+    .eq-bars.muted .eq-bar { background: var(--text-muted); opacity: 0.45; }
+    .perf-footer-dates {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* 5. Skeleton Handoff */
+    .is-loading .skel-target {
+      color: transparent !important;
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: skel-shimmer 1.15s infinite linear;
+      border-radius: 10px;
+      user-select: none;
+    }
+    .is-loading .skel-target * { opacity: 0 !important; }
+    @keyframes skel-shimmer {
+      from { background-position: 200% 0; }
+      to   { background-position: -200% 0; }
+    }
+    .handoff-fade {
+      animation: handoff-in 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes handoff-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bento 3-Column Row & 9. Velocity Tilt */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card.tilt-active {
+      transition: transform 90ms linear, border-color 200ms ease;
+      border-color: rgba(139, 107, 255, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .card-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .chart-box { position: relative; flex: 1; min-height: 195px; }
+
+    /* Heatmap */
+    .heatmap-days {
+      display: grid;
+      grid-template-columns: 38px repeat(7, 1fr);
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .heatmap-rows { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .heatmap-row {
+      display: grid;
+      grid-template-columns: 38px repeat(7, 1fr);
+      gap: 5px;
+      align-items: center;
+    }
+    .heatmap-time { font-size: 10.5px; color: var(--text-muted); }
+    .heat-cell {
+      height: 24px;
+      border-radius: 6px;
+      background: var(--heat-0);
+      transition: transform 150ms ease;
+    }
+    .heat-cell:hover { transform: scale(1.08); }
+    .heat-l1 { background: var(--heat-1); }
+    .heat-l2 { background: var(--heat-2); }
+    .heat-l3 { background: var(--heat-3); }
+    .heat-l4 { background: var(--heat-4); }
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .heat-swatch { width: 11px; height: 11px; border-radius: 3px; }
+
+    /* 8. Search Expand */
+    .search-expand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      width: 32px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
+    }
+    .search-expand.open {
+      width: 170px;
+      border-color: var(--accent-purple);
+      background: var(--bg-input);
+    }
+    .search-expand-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .search-expand-input {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      width: 100%;
+      padding-right: 10px;
+      outline: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+    .search-expand.open .search-expand-input { opacity: 1; }
+
+    /* 17. Swipe Actions + 20. Delete Collapse + 10. Liquid Heart */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 242px;
+      padding-right: 2px;
+    }
+
+    .swipe-shell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      max-height: 76px;
+      transition: max-height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 240ms ease,
+                  margin 300ms ease,
+                  transform 240ms ease;
+    }
+    .swipe-shell.collapsing {
+      max-height: 0 !important;
+      opacity: 0;
+      margin-top: -8px;
+      transform: scale(0.95);
+    }
+
+    .swipe-actions-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+      background: var(--bg-pill);
+      border-radius: 14px;
+    }
+    .swipe-act-btn {
+      border: none;
+      padding: 0 13px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+    }
+    .swipe-act-btn.pin { background: var(--accent-purple); }
+    .swipe-act-btn.hide { background: #E11D48; }
+
+    .tx-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: auto 1.1fr 0.85fr 0.85fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      touch-action: pan-y;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    }
+    .tx-row.dragging-x { transition: none; }
+    .tx-row:hover { background: var(--bg-card-hover); }
+
+    /* 10. Liquid Heart Button */
+    .heart-btn {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      padding: 0;
+    }
+    .heart-btn svg {
+      width: 16px;
+      height: 16px;
+      overflow: visible;
+      transition: transform 260ms cubic-bezier(0.34, 1.8, 0.64, 1);
+    }
+    .heart-btn.liked svg { transform: scale(1.16); color: #F43F5E; }
+    .heart-liquid {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+      transform: translateY(20px);
+    }
+    .heart-btn.liked .heart-liquid { transform: translateY(0px); }
+    .heart-drop {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #F43F5E;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .heart-btn.burst .heart-drop { animation: heart-pop 460ms ease-out forwards; }
+    .heart-drop.d1 { --dx: -10px; --dy: -10px; }
+    .heart-drop.d2 { --dx: 10px; --dy: -10px; }
+    .heart-drop.d3 { --dx: 0px; --dy: -14px; }
+    @keyframes heart-pop {
+      0%   { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2); }
+    }
+
+    .tx-sym {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tx-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    .mkt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-pill);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      width: fit-content;
+    }
+    .mkt-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    .tx-amt {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .tx-amt.pos { color: var(--accent-green); }
+    .tx-amt.neg { color: var(--accent-red); }
+    .tx-amt.neutral { color: var(--accent-blue); }
+
+    /* Sub-Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: handoff-in 260ms ease; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* 19. Carousel Depth (Market Performance Strip in Analytics) */
+    .carousel-shell {
+      position: relative;
+      margin-bottom: 20px;
+      padding: 8px 0 12px;
+      overflow: hidden;
+    }
+    .carousel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 154px;
+      perspective: 900px;
+    }
+    .carousel-card {
+      position: absolute;
+      width: min(300px, 78%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, filter 320ms ease, border-color 240ms ease;
+      box-shadow: var(--shadow-lift);
+      user-select: none;
+    }
+    .carousel-card[data-pos="0"] {
+      transform: translateX(0) scale(1) translateZ(0);
+      opacity: 1;
+      z-index: 4;
+      border-color: rgba(139, 107, 255, 0.45);
+    }
+    .carousel-card[data-pos="-1"] {
+      transform: translateX(-62%) scale(0.84) rotateY(10deg);
+      opacity: 0.55;
+      z-index: 2;
+      filter: blur(0.4px);
+    }
+    .carousel-card[data-pos="1"] {
+      transform: translateX(62%) scale(0.84) rotateY(-10deg);
+      opacity: 0.55;
+      z-index: 2;
+      filter: blur(0.4px);
+    }
+    .carousel-card[data-pos="2"],
+    .carousel-card[data-pos="-2"] {
+      transform: translateX(0) scale(0.7);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: width 240ms ease, background-color 240ms ease;
+    }
+    .carousel-dot.active { width: 22px; background: var(--accent-purple); }
+
+    /* 14. Drag Lift Cards (Positions & Watchlist) */
+    .pos-card {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 180ms ease;
+      cursor: grab;
+    }
+    .pos-card.drag-lifted {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--accent-purple);
+      cursor: grabbing;
+      opacity: 0.92;
+      position: relative;
+      z-index: 20;
+    }
+    .pos-card.drag-over {
+      border-style: dashed;
+      border-color: var(--accent-lime);
+      transform: translateY(4px);
+    }
+    .pos-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .side-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .side-badge.long { background: rgba(74, 222, 128, 0.16); color: var(--accent-green); }
+    .side-badge.short { background: rgba(248, 113, 113, 0.16); color: var(--accent-red); }
+    .pos-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+    .pos-metrics span { display: block; color: var(--text-muted); font-size: 10.5px; margin-bottom: 2px; }
+
+    /* 1. Toggle Squash Switches */
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pref-row:last-of-type { border-bottom: none; }
+    .pref-meta strong { display: block; font-size: 13px; font-weight: 500; }
+    .pref-meta span { font-size: 11.5px; color: var(--text-muted); }
+
+    .squash-toggle {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 240ms ease, border-color 240ms ease;
+      flex-shrink: 0;
+    }
+    .squash-toggle[aria-checked="true"] {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+    }
+    .squash-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), width 160ms ease;
+    }
+    .squash-toggle:active .squash-knob { width: 26px; }
+    .squash-toggle[aria-checked="true"] .squash-knob { transform: translateX(20px); }
+    .squash-toggle[aria-checked="true"]:active .squash-knob { transform: translateX(14px); }
+
+    /* 2. Hold to Confirm Button */
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.08);
+      color: var(--accent-red);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 150ms ease;
+    }
+    .hold-btn:active { transform: scale(0.97); }
+    .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(248, 113, 113, 0.28);
+      pointer-events: none;
+    }
+    .hold-btn.holding .hold-fill {
+      width: 100%;
+      transition: width 1150ms linear;
+    }
+    .hold-btn span { position: relative; z-index: 1; }
+
+    /* Settings Inputs */
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent-purple); }
+
+    .empty-state {
+      color: var(--text-secondary);
+      font-size: 13px;
+      padding: 22px 10px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* 16. Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      pointer-events: none;
+      width: min(320px, calc(100vw - 32px));
+    }
+    .toast-item {
+      pointer-events: auto;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease, margin 260ms ease;
+      animation: toast-in 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .toast-stack:not(:hover) .toast-item:nth-child(2) {
+      transform: translateY(34px) scale(0.94);
+      opacity: 0.72;
+      margin-top: -36px;
+    }
+    .toast-stack:not(:hover) .toast-item:nth-child(3) {
+      transform: translateY(62px) scale(0.88);
+      opacity: 0.42;
+      margin-top: -38px;
+    }
+    .toast-stack:not(:hover) .toast-item:nth-child(n+4) {
+      opacity: 0;
+      pointer-events: none;
+      margin-top: -48px;
+    }
+    .toast-item.removing {
+      opacity: 0 !important;
+      transform: translateX(28px) scale(0.94) !important;
+    }
+    .toast-undo {
+      border: none;
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(16px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .credits-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-purple-soft);
+      border: 1px solid rgba(139, 107, 255, 0.35);
+      color: var(--text-primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    body.compact .card { padding: 15px; min-height: 255px; }
+    body.compact .app-frame { padding: 18px 20px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .cards-2col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .app-frame { padding: 16px; border-radius: 22px; }
+      .perf-bars-grid { grid-template-columns: 1fr; }
+      .perf-divider-line, .avg-tag { display: none; }
+      .perf-col { min-height: auto; border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 12px; }
+      .search-expand.open { width: 138px; }
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <div class="app-frame">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb"></div>
+        <span>ICT Pulse</span>
+      </div>
+
+      <!-- 4. Tap Pill Glide -->
+      <nav class="glide-track" id="navPills">
+        <div class="glide-thumb" id="navThumb"></div>
+        <button class="nav-pill active" data-view="dashboard">Dashboard</button>
+        <button class="nav-pill" data-view="analytics">Analytics</button>
+        <button class="nav-pill" data-view="positions">Positions</button>
+        <button class="nav-pill" data-view="trades">Transactions</button>
+        <button class="nav-pill" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="live-badge" id="liveBadge" title="Configure Live Data Source">
+          <span class="live-dot" id="liveDot"></span>
+          <!-- 13. Text Decode Target -->
+          <span id="liveBadgeText">CONNECTING...</span>
+        </button>
+
+        <!-- 11. Dark Mode Wipe Toggle -->
+        <button class="icon-btn magnetic" id="themeWipeBtn" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn magnetic" id="refreshBtn" title="Sync Live Bot Data Now">&#8635;</button>
+
+        <!-- 15. Avatar Fan-Out (4 Global Markets) -->
+        <div class="avatar-cluster" id="avatarCluster" title="Global Markets Coverage">
+          <div class="avatar-fan-item" style="border-color:#FBBF24;" data-mkt="INDIA" title="India NSE">IN</div>
+          <div class="avatar-fan-item" style="border-color:#5AB4FF;" data-mkt="US" title="US Equities">US</div>
+          <div class="avatar-fan-item" style="border-color:#A78BFA;" data-mkt="CRYPTO" title="Crypto 24/7">CR</div>
+          <div class="avatar-fan-item" style="border-color:#4ADE80;" data-mkt="FOREX" title="Forex 24/5">FX</div>
+          <div class="avatar-main" title="Created by Y.MOHITH">YM</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Sync Info Banner -->
+    <div class="sync-banner" id="syncBanner">
+      <span id="syncBannerText">Connecting to live bot data...</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-white" style="padding:6px 14px;font-size:12px;min-height:30px;" id="bannerSettingsBtn">Configure</button>
+        <button class="btn-ghost" style="padding:5px 11px;font-size:12px;" id="bannerDismissBtn">&times;</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view-section active" id="view-dashboard">
+      <div class="hero-header">
+        <h1 class="hero-title">Welcome back, <span id="heroDecodeName">Mohith</span></h1>
+        <!-- 4. Tap Pill Glide (Timeframe) -->
+        <div class="glide-track subtle" id="rangePills">
+          <div class="glide-thumb" id="rangeThumb"></div>
+          <button class="range-pill" data-range="week">Week</button>
+          <button class="range-pill" data-range="month">Month</button>
+          <button class="range-pill active" data-range="all">All</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div>
+          <div class="equity-label">Virtual Account Equity</div>
+          <div class="equity-value-row">
+            <!-- 12. Number Odometer + 5. Skeleton Handoff -->
+            <div class="equity-value skel-target" id="heroEquity">₹1,00,000.00</div>
+            <div class="equity-delta skel-target" id="heroDelta">+0.00%</div>
+          </div>
+          <div class="equity-sub" id="heroSub">
+            Initial Capital: <strong>₹1,00,000.00</strong> &middot; Active: <strong id="heroActiveCount">0 Open / 0 Pending</strong>
+          </div>
+          <div class="hero-actions">
+            <!-- 3. Magnetic + 6. Button to Progress + 18. Checkmark Draw -->
+            <button class="btn-white btn-progress magnetic" id="heroSyncBtn">
+              <span class="btn-fill" id="syncBtnFill"></span>
+              <span class="btn-label" id="syncBtnLabel">Sync Bot &#8593;</span>
+            </button>
+            <button class="btn-white magnetic" id="heroSourceBtn">Live Source &#8595;</button>
+            <!-- 7. Origin Aware Menu Trigger -->
+            <button class="icon-btn magnetic" id="originMenuTrigger" title="Quick Actions">&#8942;</button>
+          </div>
+        </div>
+
+        <div class="perf-bars-wrap">
+          <div class="perf-divider-line"></div>
+          <div class="avg-tag" id="avgTag">Walk-Forward</div>
+          <div class="perf-bars-grid">
+            <div class="perf-col">
+              <div class="perf-top-val skel-target" id="metricNetPnl">₹0.00</div>
+              <div>
+                <div class="perf-caption"><strong id="metricLiveWr">0.0%</strong> Live Win Rate</div>
+                <div class="solid-bar" id="solidBar"></div>
+              </div>
+            </div>
+
+            <div class="perf-col">
+              <div class="perf-top-val skel-target" id="metricAiSetups">0 Setups</div>
+              <div>
+                <div class="perf-caption"><strong id="metricAiWr">—</strong> AI OOF Win Rate</div>
+                <div class="eq-bars" id="purpleEqBars"></div>
+              </div>
+            </div>
+
+            <div class="perf-col">
+              <div class="perf-top-val skel-target" id="metricClosedCount">0 Closed</div>
+              <div>
+                <div class="perf-caption"><strong id="metricProfitFactor">—</strong> Profit Factor</div>
+                <div class="eq-bars muted" id="grayEqBars"></div>
+              </div>
+            </div>
+          </div>
+          <div class="perf-footer-dates">
+            <span id="footerStartLabel">Capital: ₹1,00,000</span>
+            <span id="footerLastRun">Last Bot Scan: Waiting...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Velocity Tilt Bento Cards -->
+      <div class="bento-grid">
+        <div class="card tilt-card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">&#9680;</span> Analytics</div>
+            <span style="font-size: 11.5px; color: var(--text-muted);" id="chartSubLabel">Equity Curve</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background: var(--accent-lime);"></i>Equity (INR)</span>
+            <span><i class="legend-dot" style="background: var(--text-muted);"></i>Initial Capital</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="equityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card tilt-card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">&#9788;</span> Activity by time</div>
+            <span style="font-size: 12px; color: var(--text-secondary);" id="heatmapCountLabel">UTC Sessions</span>
+          </div>
+          <div class="heatmap-days">
+            <span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="heatmap-rows" id="heatmapRows"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <span class="heat-swatch" style="background:var(--heat-0);"></span>
+            <span class="heat-swatch heat-l1"></span>
+            <span class="heat-swatch heat-l2"></span>
+            <span class="heat-swatch heat-l3"></span>
+            <span class="heat-swatch heat-l4"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="card tilt-card">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="card-icon">&#8645;</span>
+              <span id="recentCardTitle">Recent trades</span>
+            </div>
+            <!-- 8. Search Expand -->
+            <div class="search-expand" id="recentSearchWrap">
+              <button class="search-expand-btn" id="recentSearchBtn" aria-label="Search trades">&#9906;</button>
+              <input type="text" class="search-expand-input" id="recentSearch" placeholder="Symbol, market..." />
+            </div>
+          </div>
+          <div class="tx-list skel-target" id="recentTxList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANALYTICS (19. Carousel Depth + Tables) -->
+    <section class="view-section" id="view-analytics">
+      <div class="hero-header">
+        <h1 class="hero-title">Strategy <span>Analytics</span></h1>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="analyticsGateLabel">Gatekeeper: Loading...</span>
+      </div>
+
+      <!-- 19. Carousel Depth (Swipe or Click 4 Global Markets) -->
+      <div class="carousel-shell" id="marketCarousel">
+        <div class="carousel-stage" id="carouselStage"></div>
+        <div class="carousel-controls" id="carouselDots"></div>
+      </div>
+
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">2-Year Walk-Forward Backtest (by Market)</div>
+          </div>
+          <div class="table-wrap" id="mlMarketTableWrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Live Paper Performance (by Market)</div>
+          </div>
+          <div class="table-wrap" id="liveMarketTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: POSITIONS & WATCHLIST (14. Drag Lift) -->
+    <section class="view-section" id="view-positions">
+      <div class="hero-header">
+        <h1 class="hero-title">Live <span>Positions &amp; Limits</span></h1>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="posLimitQuota">Active Slots: 0 / 8</span>
+      </div>
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Open Positions (<span id="openPosCount">0</span>)</div>
+            <span style="font-size:11px;color:var(--text-muted);">Drag to prioritize</span>
+          </div>
+          <div id="openPositionsList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Pending Limit Orders (<span id="pendingOrdCount">0</span>)</div>
+            <span style="font-size:11px;color:var(--text-muted);">Drag to prioritize</span>
+          </div>
+          <div id="pendingOrdersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ALL CLOSED TRADES -->
+    <section class="view-section" id="view-trades">
+      <div class="hero-header">
+        <h1 class="hero-title">Closed <span>Transactions</span></h1>
+        <div class="search-expand open" id="fullSearchWrap" style="width:220px;">
+          <button class="search-expand-btn" id="fullSearchBtn" aria-label="Search transactions">&#9906;</button>
+          <input type="text" class="search-expand-input" id="fullTradesSearch" placeholder="Filter symbol, market..." />
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap" id="fullTradesTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS (1. Toggle Squash + 2. Hold to Confirm) -->
+    <section class="view-section" id="view-settings">
+      <div class="hero-header">
+        <h1 class="hero-title">Live Sync <span>Settings</span></h1>
+      </div>
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Real Bot Data Connector</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sourceMode">Active Data Source</label>
+            <select class="form-select" id="sourceMode">
+              <option value="firebase">Firebase Spark Real-Time (Cloud Firestore)</option>
+              <option value="auto">Auto Repo Sync (Same-Origin ./paper_ledger.json)</option>
+              <option value="github">GitHub Live Raw (Public Repo Feed)</option>
+            </select>
+          </div>
+
+          <div id="githubFields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="ghUser">GitHub Username</label>
+              <input class="form-input" id="ghUser" placeholder="e.g. spacemohith-wq" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ghRepo">Repository Name</label>
+              <input class="form-input" id="ghRepo" value="ICI-ai-paper-bot" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ghBranch">Branch</label>
+              <input class="form-input" id="ghBranch" value="main" />
+            </div>
+          </div>
+
+          <div id="firebaseFields">
+            <div class="form-group">
+              <label class="form-label" for="fbConfigInput">Firebase Web App Config (JSON)</label>
+              <textarea class="form-textarea" id="fbConfigInput"></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-white magnetic" id="saveSettingsBtn">Save &amp; Sync Live</button>
+            <!-- 2. Hold to Confirm -->
+            <button class="hold-btn" id="holdResetBtn" title="Press and hold 1.2s to reset local UI preferences">
+              <span class="hold-fill"></span>
+              <span id="holdResetLabel">Hold to Reset UI</span>
+            </button>
+          </div>
+          <p id="settingsStatus" style="margin-top: 12px; font-size: 12.5px; color: var(--text-secondary);"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Interface &amp; Preferences</div>
+          </div>
+
+          <!-- 1. Toggle Squash Controls -->
+          <div class="pref-row">
+            <div class="pref-meta">
+              <strong>Auto-Sync Polling</strong>
+              <span>Refresh fallback feeds every 60s</span>
+            </div>
+            <button class="squash-toggle" id="togAutoSync" role="switch" aria-checked="true">
+              <span class="squash-knob"></span>
+            </button>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-meta">
+              <strong>3D Velocity Tilt</strong>
+              <span>Subtle pointer perspective on Bento cards</span>
+            </div>
+            <button class="squash-toggle" id="togTilt" role="switch" aria-checked="true">
+              <span class="squash-knob"></span>
+            </button>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-meta">
+              <strong>Compact Density</strong>
+              <span>Tighter card padding on smaller screens</span>
+            </div>
+            <button class="squash-toggle" id="togCompact" role="switch" aria-checked="false">
+              <span class="squash-knob"></span>
+            </button>
+          </div>
+
+          <div style="margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 12px; color: var(--text-muted);">Firestore: <code>ict-paperbot</code></span>
+            <span class="credits-pill">Created by Y.MOHITH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Credits Footer -->
+    <footer class="app-footer">
+      <span id="footerSyncInfo">Live telemetry ready &middot; Cloud Firestore Real-Time</span>
+      <span class="credits-pill">Created by Y.MOHITH</span>
+    </footer>
+  </div>
+
+  <!-- 7. Origin Aware Menu -->
+  <div class="origin-menu" id="originMenu" role="menu">
+    <button class="origin-menu-item" data-act="sync">Force Live Sync <span class="muted">&#8635;</span></button>
+    <button class="origin-menu-item" data-act="csv">Export Trades CSV <span class="muted">.csv</span></button>
+    <button class="origin-menu-item" data-act="copy">Copy Dashboard URL <span class="muted">Link</span></button>
+    <button class="origin-menu-item" data-act="unhide">Restore Hidden Rows <span class="muted">Reset</span></button>
+    <button class="origin-menu-item" data-act="settings">Sync Settings <span class="muted">&rarr;</span></button>
+  </div>
+
+  <!-- 16. Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const DEFAULT_GITHUB_USER = "";
+    const DEFAULT_GITHUB_REPO = "ICI-ai-paper-bot";
+    const DEFAULT_GITHUB_BRANCH = "main";
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCqEe9c_xztEC9AyDl2ytTo7XE2Om-4kB0",
+      authDomain: "ict-paperbot.firebaseapp.com",
+      projectId: "ict-paperbot",
+      storageBucket: "ict-paperbot.firebasestorage.app",
+      messagingSenderId: "937427212747",
+      appId: "1:937427212747:web:b6b8d9dd462e838dd97e4e",
+      measurementId: "G-18533F09L7"
+    };
+
+    const STORAGE_KEY = "ict_pulse_live_sync_v4";
+    const PREFS_KEY = "ict_pulse_ui_prefs_v1";
+    const LIKES_KEY = "ict_pulse_liked_syms_v1";
+    const ORDER_KEY = "ict_pulse_card_order_v1";
+    const MARKET_COLORS = { INDIA: "#FBBF24", US: "#5AB4FF", CRYPTO: "#A78BFA", FOREX: "#4ADE80" };
+    const MARKETS = ["INDIA", "US", "CRYPTO", "FOREX"];
+
+    let state = {
+      ledger: {
+        initial_capital: 100000,
+        equity: 100000,
+        risk_per_trade: 0.0075,
+        max_open_positions: 8,
+        pending_orders: {},
+        open_positions: {},
+        last_run_utc: null,
+        total_closed_trades: 0,
+        last_ml_summary: {},
+      },
+      trades: [],
+      range: "all",
+      sourceLabel: "CONNECTING...",
+      carouselIdx: 0,
+      hiddenRowIds: new Set(),
+      firstLoadDone: false,
+      lastRenderedEquityStr: "",
+    };
+
+    let prefs = loadPrefs();
+    let likedSymbols = loadLikes();
+    let customOrder = loadCardOrder();
+    let equityChart = null;
+    let firestoreUnsub = null;
+    let pollTimer = null;
+
+    // -------------------------------------------------------------------------
+    // Storage Helpers
+    // -------------------------------------------------------------------------
+    function loadPrefs() {
+      try {
+        return Object.assign({ autoSync: true, tilt: true, compact: false }, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
+      } catch (_) { return { autoSync: true, tilt: true, compact: false }; }
+    }
+    function savePrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
+
+    function loadLikes() {
+      try { return new Set(JSON.parse(localStorage.getItem(LIKES_KEY) || "[]")); }
+      catch (_) { return new Set(); }
+    }
+    function saveLikes() { localStorage.setItem(LIKES_KEY, JSON.stringify([...likedSymbols])); }
+
+    function loadCardOrder() {
+      try { return JSON.parse(localStorage.getItem(ORDER_KEY) || "[]"); }
+      catch (_) { return []; }
+    }
+    function saveCardOrder(arr) {
+      customOrder = arr;
+      localStorage.setItem(ORDER_KEY, JSON.stringify(arr));
+    }
+
+    function loadSettings() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+      let detectedUser = DEFAULT_GITHUB_USER;
+      if (!detectedUser && window.location.hostname.endsWith(".github.io")) {
+        detectedUser = window.location.hostname.replace(".github.io", "");
+      }
+      return {
+        mode: saved.mode || "firebase",
+        ghUser: saved.ghUser || detectedUser || "",
+        ghRepo: saved.ghRepo || DEFAULT_GITHUB_REPO,
+        ghBranch: saved.ghBranch || DEFAULT_GITHUB_BRANCH,
+        fbConfig: saved.fbConfig || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2),
+      };
+    }
+    function saveSettings(cfg) { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); }
+
+    // -------------------------------------------------------------------------
+    // Formatters
+    // -------------------------------------------------------------------------
+    function fmtINR(val, signed = false) {
+      const num = Number(val || 0);
+      const absStr = Math.abs(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (signed) return `${num >= 0 ? "+" : "-"}₹${absStr}`;
+      return `${num < 0 ? "-" : ""}₹${absStr}`;
+    }
+    function fmtPrice(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "—";
+      if (Math.abs(n) >= 1000) return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      if (Math.abs(n) >= 10) return n.toFixed(2);
+      return n.toFixed(4);
+    }
+    function fmtTime(iso) {
+      if (!iso) return "Awaiting first scan";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+    function checkSVG() {
+      return `<svg class="check-svg" viewBox="0 0 24 24"><path class="check-path" d="M5 13l4 4L19 7"/></svg>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 16. Toast Stack
+    // -------------------------------------------------------------------------
+    function pushToast(message, opts = {}) {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      const left = document.createElement("div");
+      left.style.cssText = "display:flex;align-items:center;gap:8px;";
+      left.innerHTML = (opts.check ? `<span style="color:var(--accent-green);display:inline-flex;">${checkSVG()}</span>` : "") + `<span>${message}</span>`;
+      el.appendChild(left);
+
+      if (opts.onUndo) {
+        const btn = document.createElement("button");
+        btn.className = "toast-undo";
+        btn.textContent = "Undo";
+        btn.addEventListener("click", () => {
+          opts.onUndo();
+          dismissToast(el);
+        });
+        el.appendChild(btn);
+      }
+
+      stack.prepend(el);
+      const timer = setTimeout(() => dismissToast(el), opts.duration || 3600);
+      el.addEventListener("click", (e) => {
+        if (e.target.closest(".toast-undo")) return;
+        clearTimeout(timer);
+        dismissToast(el);
+      });
+    }
+    function dismissToast(el) {
+      if (!el || el.classList.contains("removing")) return;
+      el.classList.add("removing");
+      setTimeout(() => el.remove(), 250);
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. Number Odometer
+    // -------------------------------------------------------------------------
+    function renderOdometer(el, formattedStr) {
+      if (state.lastRenderedEquityStr === formattedStr && el.querySelector(".odo-digit-reel")) return;
+      state.lastRenderedEquityStr = formattedStr;
+
+      el.innerHTML = "";
+      [...formattedStr].forEach((ch, idx) => {
+        if (/\d/.test(ch)) {
+          const wrap = document.createElement("span");
+          wrap.className = "odo-digit-wrap";
+          const reel = document.createElement("span");
+          reel.className = "odo-digit-reel";
+          for (let d = 0; d <= 9; d++) {
+            const s = document.createElement("span");
+            s.textContent = String(d);
+            reel.appendChild(s);
+          }
+          // Start slightly offset for clean roll-in
+          const target = Number(ch);
+          const startDigit = (target + 7) % 10;
+          reel.style.transform = `translateY(${-startDigit * 1.12}em)`;
+          wrap.appendChild(reel);
+          el.appendChild(wrap);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              reel.style.transitionDelay = `${idx * 22}ms`;
+              reel.style.transform = `translateY(${-target * 1.12}em)`;
+            });
+          });
+        } else {
+          const st = document.createElement("span");
+          st.className = "odo-static";
+          st.textContent = ch;
+          el.appendChild(st);
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 13. Text Decode
+    // -------------------------------------------------------------------------
+    const DECODE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·";
+    function textDecode(el, targetText) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = targetText;
+        return;
+      }
+      if (el._decodeFrame) cancelAnimationFrame(el._decodeFrame);
+      let iter = 0;
+      const len = targetText.length;
+      function step() {
+        let out = "";
+        for (let i = 0; i < len; i++) {
+          if (targetText[i] === " ") { out += " "; continue; }
+          out += i < iter ? targetText[i] : DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+        }
+        el.textContent = out;
+        iter += 0.65;
+        if (iter < len) el._decodeFrame = requestAnimationFrame(step);
+        else el.textContent = targetText;
+      }
+      el._decodeFrame = requestAnimationFrame(step);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Tap Pill Glide
+    // -------------------------------------------------------------------------
+    function moveGlideThumb(trackEl, thumbEl, activeBtn) {
+      if (!trackEl || !thumbEl || !activeBtn) return;
+      const left = activeBtn.offsetLeft;
+      const width = activeBtn.offsetWidth;
+      thumbEl.style.width = `${width}px`;
+      thumbEl.style.transform = `translateX(${left - 4}px)`;
+    }
+
+    function syncAllGliders() {
+      const navTrack = document.getElementById("navPills");
+      const navActive = navTrack.querySelector(".nav-pill.active");
+      moveGlideThumb(navTrack, document.getElementById("navThumb"), navActive);
+
+      const rangeTrack = document.getElementById("rangePills");
+      const rangeActive = rangeTrack.querySelector(".range-pill.active");
+      moveGlideThumb(rangeTrack, document.getElementById("rangeThumb"), rangeActive);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. Dark Mode Wipe (View Transitions API)
+    // -------------------------------------------------------------------------
+    function updateThemeIcon() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      document.getElementById("themeIcon").innerHTML = isLight
+        ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
+        : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+    }
+
+    function toggleThemeWithWipe(e) {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const apply = () => {
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("ict_pulse_theme", next);
+        updateThemeIcon();
+        renderEquityChart(getFilteredTrades(), Number(state.ledger.initial_capital || 100000), Number(state.ledger.equity || 100000));
+      };
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduced) {
+        apply();
+        return;
+      }
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      document.documentElement.style.setProperty("--wipe-x", `${x}px`);
+      document.documentElement.style.setProperty("--wipe-y", `${y}px`);
+      document.documentElement.style.setProperty("--wipe-r", `${maxR}px`);
+      document.startViewTransition(apply);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Magnetic Buttons & 9. Velocity Tilt
+    // -------------------------------------------------------------------------
+    function initMagneticAndTilt() {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+
+      document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("pointermove", (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.transform = "";
+        });
+      });
+
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        let lastX = 0, lastY = 0;
+        card.addEventListener("pointerenter", (e) => {
+          lastX = e.clientX; lastY = e.clientY;
+          if (prefs.tilt) card.classList.add("tilt-active");
+        });
+        card.addEventListener("pointermove", (e) => {
+          if (!prefs.tilt) return;
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          const vx = Math.max(-18, Math.min(18, e.clientX - lastX));
+          const vy = Math.max(-18, Math.min(18, e.clientY - lastY));
+          lastX = e.clientX; lastY = e.clientY;
+          const rx = Math.max(-4.5, Math.min(4.5, -py * 5 - vy * 0.08));
+          const ry = Math.max(-4.5, Math.min(4.5, px * 5 + vx * 0.08));
+          card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.classList.remove("tilt-active");
+          card.style.transform = "";
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Button to Progress + 18. Checkmark Draw
+    // -------------------------------------------------------------------------
+    async function runProgressSync() {
+      const btn = document.getElementById("heroSyncBtn");
+      const fill = document.getElementById("syncBtnFill");
+      const lbl = document.getElementById("syncBtnLabel");
+      if (btn.classList.contains("loading")) return;
+
+      btn.classList.remove("done");
+      btn.classList.add("loading");
+      fill.style.width = "18%";
+      lbl.textContent = "Syncing...";
+
+      setTimeout(() => { fill.style.width = "64%"; }, 140);
+      await connectLiveSource();
+      fill.style.width = "100%";
+
+      setTimeout(() => {
+        btn.classList.remove("loading");
+        btn.classList.add("done");
+        lbl.innerHTML = `${checkSVG()} Synced`;
+        pushToast("Live bot telemetry synced", { check: true });
+        setTimeout(() => {
+          btn.classList.remove("done");
+          fill.style.width = "0%";
+          lbl.innerHTML = "Sync Bot &#8593;";
+        }, 1250);
+      }, 280);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. Origin Aware Menu
+    // -------------------------------------------------------------------------
+    function toggleOriginMenu(triggerEl) {
+      const menu = document.getElementById("originMenu");
+      if (menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        return;
+      }
+      const r = triggerEl.getBoundingClientRect();
+      const menuW = 204;
+      const left = Math.min(window.innerWidth - menuW - 12, Math.max(12, r.left));
+      const openAbove = window.innerHeight - r.bottom < 220;
+      const top = openAbove ? Math.max(12, r.top - 210) : r.bottom + 8;
+
+      const ox = Math.max(10, Math.min(menuW - 10, (r.left + r.width / 2) - left));
+      const oy = openAbove ? "100%" : "0%";
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      menu.style.transformOrigin = `${ox}px ${oy}`;
+      menu.classList.add("open");
+    }
+
+    // -------------------------------------------------------------------------
+    // 19. Carousel Depth (Market Performance)
+    // -------------------------------------------------------------------------
+    function renderMarketCarousel(ml, allTrades) {
+      const stage = document.getElementById("carouselStage");
+      const dots = document.getElementById("carouselDots");
+      const byMkt = ml.oof_by_market || {};
+
+      const cardsData = MARKETS.map((m) => {
+        const mInfo = byMkt[m] || {};
+        const live = allTrades.filter((t) => t.market === m);
+        const livePnl = live.reduce((s, t) => s + Number(t.net_pnl || 0), 0);
+        return {
+          market: m,
+          color: MARKET_COLORS[m],
+          setups: mInfo.oof_setups ?? 0,
+          aiWr: mInfo.ai_wr_pct != null ? `${mInfo.ai_wr_pct}%` : (mInfo.baseline_wr_pct != null ? `${mInfo.baseline_wr_pct}%` : "—"),
+          liveCount: live.length,
+          livePnl,
+        };
+      });
+
+      stage.innerHTML = "";
+      dots.innerHTML = "";
+      cardsData.forEach((item, idx) => {
+        let rel = idx - state.carouselIdx;
+        if (rel > 2) rel -= cardsData.length;
+        if (rel < -2) rel += cardsData.length;
+
+        const card = document.createElement("div");
+        card.className = "carousel-card";
+        card.dataset.pos = String(rel);
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span class="mkt-pill"><span class="mkt-dot" style="background:${item.color};"></span><strong>${item.market}</strong></span>
+            <span style="font-size:11.5px;color:var(--text-muted);">${item.setups} OOF Setups</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px;">AI Gate Win Rate</div>
+              <div style="font-size:26px;font-weight:600;color:var(--accent-lime);">${item.aiWr}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px;">Live (${item.liveCount})</div>
+              <div style="font-size:14px;font-weight:600;color:${item.livePnl >= 0 ? "var(--accent-green)" : "var(--accent-red)"};">${fmtINR(item.livePnl, true)}</div>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.carouselIdx = idx;
+          renderMarketCarousel(ml, allTrades);
+        });
+        stage.appendChild(card);
+
+        const dot = document.createElement("button");
+        dot.className = "carousel-dot" + (idx === state.carouselIdx ? " active" : "");
+        dot.setAttribute("aria-label", item.market);
+        dot.addEventListener("click", () => {
+          state.carouselIdx = idx;
+          renderMarketCarousel(ml, allTrades);
+        });
+        dots.appendChild(dot);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Core Dashboard Rendering
+    // -------------------------------------------------------------------------
+    function initEqualizerBars() {
+      const pWrap = document.getElementById("purpleEqBars");
+      const gWrap = document.getElementById("grayEqBars");
+      pWrap.innerHTML = "";
+      gWrap.innerHTML = "";
+      for (let i = 0; i < 18; i++) { const d = document.createElement("div"); d.className = "eq-bar"; pWrap.appendChild(d); }
+      for (let i = 0; i < 9; i++)  { const d = document.createElement("div"); d.className = "eq-bar"; gWrap.appendChild(d); }
+    }
+
+    function parseCSV(text) {
+      if (!text || !text.trim()) return [];
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map((h) => h.trim());
+      const numCols = new Set(["direction","entry_price","stop_loss","tp1_price","tp2_price","qty","gross_pnl","fees","net_pnl","r_multiple","equity_after"]);
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",");
+        if (cols.length < headers.length) continue;
+        const row = {};
+        headers.forEach((h, idx) => {
+          const val = (cols[idx] || "").trim();
+          row[h] = numCols.has(h) ? parseFloat(val) || 0 : val;
+        });
+        out.push(row);
+      }
+      return out;
+    }
+
+    function setLiveStatus(status, label, bannerMsg = "") {
+      const dot = document.getElementById("liveDot");
+      const text = document.getElementById("liveBadgeText");
+      const banner = document.getElementById("syncBanner");
+      const bannerText = document.getElementById("syncBannerText");
+
+      dot.className = "live-dot" + (status === "ok" ? " connected" : status === "err" ? " error" : "");
+      if (state.sourceLabel !== label) textDecode(text, label);
+      state.sourceLabel = label;
+
+      if (bannerMsg) {
+        bannerText.textContent = bannerMsg;
+        banner.style.maxHeight = "";
+        banner.style.opacity = "";
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function getFilteredTrades() {
+      const now = Date.now();
+      const trades = state.trades || [];
+      if (state.range === "week") return trades.filter((t) => now - new Date(t.exit_time || t.entry_time).getTime() <= 7 * 86400000);
+      if (state.range === "month") return trades.filter((t) => now - new Date(t.exit_time || t.entry_time).getTime() <= 30 * 86400000);
+      return trades;
+    }
+
+    function completeSkeletonHandoff() {
+      if (document.body.classList.contains("is-loading")) {
+        document.body.classList.remove("is-loading");
+        document.querySelectorAll(".skel-target").forEach((el) => {
+          el.classList.remove("handoff-fade");
+          void el.offsetWidth;
+          el.classList.add("handoff-fade");
+        });
+      }
+    }
+
+    function renderAll() {
+      const ledger = state.ledger || {};
+      const trades = getFilteredTrades();
+      const allTrades = state.trades || [];
+      const initCap = Number(ledger.initial_capital || 100000);
+      const equity = Number(ledger.equity || initCap);
+      const netPnl = equity - initCap;
+      const pct = initCap ? (netPnl / initCap) * 100 : 0;
+
+      const openEntries = Object.entries(ledger.open_positions || {});
+      const pendingEntries = Object.entries(ledger.pending_orders || {});
+
+      renderOdometer(document.getElementById("heroEquity"), fmtINR(equity));
+      const deltaEl = document.getElementById("heroDelta");
+      deltaEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+      deltaEl.className = "equity-delta skel-target " + (pct > 0 ? "pos" : pct < 0 ? "neg" : "");
+      document.getElementById("heroActiveCount").textContent = `${openEntries.length} Open / ${pendingEntries.length} Pending`;
+
+      const wins = trades.filter((t) => Number(t.net_pnl) > 0);
+      const losses = trades.filter((t) => Number(t.net_pnl) < 0);
+      const liveWr = trades.length ? (wins.length / trades.length) * 100 : 0;
+      const gp = wins.reduce((s, t) => s + Number(t.net_pnl || 0), 0);
+      const gl = Math.abs(losses.reduce((s, t) => s + Number(t.net_pnl || 0), 0));
+      const pf = gl > 0 ? (gp / gl).toFixed(2) : (gp > 0 ? "Inf" : "—");
+
+      const ml = ledger.last_ml_summary || {};
+      const aiSamples = ml.samples || 0;
+      const aiWr = ml.oof_filtered_win_rate_pct != null ? `${ml.oof_filtered_win_rate_pct}%` : "—";
+
+      document.getElementById("metricNetPnl").textContent = fmtINR(netPnl, true);
+      document.getElementById("metricLiveWr").textContent = trades.length ? `${liveWr.toFixed(1)}%` : "0.0%";
+      document.getElementById("metricAiSetups").textContent = `${aiSamples} Setups`;
+      document.getElementById("metricAiWr").textContent = aiWr;
+      document.getElementById("metricClosedCount").textContent = `${allTrades.length} Closed`;
+      document.getElementById("metricProfitFactor").textContent = pf;
+      document.getElementById("footerStartLabel").textContent = `Capital: ${fmtINR(initCap)}`;
+      document.getElementById("footerLastRun").textContent = `Last Bot Scan: ${fmtTime(ledger.last_run_utc)}`;
+      document.getElementById("footerSyncInfo").textContent = `Source: ${state.sourceLabel} · Last Scan: ${fmtTime(ledger.last_run_utc)}`;
+
+      renderEquityChart(trades, initCap, equity);
+      renderHeatmap(allTrades);
+      renderRecentList(trades, openEntries, pendingEntries);
+      renderMarketCarousel(ml, allTrades);
+      renderAnalyticsTables(ml, allTrades);
+      renderPositionsView(openEntries, pendingEntries, ledger.max_open_positions || 8);
+      renderFullTradesTable(allTrades);
+    }
+
+    function renderEquityChart(trades, initCap, currentEquity) {
+      const ctx = document.getElementById("equityChart").getContext("2d");
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      let labels = [], eqData = [], baseData = [];
+
+      if (trades.length > 0) {
+        labels.push("Start"); eqData.push(initCap); baseData.push(initCap);
+        trades.forEach((t, idx) => {
+          const d = new Date(t.exit_time || t.entry_time);
+          labels.push(Number.isNaN(d.getTime()) ? `#${idx + 1}` : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }));
+          eqData.push(Number(t.equity_after || currentEquity));
+          baseData.push(initCap);
+        });
+        document.getElementById("chartSubLabel").textContent = `${trades.length} Closed Trades`;
+      } else {
+        labels = ["Start", "Live"]; eqData = [initCap, currentEquity]; baseData = [initCap, initCap];
+        document.getElementById("chartSubLabel").textContent = "Awaiting First Close";
+      }
+
+      const lineColor = isLight ? "#65A30D" : "#C5F56B";
+      const gridColor = isLight ? "rgba(17,17,24,0.06)" : "rgba(255,255,255,0.04)";
+      const tickColor = isLight ? "#707082" : "#6E6E7E";
+
+      if (equityChart) equityChart.destroy();
+      equityChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Virtual Equity",
+              data: eqData,
+              borderColor: lineColor,
+              backgroundColor: isLight ? "rgba(101,163,13,0.1)" : "rgba(197,245,107,0.08)",
+              borderWidth: 2.2,
+              tension: 0.42,
+              fill: true,
+              pointRadius: trades.length > 12 ? 0 : 3,
+              pointHoverRadius: 5,
+              pointBackgroundColor: lineColor,
+            },
+            {
+              label: "Initial Capital",
+              data: baseData,
+              borderColor: tickColor,
+              borderDash: [5, 5],
+              borderWidth: 1.4,
+              tension: 0,
+              fill: false,
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: isLight ? "#111118" : "#1D1D26",
+              borderColor: "#323242",
+              borderWidth: 1,
+              titleColor: "#F5F5F7",
+              bodyColor: "#C5F56B",
+              callbacks: { label: (c) => `${c.dataset.label}: ${fmtINR(c.parsed.y)}` },
+            },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 }, maxTicksLimit: 6 } },
+            y: {
+              grid: { color: gridColor },
+              ticks: { color: tickColor, font: { size: 10 }, callback: (v) => "₹" + Number(v).toLocaleString("en-IN") },
+            },
+          },
+        },
+      });
+    }
+
+    function renderHeatmap(trades) {
+      const slots = ["00-04", "04-08", "08-12", "12-16", "16-20", "20-24"];
+      const grid = Array.from({ length: 6 }, () => Array(7).fill(0));
+      let maxVal = 0;
+
+      trades.forEach((t) => {
+        const d = new Date(t.entry_time || t.exit_time);
+        if (Number.isNaN(d.getTime())) return;
+        const dayIdx = (d.getUTCDay() + 6) % 7;
+        const slotIdx = Math.min(5, Math.floor(d.getUTCHours() / 4));
+        grid[slotIdx][dayIdx] += 1;
+        if (grid[slotIdx][dayIdx] > maxVal) maxVal = grid[slotIdx][dayIdx];
+      });
+
+      const container = document.getElementById("heatmapRows");
+      container.innerHTML = "";
+      slots.forEach((label, rIdx) => {
+        const row = document.createElement("div");
+        row.className = "heatmap-row";
+        const lbl = document.createElement("div");
+        lbl.className = "heatmap-time";
+        lbl.textContent = label;
+        row.appendChild(lbl);
+
+        for (let c = 0; c < 7; c++) {
+          const val = grid[rIdx][c];
+          const cell = document.createElement("div");
+          let cls = "heat-cell";
+          if (maxVal > 0 && val > 0) {
+            const ratio = val / maxVal;
+            if (ratio >= 0.75) cls += " heat-l4";
+            else if (ratio >= 0.5) cls += " heat-l3";
+            else if (ratio >= 0.25) cls += " heat-l2";
+            else cls += " heat-l1";
+          }
+          cell.className = cls;
+          cell.title = `${val} trade(s) during ${label} UTC`;
+          row.appendChild(cell);
+        }
+        container.appendChild(row);
+      });
+      document.getElementById("heatmapCountLabel").textContent = trades.length ? `${trades.length} Executions` : "UTC 4H Blocks";
+    }
+
+    function buildSwipeableRow({ id, sym, sub, market, amtText, amtCls }) {
+      const color = MARKET_COLORS[market] || "#8B6BFF";
+      const isLiked = likedSymbols.has(sym);
+      const clipId = `hc_${id.replace(/[^a-zA-Z0-9]/g, "")}`;
+
+      const shell = document.createElement("div");
+      shell.className = "swipe-shell";
+      shell.innerHTML = `
+        <div class="swipe-actions-bg">
+          <button class="swipe-act-btn pin" type="button">Pin</button>
+          <button class="swipe-act-btn hide" type="button">Hide</button>
+        </div>
+        <div class="tx-row">
+          <button class="heart-btn ${isLiked ? "liked" : ""}" type="button" title="Pin favorite ticker">
+            <span class="heart-drop d1"></span>
+            <span class="heart-drop d2"></span>
+            <span class="heart-drop d3"></span>
+            <svg viewBox="0 0 24 24">
+              <defs>
+                <clipPath id="${clipId}">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#${clipId})">
+                <rect class="heart-liquid" x="0" y="0" width="24" height="24" fill="#F43F5E"/>
+              </g>
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </button>
+          <div style="min-width:0;">
+            <div class="tx-sym">${sym}</div>
+            <div class="tx-sub">${sub}</div>
+          </div>
+          <div><span class="mkt-pill"><span class="mkt-dot" style="background:${color};"></span>${market}</span></div>
+          <div class="tx-amt ${amtCls}">${amtText}</div>
+        </div>
+      `;
+
+      const row = shell.querySelector(".tx-row");
+      const heartBtn = shell.querySelector(".heart-btn");
+
+      // 10. Liquid Heart Toggle
+      const toggleLike = () => {
+        if (likedSymbols.has(sym)) {
+          likedSymbols.delete(sym);
+          heartBtn.classList.remove("liked", "burst");
+          pushToast(`Unpinned ${sym}`);
+        } else {
+          likedSymbols.add(sym);
+          heartBtn.classList.add("liked");
+          heartBtn.classList.remove("burst");
+          void heartBtn.offsetWidth;
+          heartBtn.classList.add("burst");
+          pushToast(`Pinned ${sym}`, { check: true });
+        }
+        saveLikes();
+      };
+      heartBtn.addEventListener("click", toggleLike);
+
+      // 20. Delete Collapse (Hide from local view with Undo)
+      const collapseRow = () => {
+        shell.classList.add("collapsing");
+        state.hiddenRowIds.add(id);
+        setTimeout(() => shell.remove(), 300);
+        pushToast(`Hid ${sym} from list`, {
+          onUndo: () => {
+            state.hiddenRowIds.delete(id);
+            renderAll();
+          },
+        });
+      };
+
+      shell.querySelector(".swipe-act-btn.pin").addEventListener("click", () => {
+        row.style.transform = "";
+        toggleLike();
+      });
+      shell.querySelector(".swipe-act-btn.hide").addEventListener("click", collapseRow);
+
+      // 17. Swipe Actions (Pointer Left-Swipe)
+      let startX = 0, currentX = 0, swiping = false;
+      row.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".heart-btn")) return;
+        startX = e.clientX;
+        currentX = 0;
+        swiping = true;
+        row.classList.add("dragging-x");
+      });
+      row.addEventListener("pointermove", (e) => {
+        if (!swiping) return;
+        const dx = e.clientX - startX;
+        if (dx < 0) {
+          currentX = Math.max(-118, dx);
+          row.style.transform = `translateX(${currentX}px)`;
+        }
+      });
+      const finishSwipe = () => {
+        if (!swiping) return;
+        swiping = false;
+        row.classList.remove("dragging-x");
+        if (currentX < -54) {
+          row.style.transform = "translateX(-106px)";
+        } else {
+          row.style.transform = "";
+        }
+      };
+      row.addEventListener("pointerup", finishSwipe);
+      row.addEventListener("pointercancel", finishSwipe);
+
+      return shell;
+    }
+
+    function renderRecentList(trades, openEntries, pendingEntries) {
+      const q = (document.getElementById("recentSearch").value || "").toLowerCase().trim();
+      const wrap = document.getElementById("recentTxList");
+      wrap.innerHTML = "";
+
+      let items = [];
+      if (trades.length > 0) {
+        document.getElementById("recentCardTitle").textContent = "Recent trades";
+        items = [...trades].reverse().map((t, idx) => ({
+          id: `tr_${t.symbol}_${t.exit_time || idx}`,
+          sym: t.symbol,
+          sub: `${t.exit_reason || "CLOSED"} · ${Number(t.r_multiple || 0).toFixed(2)}R`,
+          market: t.market || "GLOBAL",
+          amtText: fmtINR(t.net_pnl || 0, true),
+          amtCls: Number(t.net_pnl || 0) >= 0 ? "pos" : "neg",
+        }));
+      } else {
+        const active = [
+          ...openEntries.map(([sym, p]) => ({
+            id: `op_${sym}`, sym, market: p.market || "GLOBAL",
+            sub: `${p.direction === 1 ? "LONG" : "SHORT"} OPEN`, amtText: `@ ${fmtPrice(p.entry)}`, amtCls: "pos",
+          })),
+          ...pendingEntries.map(([sym, o]) => ({
+            id: `pd_${sym}`, sym, market: o.market || "GLOBAL",
+            sub: `LIMIT · AI ${Math.round((o.ai_win_prob || 0) * 100)}%`, amtText: `@ ${fmtPrice(o.entry)}`, amtCls: "neutral",
+          })),
+        ];
+        if (active.length > 0) {
+          document.getElementById("recentCardTitle").textContent = "Active signals";
+          items = active;
+        } else {
+          // Show clean live watchlist monitor rows so Liquid Heart & Swipe are immediately useful
+          document.getElementById("recentCardTitle").textContent = "Monitored tickers";
+          items = [
+            { id: "wl_btc", sym: "BTC-USD", market: "CRYPTO", sub: "24/7 Killzone · Scanning", amtText: "Watching", amtCls: "neutral" },
+            { id: "wl_eur", sym: "EURUSD=X", market: "FOREX", sub: "24/5 Killzone · Scanning", amtText: "Watching", amtCls: "neutral" },
+            { id: "wl_rel", sym: "RELIANCE.NS", market: "INDIA", sub: "NSE 1H · Daily 200 EMA", amtText: "Watching", amtCls: "neutral" },
+            { id: "wl_nvd", sym: "NVDA", market: "US", sub: "US 1H · Daily 200 EMA", amtText: "Watching", amtCls: "neutral" },
+          ];
+        }
+      }
+
+      const filtered = items
+        .filter((x) => !state.hiddenRowIds.has(x.id))
+        .filter((x) => !q || `${x.sym} ${x.market} ${x.sub}`.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state">No matching items. Swipe left on any row to pin or hide.</div>`;
+        return;
+      }
+
+      // Float liked symbols subtly to the top
+      filtered.sort((a, b) => Number(likedSymbols.has(b.sym)) - Number(likedSymbols.has(a.sym)));
+      filtered.slice(0, 10).forEach((item) => wrap.appendChild(buildSwipeableRow(item)));
+    }
+
+    function renderAnalyticsTables(ml, allTrades) {
+      const thresh = ml.active_threshold != null ? Math.round(ml.active_threshold * 100) : null;
+      document.getElementById("analyticsGateLabel").textContent =
+        ml.status === "trained"
+          ? (thresh > 0 ? `Active Gate: AI P(Win) >= ${thresh}%` : "Active Gate: Rules-Only Auto-Selected")
+          : `AI Status: ${ml.status || "Pending Scan"}`;
+
+      const mlWrap = document.getElementById("mlMarketTableWrap");
+      const byMkt = ml.oof_by_market || {};
+      const mktKeys = Object.keys(byMkt);
+      if (!mktKeys.length) {
+        mlWrap.innerHTML = `<div class="empty-state">Walk-forward backtest data populates once synced with <code>bot_state/live</code>.</div>`;
+      } else {
+        let html = `<table><thead><tr><th>Market</th><th>OOF Setups</th><th>Rules WR</th><th>Approved</th><th>Gate WR</th></tr></thead><tbody>`;
+        mktKeys.forEach((m) => {
+          const info = byMkt[m];
+          html += `<tr><td><strong>${m}</strong></td><td>${info.oof_setups}</td><td>${info.baseline_wr_pct}%</td><td>${info.ai_approved}</td><td style="color:var(--accent-lime);font-weight:600;">${info.ai_wr_pct != null ? info.ai_wr_pct + "%" : "—"}</td></tr>`;
+        });
+        html += `</tbody></table>`;
+        mlWrap.innerHTML = html;
+      }
+
+      const liveWrap = document.getElementById("liveMarketTableWrap");
+      if (!allTrades.length) {
+        liveWrap.innerHTML = `<div class="empty-state">No closed paper trades yet. Updates automatically when positions close.</div>`;
+      } else {
+        const grouped = {};
+        allTrades.forEach((t) => {
+          const m = t.market || "OTHER";
+          if (!grouped[m]) grouped[m] = { n: 0, w: 0, pnl: 0 };
+          grouped[m].n += 1;
+          if (Number(t.net_pnl) > 0) grouped[m].w += 1;
+          grouped[m].pnl += Number(t.net_pnl || 0);
+        });
+        let html = `<table><thead><tr><th>Market</th><th>Trades</th><th>Win Rate</th><th>Net P&amp;L</th></tr></thead><tbody>`;
+        Object.entries(grouped).forEach(([m, g]) => {
+          html += `<tr><td><strong>${m}</strong></td><td>${g.n}</td><td>${((g.w / g.n) * 100).toFixed(1)}%</td><td style="color:${g.pnl >= 0 ? "var(--accent-green)" : "var(--accent-red)"};font-weight:600;">${fmtINR(g.pnl, true)}</td></tr>`;
+        });
+        html += `</tbody></table>`;
+        liveWrap.innerHTML = html;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. Drag Lift Reordering inside Positions View
+    // -------------------------------------------------------------------------
+    function attachDragLift(container) {
+      let dragged = null;
+      container.querySelectorAll(".pos-card[draggable='true']").forEach((card) => {
+        card.addEventListener("dragstart", () => {
+          dragged = card;
+          requestAnimationFrame(() => card.classList.add("drag-lifted"));
+        });
+        card.addEventListener("dragend", () => {
+          card.classList.remove("drag-lifted");
+          container.querySelectorAll(".pos-card").forEach((c) => c.classList.remove("drag-over"));
+          const keys = [...container.querySelectorAll(".pos-card[data-key]")].map((c) => c.dataset.key);
+          if (keys.length) saveCardOrder(keys);
+          dragged = null;
+        });
+        card.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          if (!dragged || dragged === card) return;
+          card.classList.add("drag-over");
+        });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("drag-over");
+          if (!dragged || dragged === card) return;
+          const all = [...container.children];
+          if (all.indexOf(dragged) < all.indexOf(card)) card.after(dragged);
+          else card.before(dragged);
+        });
+      });
+    }
+
+    function renderPositionsView(openEntries, pendingEntries, maxSlots) {
+      document.getElementById("posLimitQuota").textContent = `Active Slots: ${openEntries.length + pendingEntries.length} / ${maxSlots}`;
+      document.getElementById("openPosCount").textContent = String(openEntries.length);
+      document.getElementById("pendingOrdCount").textContent = String(pendingEntries.length);
+
+      const openWrap = document.getElementById("openPositionsList");
+      if (!openEntries.length) {
+        // Provide clean draggable Market Session Priority cards when 0 open trades exist
+        const defaultOrder = customOrder.length === 4 ? customOrder : MARKETS;
+        const sessions = {
+          INDIA: { hours: "09:00–15:45 IST", count: "6 NSE Stocks", color: MARKET_COLORS.INDIA },
+          US: { hours: "09:30–16:00 EST", count: "6 US Equities", color: MARKET_COLORS.US },
+          CRYPTO: { hours: "24/7 UTC", count: "4 Crypto Pairs", color: MARKET_COLORS.CRYPTO },
+          FOREX: { hours: "24/5 UTC", count: "4 Major FX Pairs", color: MARKET_COLORS.FOREX },
+        };
+        openWrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">0 open positions. Active scanner queue (drag to reorder):</div>` +
+          defaultOrder.filter((k) => sessions[k]).map((k) => `
+            <div class="pos-card" draggable="true" data-key="${k}">
+              <div class="pos-card-top" style="margin-bottom:4px;">
+                <span class="mkt-pill"><span class="mkt-dot" style="background:${sessions[k].color};"></span><strong>${k}</strong></span>
+                <span style="font-size:11.5px;color:var(--text-secondary);">${sessions[k].hours}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">${sessions[k].count} &middot; 1H + Daily 200 EMA</div>
+            </div>
+          `).join("");
+        attachDragLift(openWrap);
+      } else {
+        openWrap.innerHTML = openEntries.map(([sym, p]) => `
+          <div class="pos-card" draggable="true" data-key="${sym}">
+            <div class="pos-card-top">
+              <div><strong>${sym}</strong> <span style="font-size:11.5px;color:var(--text-muted);">&middot; ${p.market}</span></div>
+              <span class="side-badge ${p.direction === 1 ? "long" : "short"}">${p.direction === 1 ? "LONG" : "SHORT"}</span>
+            </div>
+            <div class="pos-metrics">
+              <div><span>Entry</span>${fmtPrice(p.entry)}</div>
+              <div><span>Stop Loss</span>${fmtPrice(p.sl)} ${p.be_activated ? "(BE)" : ""}</div>
+              <div><span>TP2 Runner</span>${fmtPrice(p.tp2)}</div>
+              <div><span>Risk (INR)</span>${fmtINR(p.risk_dollars)}</div>
+              <div><span>TP1 (80%)</span>${p.tp1_hit ? "Hit" : "Open"}</div>
+              <div><span>Opened</span>${fmtTime(p.entry_time)}</div>
+            </div>
+          </div>
+        `).join("");
+        attachDragLift(openWrap);
+      }
+
+      const pendWrap = document.getElementById("pendingOrdersList");
+      if (!pendingEntries.length) {
+        pendWrap.innerHTML = `<div class="empty-state">No pending limit orders waiting for pullback fill.</div>`;
+      } else {
+        pendWrap.innerHTML = pendingEntries.map(([sym, o]) => `
+          <div class="pos-card" draggable="true" data-key="${sym}">
+            <div class="pos-card-top">
+              <div><strong>${sym}</strong> <span style="font-size:11.5px;color:var(--text-muted);">&middot; ${o.market}</span></div>
+              <span class="side-badge ${o.direction === 1 ? "long" : "short"}">${o.direction === 1 ? "BUY LIMIT" : "SELL LIMIT"}</span>
+            </div>
+            <div class="pos-metrics">
+              <div><span>Limit Entry</span>${fmtPrice(o.entry)}</div>
+              <div><span>Stop Loss</span>${fmtPrice(o.sl)}</div>
+              <div><span>TP2 Target</span>${fmtPrice(o.tp2)}</div>
+              <div><span>AI Confidence</span>${Math.round((o.ai_win_prob || 0) * 100)}%</div>
+              <div><span>Bars Elapsed</span>${o.bars_elapsed || 0} / 10</div>
+              <div><span>Created</span>${fmtTime(o.created_bar_time)}</div>
+            </div>
+          </div>
+        `).join("");
+        attachDragLift(pendWrap);
+      }
+    }
+
+    function renderFullTradesTable(allTrades) {
+      const q = (document.getElementById("fullTradesSearch").value || "").toLowerCase().trim();
+      const wrap = document.getElementById("fullTradesTableWrap");
+      const filtered = [...allTrades].reverse().filter((t) => !q || `${t.symbol} ${t.market} ${t.exit_reason}`.toLowerCase().includes(q));
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state">No closed paper trades logged yet.</div>`;
+        return;
+      }
+      let html = `<table><thead><tr><th>Exit Time</th><th>Market</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Reason</th><th>R-Mult</th><th>Net P&amp;L</th><th>Equity After</th></tr></thead><tbody>`;
+      filtered.forEach((t) => {
+        const pnl = Number(t.net_pnl || 0);
+        html += `<tr><td>${fmtTime(t.exit_time)}</td><td>${t.market}</td><td><strong>${t.symbol}</strong></td><td>${Number(t.direction) === 1 ? "LONG" : "SHORT"}</td><td>${fmtPrice(t.entry_price)}</td><td>${t.exit_reason}</td><td>${Number(t.r_multiple || 0).toFixed(2)}R</td><td style="color:${pnl >= 0 ? "var(--accent-green)" : "var(--accent-red)"};font-weight:600;">${fmtINR(pnl, true)}</td><td>${fmtINR(t.equity_after)}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
+    // -------------------------------------------------------------------------
+    // Live Sync Engine (Cloud Firestore / GitHub / Same-Origin)
+    // -------------------------------------------------------------------------
+    async function stopActiveListeners() {
+      if (firestoreUnsub) { firestoreUnsub(); firestoreUnsub = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    }
+
+    async function fetchFromUrls(ledgerUrl, csvUrl, badgeLabel) {
+      const bust = `?t=${Date.now()}`;
+      const ledgerRes = await fetch(ledgerUrl + bust, { cache: "no-store" });
+      if (!ledgerRes.ok) throw new Error(`HTTP ${ledgerRes.status}`);
+      const ledgerData = await ledgerRes.json();
+
+      let trades = [];
+      try {
+        const csvRes = await fetch(csvUrl + bust, { cache: "no-store" });
+        if (csvRes.ok) trades = parseCSV(await csvRes.text());
+      } catch (_) {}
+
+      state.ledger = ledgerData;
+      state.trades = trades;
+      setLiveStatus("ok", badgeLabel);
+      completeSkeletonHandoff();
+      renderAll();
+    }
+
+    async function connectLiveSource() {
+      await stopActiveListeners();
+      const cfg = loadSettings();
+
+      if (cfg.mode === "firebase") {
+        if (!cfg.fbConfig.trim()) {
+          setLiveStatus("err", "FIREBASE UNSET", "Paste your Firebase Web App Config JSON in Settings.");
+          completeSkeletonHandoff();
+          renderAll();
+          return;
+        }
+        try {
+          const fbObj = JSON.parse(cfg.fbConfig);
+          for (const existing of getApps()) await deleteApp(existing);
+          const app = initializeApp(fbObj);
+          const db = getFirestore(app);
+          setLiveStatus("connecting", "CONNECTING...");
+
+          await new Promise((resolve) => {
+            let resolved = false;
+            firestoreUnsub = onSnapshot(
+              doc(db, "bot_state", "live"),
+              (snap) => {
+                if (!snap.exists()) {
+                  setLiveStatus("err", "WAITING FOR PUSH", "Connected to ict-paperbot Firestore, awaiting bot_state/live.");
+                } else {
+                  const data = snap.data();
+                  state.ledger = data.ledger || state.ledger;
+                  state.trades = Array.isArray(data.trades) ? data.trades : [];
+                  setLiveStatus("ok", "LIVE · FIRESTORE");
+                }
+                completeSkeletonHandoff();
+                renderAll();
+                if (!resolved) { resolved = true; resolve(); }
+              },
+              (err) => {
+                setLiveStatus("err", "FIRESTORE ERROR", `Firestore error: ${err.message}`);
+                completeSkeletonHandoff();
+                renderAll();
+                if (!resolved) { resolved = true; resolve(); }
+              }
+            );
+            setTimeout(() => { if (!resolved) { resolved = true; completeSkeletonHandoff(); resolve(); } }, 3500);
+          });
+        } catch (err) {
+          setLiveStatus("err", "INVALID CONFIG", `Invalid Firebase Config JSON: ${err.message}`);
+          completeSkeletonHandoff();
+          renderAll();
+        }
+        return;
+      }
+
+      if (cfg.mode === "github") {
+        if (!cfg.ghUser.trim()) {
+          setLiveStatus("err", "SET GITHUB USER", "Enter your GitHub username in Settings.");
+          completeSkeletonHandoff();
+          renderAll();
+          return;
+        }
+        const base = `https://raw.githubusercontent.com/${cfg.ghUser.trim()}/${cfg.ghRepo.trim()}/${cfg.ghBranch.trim()}`;
+        const runFetch = async () => {
+          try { await fetchFromUrls(`${base}/paper_ledger.json`, `${base}/trades.csv`, "LIVE · GITHUB"); }
+          catch (err) {
+            setLiveStatus("err", "SYNC FAILED", `Could not fetch from ${cfg.ghUser}/${cfg.ghRepo} (${err.message}).`);
+            completeSkeletonHandoff();
+            renderAll();
+          }
+        };
+        await runFetch();
+        if (prefs.autoSync) pollTimer = setInterval(runFetch, 60000);
+        return;
+      }
+
+      const runAuto = async () => {
+        try { await fetchFromUrls("./paper_ledger.json", "./trades.csv", "LIVE · REPO SYNC"); }
+        catch (_) {
+          setLiveStatus("err", "SETUP REQUIRED", "Deploy inside ICI-ai-paper-bot or select Firebase Spark Real-Time in Settings.");
+          completeSkeletonHandoff();
+          renderAll();
+        }
+      };
+      await runAuto();
+      if (prefs.autoSync) pollTimer = setInterval(runAuto, 60000);
+    }
+
+    // -------------------------------------------------------------------------
+    // View Switching & UI Wiring
+    // -------------------------------------------------------------------------
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      const navTrack = document.getElementById("navPills");
+      let activeBtn = null;
+      navTrack.querySelectorAll(".nav-pill").forEach((p) => {
+        const isTarget = p.dataset.view === viewName;
+        p.classList.toggle("active", isTarget);
+        if (isTarget) activeBtn = p;
+      });
+      moveGlideThumb(navTrack, document.getElementById("navThumb"), activeBtn);
+      if (viewName === "dashboard") requestAnimationFrame(syncAllGliders);
+    }
+
+    function applyPrefs() {
+      document.body.classList.toggle("compact", !!prefs.compact);
+      document.getElementById("togAutoSync").setAttribute("aria-checked", String(!!prefs.autoSync));
+      document.getElementById("togTilt").setAttribute("aria-checked", String(!!prefs.tilt));
+      document.getElementById("togCompact").setAttribute("aria-checked", String(!!prefs.compact));
+    }
+
+    function syncSettingsForm() {
+      const cfg = loadSettings();
+      document.getElementById("sourceMode").value = cfg.mode;
+      document.getElementById("ghUser").value = cfg.ghUser;
+      document.getElementById("ghRepo").value = cfg.ghRepo;
+      document.getElementById("ghBranch").value = cfg.ghBranch;
+      document.getElementById("fbConfigInput").value = cfg.fbConfig;
+      toggleSourceFields(cfg.mode);
+    }
+
+    function toggleSourceFields(mode) {
+      document.getElementById("githubFields").style.display = mode === "github" ? "block" : "none";
+      document.getElementById("firebaseFields").style.display = mode === "firebase" ? "block" : "none";
+    }
+
+    function exportTradesCSV() {
+      if (!state.trades.length) {
+        pushToast("No closed trades to export yet");
+        return;
+      }
+      const cols = Object.keys(state.trades[0]);
+      const lines = [cols.join(","), ...state.trades.map((r) => cols.map((c) => r[c] ?? "").join(","))];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ict_pulse_trades.csv";
+      a.click();
+      pushToast("Exported ict_pulse_trades.csv", { check: true });
+    }
+
+    // Event Listeners
+    document.getElementById("navPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-pill");
+      if (btn) switchView(btn.dataset.view);
+    });
+
+    document.getElementById("rangePills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".range-pill");
+      if (!btn) return;
+      state.range = btn.dataset.range;
+      const track = document.getElementById("rangePills");
+      track.querySelectorAll(".range-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      moveGlideThumb(track, document.getElementById("rangeThumb"), btn);
+      renderAll();
+    });
+
+    document.getElementById("themeWipeBtn").addEventListener("click", toggleThemeWithWipe);
+    document.getElementById("heroSyncBtn").addEventListener("click", runProgressSync);
+    document.getElementById("refreshBtn").addEventListener("click", runProgressSync);
+    document.getElementById("liveBadge").addEventListener("click", () => switchView("settings"));
+    document.getElementById("bannerSettingsBtn").addEventListener("click", () => switchView("settings"));
+    document.getElementById("heroSourceBtn").addEventListener("click", () => switchView("settings"));
+
+    // 20. Delete Collapse on Sync Banner Dismiss
+    document.getElementById("bannerDismissBtn").addEventListener("click", () => {
+      const b = document.getElementById("syncBanner");
+      b.style.maxHeight = `${b.scrollHeight}px`;
+      requestAnimationFrame(() => {
+        b.style.maxHeight = "0px";
+        b.style.opacity = "0";
+        b.style.paddingTop = "0";
+        b.style.paddingBottom = "0";
+        b.style.marginBottom = "0";
+      });
+      setTimeout(() => { b.classList.remove("visible"); b.style.cssText = ""; }, 290);
+    });
+
+    // 7. Origin Aware Menu
+    const originTrigger = document.getElementById("originMenuTrigger");
+    const originMenu = document.getElementById("originMenu");
+    originTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleOriginMenu(originTrigger);
+    });
+    originMenu.addEventListener("click", (e) => {
+      const item = e.target.closest(".origin-menu-item");
+      if (!item) return;
+      originMenu.classList.remove("open");
+      const act = item.dataset.act;
+      if (act === "sync") runProgressSync();
+      else if (act === "csv") exportTradesCSV();
+      else if (act === "copy") {
+        navigator.clipboard?.writeText(window.location.href).then(() => pushToast("Dashboard link copied", { check: true }));
+      } else if (act === "unhide") {
+        state.hiddenRowIds.clear();
+        renderAll();
+        pushToast("Restored hidden rows", { check: true });
+      } else if (act === "settings") switchView("settings");
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#originMenu") && !e.target.closest("#originMenuTrigger")) {
+        originMenu.classList.remove("open");
+      }
+      if (!e.target.closest("#avatarCluster")) {
+        document.getElementById("avatarCluster").classList.remove("open");
+      }
+    });
+
+    // 15. Avatar Fan-Out Tap (Mobile Friendly)
+    const avatarCluster = document.getElementById("avatarCluster");
+    avatarCluster.addEventListener("click", (e) => {
+      const fanItem = e.target.closest(".avatar-fan-item");
+      if (fanItem) {
+        const idx = MARKETS.indexOf(fanItem.dataset.mkt);
+        if (idx >= 0) {
+          state.carouselIdx = idx;
+          switchView("analytics");
+          renderMarketCarousel(state.ledger.last_ml_summary || {}, state.trades || []);
+        }
+        avatarCluster.classList.remove("open");
+        return;
+      }
+      avatarCluster.classList.toggle("open");
+    });
+
+    // 8. Search Expand Wiring
+    const searchWrap = document.getElementById("recentSearchWrap");
+    const searchInput = document.getElementById("recentSearch");
+    document.getElementById("recentSearchBtn").addEventListener("click", () => {
+      searchWrap.classList.toggle("open");
+      if (searchWrap.classList.contains("open")) searchInput.focus();
+      else { searchInput.value = ""; renderAll(); }
+    });
+    searchInput.addEventListener("blur", () => {
+      if (!searchInput.value.trim()) searchWrap.classList.remove("open");
+    });
+    searchInput.addEventListener("input", () => renderAll());
+    document.getElementById("fullTradesSearch").addEventListener("input", () => renderAll());
+
+    // 1. Toggle Squash Wiring
+    [["togAutoSync", "autoSync", "Auto-sync"], ["togTilt", "tilt", "Velocity tilt"], ["togCompact", "compact", "Compact mode"]].forEach(([id, key, name]) => {
+      document.getElementById(id).addEventListener("click", () => {
+        prefs[key] = !prefs[key];
+        savePrefs();
+        applyPrefs();
+        pushToast(`${name} ${prefs[key] ? "enabled" : "disabled"}`, { check: prefs[key] });
+      });
+    });
+
+    // 2. Hold to Confirm Wiring
+    const holdBtn = document.getElementById("holdResetBtn");
+    const holdLbl = document.getElementById("holdResetLabel");
+    let holdTimer = null;
+    const cancelHold = () => {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      holdBtn.classList.remove("holding");
+      holdLbl.textContent = "Hold to Reset UI";
+    };
+    holdBtn.addEventListener("pointerdown", () => {
+      holdBtn.classList.add("holding");
+      holdLbl.textContent = "Keep holding...";
+      holdTimer = setTimeout(() => {
+        holdBtn.classList.remove("holding");
+        localStorage.removeItem(PREFS_KEY);
+        localStorage.removeItem(LIKES_KEY);
+        localStorage.removeItem(ORDER_KEY);
+        prefs = loadPrefs();
+        likedSymbols = new Set();
+        customOrder = [];
+        state.hiddenRowIds.clear();
+        applyPrefs();
+        renderAll();
+        holdLbl.innerHTML = `${checkSVG()} Reset Done`;
+        pushToast("Local UI preferences reset", { check: true });
+        setTimeout(() => { holdLbl.textContent = "Hold to Reset UI"; }, 1400);
+      }, 1150);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => holdBtn.addEventListener(ev, cancelHold));
+
+    // Settings Connector Save
+    document.getElementById("sourceMode").addEventListener("change", (e) => toggleSourceFields(e.target.value));
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const cfg = {
+        mode: document.getElementById("sourceMode").value,
+        ghUser: document.getElementById("ghUser").value.trim(),
+        ghRepo: document.getElementById("ghRepo").value.trim() || "ICI-ai-paper-bot",
+        ghBranch: document.getElementById("ghBranch").value.trim() || "main",
+        fbConfig: document.getElementById("fbConfigInput").value.trim(),
+      };
+      saveSettings(cfg);
+      document.getElementById("settingsStatus").textContent = "Saved. Syncing live bot data...";
+      await connectLiveSource();
+      document.getElementById("settingsStatus").textContent = `Active status: ${state.sourceLabel}`;
+      pushToast("Connector saved & synced", { check: true });
+    });
+
+    // Carousel Swipe Support (Touch / Trackpad)
+    let cStartX = 0;
+    const cStage = document.getElementById("carouselStage");
+    cStage.addEventListener("pointerdown", (e) => { cStartX = e.clientX; });
+    cStage.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - cStartX;
+      if (Math.abs(dx) > 40) {
+        state.carouselIdx = (state.carouselIdx + (dx < 0 ? 1 : -1) + MARKETS.length) % MARKETS.length;
+        renderMarketCarousel(state.ledger.last_ml_summary || {}, state.trades || []);
+      }
+    });
+
+    window.addEventListener("resize", syncAllGliders);
+
+    // Boot
+    updateThemeIcon();
+    applyPrefs();
+    initEqualizerBars();
+    syncSettingsForm();
+    initMagneticAndTilt();
+    renderAll();
+    requestAnimationFrame(syncAllGliders);
+    textDecode(document.getElementById("heroDecodeName"), "Mohith");
+    connectLiveSource();
+  </script>
+</body>
+</html>
