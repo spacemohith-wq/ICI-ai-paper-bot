@@ -7,3 +7,4 @@ requests
 mplfinance
 matplotlib
 six
+firebase-admin
