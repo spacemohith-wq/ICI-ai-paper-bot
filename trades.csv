@@ -1,1 +1,2 @@
 market,symbol,entry_time,exit_time,direction,entry_price,stop_loss,tp1_price,tp2_price,qty,gross_pnl,fees,net_pnl,exit_reason,r_multiple,equity_after
+CRYPTO,BTC-USD,2026-12-17T16:00:00+00:00,2026-12-17T18:00:00+00:00,-1,45635.16816,46384.61063,44923.19781,42485.35938,1.000744,-750.0,55.25,-805.25,STOP_LOSS,-1.074,99194.75

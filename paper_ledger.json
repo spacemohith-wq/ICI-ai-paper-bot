@@ -1,56 +1,63 @@
 {
   "initial_capital": 100000.0,
-  "equity": 100000.0,
+  "equity": 99194.75,
   "risk_per_trade": 0.0075,
   "max_open_positions": 8,
-  "pending_orders": {
-    "BTC-USD": {
-      "market": "CRYPTO",
-      "created_bar_time": "2026-12-17T15:00:00+00:00",
-      "last_checked_bar": "2026-12-17T15:00:00+00:00",
-      "bars_elapsed": 0,
+  "pending_orders": {},
+  "open_positions": {
+    "TSLA": {
+      "market": "US",
+      "entry_time": "2026-12-17T19:30:00+00:00",
+      "last_checked_bar": "2026-12-17T19:30:00+00:00",
       "direction": -1,
-      "entry": 45635.16816,
-      "sl": 46384.61063,
-      "tp2": 42485.35938,
-      "ai_win_prob": 0.632
+      "entry": 374.484,
+      "initial_sl": 383.36842,
+      "sl": 383.36842,
+      "tp2": 343.60001,
+      "initial_risk": 8.884420000000034,
+      "risk_dollars": 750.0,
+      "total_qty": 84.417441,
+      "remaining_qty": 84.417441,
+      "realized_gross": 0.0,
+      "realized_fees": 4.741947146316599,
+      "tp1_hit": false,
+      "be_activated": false
     }
   },
-  "open_positions": {},
-  "last_run_utc": "2026-12-17T16:19:52.613013+00:00",
-  "total_closed_trades": 0,
+  "last_run_utc": "2026-12-17T20:59:07.285275+00:00",
+  "total_closed_trades": 1,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 3261,
+    "samples": 3274,
     "active_threshold": 0.0,
-    "oof_total_setups": 2718,
-    "oof_baseline_win_rate_pct": 64.09,
-    "oof_passed_gate": 2718,
-    "oof_filtered_win_rate_pct": 64.09,
+    "oof_total_setups": 2729,
+    "oof_baseline_win_rate_pct": 64.13,
+    "oof_passed_gate": 2729,
+    "oof_filtered_win_rate_pct": 64.13,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 1349,
-        "baseline_wr_pct": 63.31,
-        "ai_approved": 1349,
-        "ai_wr_pct": 63.31
+        "oof_setups": 1350,
+        "baseline_wr_pct": 63.33,
+        "ai_approved": 1350,
+        "ai_wr_pct": 63.33
       },
       "FOREX": {
-        "oof_setups": 834,
-        "baseline_wr_pct": 63.43,
-        "ai_approved": 834,
-        "ai_wr_pct": 63.43
+        "oof_setups": 842,
+        "baseline_wr_pct": 63.54,
+        "ai_approved": 842,
+        "ai_wr_pct": 63.54
       },
       "INDIA": {
-        "oof_setups": 263,
-        "baseline_wr_pct": 66.54,
-        "ai_approved": 263,
-        "ai_wr_pct": 66.54
+        "oof_setups": 264,
+        "baseline_wr_pct": 66.67,
+        "ai_approved": 264,
+        "ai_wr_pct": 66.67
       },
       "US": {
-        "oof_setups": 272,
-        "baseline_wr_pct": 67.65,
-        "ai_approved": 272,
-        "ai_wr_pct": 67.65
+        "oof_setups": 273,
+        "baseline_wr_pct": 67.4,
+        "ai_approved": 273,
+        "ai_wr_pct": 67.4
       }
     }
   },
@@ -61,19 +68,19 @@
     "TCS.NS": "2026-12-17T09:45:00+00:00",
     "INFY.NS": "2026-12-17T09:45:00+00:00",
     "SBIN.NS": "2026-12-17T09:45:00+00:00",
-    "AAPL": "2026-12-17T14:30:00+00:00",
-    "MSFT": "2026-12-17T14:30:00+00:00",
-    "NVDA": "2026-12-17T14:30:00+00:00",
-    "AMZN": "2026-12-17T14:30:00+00:00",
-    "META": "2026-12-17T14:30:00+00:00",
-    "TSLA": "2026-12-17T14:30:00+00:00",
-    "BTC-USD": "2026-12-17T15:00:00+00:00",
-    "ETH-USD": "2026-12-17T15:00:00+00:00",
-    "SOL-USD": "2026-12-17T15:00:00+00:00",
-    "BNB-USD": "2026-12-17T15:00:00+00:00",
-    "EURUSD=X": "2026-12-17T15:00:00+00:00",
-    "GBPUSD=X": "2026-12-17T15:00:00+00:00",
-    "USDJPY=X": "2026-12-17T15:00:00+00:00",
-    "AUDUSD=X": "2026-12-17T15:00:00+00:00"
+    "AAPL": "2026-12-17T19:30:00+00:00",
+    "MSFT": "2026-12-17T19:30:00+00:00",
+    "NVDA": "2026-12-17T19:30:00+00:00",
+    "AMZN": "2026-12-17T19:30:00+00:00",
+    "META": "2026-12-17T19:30:00+00:00",
+    "TSLA": "2026-12-17T19:30:00+00:00",
+    "BTC-USD": "2026-12-17T19:00:00+00:00",
+    "ETH-USD": "2026-12-17T19:00:00+00:00",
+    "SOL-USD": "2026-12-17T19:00:00+00:00",
+    "BNB-USD": "2026-12-17T19:00:00+00:00",
+    "EURUSD=X": "2026-12-17T19:00:00+00:00",
+    "GBPUSD=X": "2026-12-17T19:00:00+00:00",
+    "USDJPY=X": "2026-12-17T19:00:00+00:00",
+    "AUDUSD=X": "2026-12-17T19:00:00+00:00"
   }
 }
