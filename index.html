@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICT Pulse — Live Paper-Trading Dashboard | Y.MOHITH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-outer: #050508;
+      --bg-frame: #09090D;
+      --bg-card: #131319;
+      --bg-card-hover: #191922;
+      --bg-pill: #1C1C24;
+      --border: #23232D;
+      --text-primary: #F5F5F7;
+      --text-secondary: #8A8A98;
+      --text-muted: #5C5C6B;
+      --accent-purple: #8B6BFF;
+      --accent-purple-soft: rgba(139, 107, 255, 0.22);
+      --accent-lime: #C5F56B;
+      --accent-blue: #5AB4FF;
+      --accent-green: #4ADE80;
+      --accent-red: #F87171;
+      --accent-amber: #FBBF24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(197, 245, 107, 0.14), transparent 34%),
+                  radial-gradient(circle at 88% 18%, rgba(139, 107, 255, 0.22), transparent 40%),
+                  var(--bg-outer);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 1240px;
+      background: var(--bg-frame);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px 28px 20px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(115deg, #F5F5F7 48%, #8B6BFF 52%);
+      box-shadow: 0 0 18px rgba(139, 107, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 4px;
+      border-radius: 999px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-pill {
+      border: none;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover { color: var(--text-primary); background: #262632; }
+    .nav-pill.active { background: #FFFFFF; color: #09090D; font-weight: 600; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+    }
+
+    .live-dot.connected {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+    }
+
+    .live-dot.error { background: var(--accent-red); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.18s ease;
+    }
+
+    .icon-btn:hover { background: #282836; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8B6BFF, #4E34B8);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Alert Banner */
+    .sync-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(139, 107, 255, 0.11);
+      border: 1px solid rgba(139, 107, 255, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .sync-banner.visible { display: flex; }
+
+    /* Hero Greeting */
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span { color: var(--text-secondary); }
+
+    .range-pills {
+      display: inline-flex;
+      background: var(--bg-pill);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .range-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .range-pill.active { background: #2B2B36; color: var(--text-primary); }
+
+    /* Top Metrics Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.95fr;
+      gap: 28px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+
+    .equity-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .equity-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .equity-value {
+      font-size: clamp(32px, 4.4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .equity-delta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .equity-delta.neg { color: var(--accent-red); }
+    .equity-delta.pos { color: var(--accent-green); }
+
+    .equity-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .equity-sub strong { color: var(--text-primary); font-weight: 500; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      border: none;
+      background: #FFFFFF;
+      color: #09090D;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-white:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Right Performance Visual Bars (Matching Reference) */
+    .perf-bars-wrap {
+      position: relative;
+      padding-top: 8px;
+    }
+
+    .perf-bars-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 0.7fr;
+      gap: 14px;
+      align-items: end;
+      position: relative;
+    }
+
+    .perf-divider-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .avg-tag {
+      position: absolute;
+      right: 22%;
+      top: 34px;
+      background: #23232E;
+      color: var(--text-secondary);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .perf-col {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+    }
+
+    .perf-col:first-child { border-left: 1px solid rgba(255, 255, 255, 0.1); }
+
+    .perf-top-val {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 24px;
+    }
+
+    .perf-caption {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .perf-caption strong { color: var(--text-primary); font-weight: 600; }
+
+    .solid-bar {
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7C5CFF, #9D7BFF);
+      width: 100%;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+    }
+
+    .eq-bar {
+      flex: 1;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent-purple);
+      opacity: 0.92;
+    }
+
+    .eq-bars.muted .eq-bar {
+      background: #3A3A47;
+      opacity: 0.8;
+    }
+
+    .perf-footer-dates {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Bento 3-Column Row */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .card-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1E1E28;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .chart-box {
+      position: relative;
+      flex: 1;
+      min-height: 195px;
+    }
+
+    /* Heatmap */
+    .heatmap-days {
+      display: grid;
+      grid-template-columns: 38px repeat(7, 1fr);
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .heatmap-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .heatmap-row {
+      display: grid;
+      grid-template-columns: 38px repeat(7, 1fr);
+      gap: 5px;
+      align-items: center;
+    }
+
+    .heatmap-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .heat-cell {
+      height: 24px;
+      border-radius: 6px;
+      background: #1C1C26;
+      transition: transform 0.15s ease;
+    }
+
+    .heat-cell:hover { transform: scale(1.08); }
+    .heat-l1 { background: #2D254D; }
+    .heat-l2 { background: #4F3A9C; }
+    .heat-l3 { background: #7D5DFF; }
+    .heat-l4 { background: #B8A5FF; }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .heat-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+
+    /* Recent List */
+    .search-input {
+      width: 100%;
+      background: #1A1A23;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-purple); }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 220px;
+    }
+
+    .tx-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr 0.85fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .tx-row:hover { background: var(--bg-card-hover); }
+
+    .tx-sym {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .mkt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1E1E28;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      width: fit-content;
+    }
+
+    .mkt-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .tx-amt {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tx-amt.pos { color: var(--accent-green); }
+    .tx-amt.neg { color: var(--accent-red); }
+    .tx-amt.neutral { color: var(--accent-blue); }
+
+    /* Sub-Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pos-card {
+      background: #1A1A23;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .pos-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .side-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .side-badge.long { background: rgba(74, 222, 128, 0.16); color: var(--accent-green); }
+    .side-badge.short { background: rgba(248, 113, 113, 0.16); color: var(--accent-red); }
+
+    .pos-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .pos-metrics span { display: block; color: var(--text-muted); font-size: 10.5px; margin-bottom: 2px; }
+
+    /* Settings Form */
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: #0D0D12;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent-purple); }
+
+    .empty-state {
+      color: var(--text-secondary);
+      font-size: 13px;
+      padding: 24px 10px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Persistent Credits Footer */
+    .app-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .credits-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 107, 255, 0.12);
+      border: 1px solid rgba(139, 107, 255, 0.35);
+      color: #DDD5FF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .cards-2col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .app-frame { padding: 16px; border-radius: 22px; }
+      .perf-bars-grid { grid-template-columns: 1fr; }
+      .perf-divider-line, .avg-tag { display: none; }
+      .perf-col { min-height: auto; border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb"></div>
+        <span>ICT Pulse</span>
+      </div>
+
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" data-view="dashboard">Dashboard</button>
+        <button class="nav-pill" data-view="analytics">Analytics</button>
+        <button class="nav-pill" data-view="positions">Positions</button>
+        <button class="nav-pill" data-view="trades">Transactions</button>
+        <button class="nav-pill" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="live-badge" id="liveBadge" title="Configure Live Data Source">
+          <span class="live-dot" id="liveDot"></span>
+          <span id="liveBadgeText">CONNECTING...</span>
+        </button>
+        <button class="icon-btn" id="refreshBtn" title="Sync Live Bot Data Now">&#8635;</button>
+        <div class="avatar" title="Y.MOHITH">YM</div>
+      </div>
+    </header>
+
+    <!-- Live Sync Info / Error Banner -->
+    <div class="sync-banner" id="syncBanner">
+      <span id="syncBannerText">Connecting to live bot data...</span>
+      <button class="btn-white" style="padding: 6px 14px; font-size: 12px;" id="bannerSettingsBtn">Configure Sync</button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view-section active" id="view-dashboard">
+      <div class="hero-header">
+        <h1 class="hero-title">Welcome back, <span>Mohith</span></h1>
+        <div class="range-pills" id="rangePills">
+          <button class="range-pill" data-range="week">Week</button>
+          <button class="range-pill" data-range="month">Month</button>
+          <button class="range-pill active" data-range="all">All</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div>
+          <div class="equity-label">Virtual Account Equity</div>
+          <div class="equity-value-row">
+            <div class="equity-value" id="heroEquity">₹1,00,000.00</div>
+            <div class="equity-delta" id="heroDelta">0.00%</div>
+          </div>
+          <div class="equity-sub" id="heroSub">
+            Initial Capital: <strong>₹1,00,000.00</strong> &middot; Active: <strong id="heroActiveCount">0 Open / 0 Pending</strong>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-white" id="heroSyncBtn">Sync Bot &#8593;</button>
+            <button class="btn-white" id="heroSourceBtn">Live Source &#8595;</button>
+            <button class="icon-btn" id="heroViewTradesBtn" title="All Closed Trades">&#8942;</button>
+          </div>
+        </div>
+
+        <div class="perf-bars-wrap">
+          <div class="perf-divider-line"></div>
+          <div class="avg-tag" id="avgTag">Walk-Forward</div>
+          <div class="perf-bars-grid">
+            <div class="perf-col">
+              <div class="perf-top-val" id="metricNetPnl">₹0.00</div>
+              <div>
+                <div class="perf-caption"><strong id="metricLiveWr">0.0%</strong> Live Win Rate</div>
+                <div class="solid-bar" id="solidBar"></div>
+              </div>
+            </div>
+
+            <div class="perf-col">
+              <div class="perf-top-val" id="metricAiSetups">0 Setups</div>
+              <div>
+                <div class="perf-caption"><strong id="metricAiWr">—</strong> AI OOF Win Rate</div>
+                <div class="eq-bars" id="purpleEqBars"></div>
+              </div>
+            </div>
+
+            <div class="perf-col">
+              <div class="perf-top-val" id="metricClosedCount">0 Closed</div>
+              <div>
+                <div class="perf-caption"><strong id="metricProfitFactor">—</strong> Profit Factor</div>
+                <div class="eq-bars muted" id="grayEqBars"></div>
+              </div>
+            </div>
+          </div>
+          <div class="perf-footer-dates">
+            <span id="footerStartLabel">Started: ₹1,00,000</span>
+            <span id="footerLastRun">Last Bot Scan: Waiting...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1: Analytics Spline -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">&#9680;</span> Analytics</div>
+            <span style="font-size: 11.5px; color: var(--text-muted);" id="chartSubLabel">Equity Curve</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background: var(--accent-lime);"></i>Equity (INR)</span>
+            <span><i class="legend-dot" style="background: #5C5C6B;"></i>Initial Capital</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="equityChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Card 2: Activity by Time Heatmap -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">&#9788;</span> Activity by time</div>
+            <span style="font-size: 12px; color: var(--text-secondary);" id="heatmapCountLabel">UTC Sessions</span>
+          </div>
+          <div class="heatmap-days">
+            <span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="heatmap-rows" id="heatmapRows"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <span class="heat-swatch" style="background:#1C1C26;"></span>
+            <span class="heat-swatch heat-l1"></span>
+            <span class="heat-swatch heat-l2"></span>
+            <span class="heat-swatch heat-l3"></span>
+            <span class="heat-swatch heat-l4"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Recent Trades / Active Signals -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-icon">&#8645;</span> <span id="recentCardTitle">Recent trades</span></div>
+            <span style="font-size: 11.5px; color: var(--text-muted);" id="recentCountBadge">0</span>
+          </div>
+          <input type="text" class="search-input" id="recentSearch" placeholder="Filter symbol or market..." />
+          <div class="tx-list" id="recentTxList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ANALYTICS (AI WALK-FORWARD + MARKET BREAKDOWN) -->
+    <section class="view-section" id="view-analytics">
+      <div class="hero-header">
+        <h1 class="hero-title">Strategy <span>Analytics</span></h1>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="analyticsGateLabel">Gatekeeper: Loading...</span>
+      </div>
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">2-Year Walk-Forward Backtest (by Market)</div>
+          </div>
+          <div class="table-wrap" id="mlMarketTableWrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Live Paper Performance (by Market)</div>
+          </div>
+          <div class="table-wrap" id="liveMarketTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE POSITIONS & PENDING LIMITS -->
+    <section class="view-section" id="view-positions">
+      <div class="hero-header">
+        <h1 class="hero-title">Live <span>Positions &amp; Limits</span></h1>
+        <span style="font-size: 13px; color: var(--text-secondary);" id="posLimitQuota">Max Slots: 8</span>
+      </div>
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Open Positions (<span id="openPosCount">0</span>)</div>
+          </div>
+          <div id="openPositionsList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Pending Limit Orders (<span id="pendingOrdCount">0</span>)</div>
+          </div>
+          <div id="pendingOrdersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ALL CLOSED TRADES -->
+    <section class="view-section" id="view-trades">
+      <div class="hero-header">
+        <h1 class="hero-title">Closed <span>Transactions</span></h1>
+        <input type="text" class="search-input" style="max-width: 260px; margin-bottom: 0;" id="fullTradesSearch" placeholder="Search symbol, market, reason..." />
+      </div>
+      <div class="card">
+        <div class="table-wrap" id="fullTradesTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: LIVE DATA SYNC SETTINGS -->
+    <section class="view-section" id="view-settings">
+      <div class="hero-header">
+        <h1 class="hero-title">Live Sync <span>Settings</span></h1>
+      </div>
+      <div class="cards-2col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Real Bot Data Connector</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sourceMode">Active Data Source</label>
+            <select class="form-select" id="sourceMode">
+              <option value="firebase">Firebase Spark Real-Time (Cloud Firestore)</option>
+              <option value="auto">Auto Repo Sync (Same-Origin ./paper_ledger.json)</option>
+              <option value="github">GitHub Live Raw (Public Repo Feed)</option>
+            </select>
+          </div>
+
+          <div id="githubFields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="ghUser">GitHub Username</label>
+              <input class="form-input" id="ghUser" placeholder="e.g. mohith-dev" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ghRepo">Repository Name</label>
+              <input class="form-input" id="ghRepo" value="ICI-ai-paper-bot" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ghBranch">Branch</label>
+              <input class="form-input" id="ghBranch" value="main" />
+            </div>
+          </div>
+
+          <div id="firebaseFields">
+            <div class="form-group">
+              <label class="form-label" for="fbConfigInput">Firebase Web App Config (JSON)</label>
+              <textarea class="form-textarea" id="fbConfigInput"></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-white" id="saveSettingsBtn">Save &amp; Sync Live Data</button>
+            <button class="btn-ghost" id="testSyncBtn">Test Connection</button>
+          </div>
+          <p id="settingsStatus" style="margin-top: 12px; font-size: 12.5px; color: var(--text-secondary);"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">About ICT Pulse</div>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 16px;">
+            Real-time telemetry interface for the 1H/4H/Daily ICT + LightGBM Global Paper-Trading Bot scanning 20 instruments across India, US, Crypto, and Forex on GitHub Actions.
+          </p>
+          <div class="pos-card">
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Sync Architecture</div>
+            <div style="font-size: 13px; line-height: 1.6;">
+              &bull; <strong>Firebase Spark Free Tier:</strong> Instant WebSocket push via Cloud Firestore (<code>ict-paperbot</code> &rarr; <code>bot_state/live</code>).<br />
+              &bull; <strong>Auto / GitHub Fallback:</strong> Optional polling of <code>paper_ledger.json</code> &amp; <code>trades.csv</code> every 60 seconds.
+            </div>
+          </div>
+          <div style="margin-top: auto; padding-top: 12px;">
+            <span class="credits-pill">Created by Y.MOHITH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Footer with Credits -->
+    <footer class="app-footer">
+      <span id="footerSyncInfo">Live telemetry ready &middot; Cloud Firestore Real-Time</span>
+      <span class="credits-pill">Created by Y.MOHITH</span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    // Pre-wired live Firebase Web App configuration (ict-paperbot)
+    const DEFAULT_GITHUB_USER = "";
+    const DEFAULT_GITHUB_REPO = "ICI-ai-paper-bot";
+    const DEFAULT_GITHUB_BRANCH = "main";
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCqEe9c_xztEC9AyDl2ytTo7XE2Om-4kB0",
+      authDomain: "ict-paperbot.firebaseapp.com",
+      projectId: "ict-paperbot",
+      storageBucket: "ict-paperbot.firebasestorage.app",
+      messagingSenderId: "937427212747",
+      appId: "1:937427212747:web:b6b8d9dd462e838dd97e4e",
+      measurementId: "G-18533F09L7"
+    };
+
+    const STORAGE_KEY = "ict_pulse_live_sync_v3";
+    const MARKET_COLORS = {
+      INDIA: "#FBBF24",
+      US: "#5AB4FF",
+      CRYPTO: "#A78BFA",
+      FOREX: "#4ADE80",
+    };
+
+    let state = {
+      ledger: {
+        initial_capital: 100000,
+        equity: 100000,
+        risk_per_trade: 0.0075,
+        max_open_positions: 8,
+        pending_orders: {},
+        open_positions: {},
+        last_run_utc: null,
+        total_closed_trades: 0,
+        last_ml_summary: {},
+      },
+      trades: [],
+      range: "all",
+      sourceLabel: "CONNECTING",
+    };
+
+    let equityChart = null;
+    let firestoreUnsub = null;
+    let pollTimer = null;
+
+    function initEqualizerBars() {
+      const pWrap = document.getElementById("purpleEqBars");
+      const gWrap = document.getElementById("grayEqBars");
+      pWrap.innerHTML = "";
+      gWrap.innerHTML = "";
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement("div");
+        d.className = "eq-bar";
+        pWrap.appendChild(d);
+      }
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement("div");
+        d.className = "eq-bar";
+        gWrap.appendChild(d);
+      }
+    }
+
+    function fmtINR(val, signed = false) {
+      const num = Number(val || 0);
+      const absStr = Math.abs(num).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      if (signed) return `${num >= 0 ? "+" : "-"}₹${absStr}`;
+      return `${num < 0 ? "-" : ""}₹${absStr}`;
+    }
+
+    function fmtPrice(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "—";
+      if (Math.abs(n) >= 1000) return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      if (Math.abs(n) >= 10) return n.toFixed(2);
+      return n.toFixed(4);
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return "Awaiting first scan";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    }
+
+    function parseCSV(text) {
+      if (!text || !text.trim()) return [];
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map((h) => h.trim());
+      const numCols = new Set([
+        "direction", "entry_price", "stop_loss", "tp1_price", "tp2_price",
+        "qty", "gross_pnl", "fees", "net_pnl", "r_multiple", "equity_after"
+      ]);
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",");
+        if (cols.length < headers.length) continue;
+        const row = {};
+        headers.forEach((h, idx) => {
+          const val = (cols[idx] || "").trim();
+          row[h] = numCols.has(h) ? parseFloat(val) || 0 : val;
+        });
+        out.push(row);
+      }
+      return out;
+    }
+
+    function loadSettings() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (_) {}
+
+      let detectedUser = DEFAULT_GITHUB_USER;
+      if (!detectedUser && window.location.hostname.endsWith(".github.io")) {
+        detectedUser = window.location.hostname.replace(".github.io", "");
+      }
+
+      return {
+        mode: saved.mode || "firebase",
+        ghUser: saved.ghUser || detectedUser || "",
+        ghRepo: saved.ghRepo || DEFAULT_GITHUB_REPO,
+        ghBranch: saved.ghBranch || DEFAULT_GITHUB_BRANCH,
+        fbConfig: saved.fbConfig || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2),
+      };
+    }
+
+    function saveSettings(cfg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    }
+
+    function setLiveStatus(status, label, bannerMsg = "") {
+      const dot = document.getElementById("liveDot");
+      const text = document.getElementById("liveBadgeText");
+      const banner = document.getElementById("syncBanner");
+      const bannerText = document.getElementById("syncBannerText");
+
+      dot.className = "live-dot" + (status === "ok" ? " connected" : status === "err" ? " error" : "");
+      text.textContent = label;
+      state.sourceLabel = label;
+
+      if (bannerMsg) {
+        bannerText.textContent = bannerMsg;
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function getFilteredTrades() {
+      const now = Date.now();
+      const trades = state.trades || [];
+      if (state.range === "week") {
+        return trades.filter((t) => now - new Date(t.exit_time || t.entry_time).getTime() <= 7 * 86400000);
+      }
+      if (state.range === "month") {
+        return trades.filter((t) => now - new Date(t.exit_time || t.entry_time).getTime() <= 30 * 86400000);
+      }
+      return trades;
+    }
+
+    function renderAll() {
+      const ledger = state.ledger || {};
+      const trades = getFilteredTrades();
+      const allTrades = state.trades || [];
+      const initCap = Number(ledger.initial_capital || 100000);
+      const equity = Number(ledger.equity || initCap);
+      const netPnl = equity - initCap;
+      const pct = initCap ? (netPnl / initCap) * 100 : 0;
+
+      const openEntries = Object.entries(ledger.open_positions || {});
+      const pendingEntries = Object.entries(ledger.pending_orders || {});
+
+      document.getElementById("heroEquity").textContent = fmtINR(equity);
+      const deltaEl = document.getElementById("heroDelta");
+      deltaEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+      deltaEl.className = "equity-delta " + (pct > 0 ? "pos" : pct < 0 ? "neg" : "");
+      document.getElementById("heroActiveCount").textContent = `${openEntries.length} Open / ${pendingEntries.length} Pending`;
+
+      const wins = trades.filter((t) => Number(t.net_pnl) > 0);
+      const losses = trades.filter((t) => Number(t.net_pnl) < 0);
+      const liveWr = trades.length ? (wins.length / trades.length) * 100 : 0;
+      const gp = wins.reduce((s, t) => s + Number(t.net_pnl || 0), 0);
+      const gl = Math.abs(losses.reduce((s, t) => s + Number(t.net_pnl || 0), 0));
+      const pf = gl > 0 ? (gp / gl).toFixed(2) : (gp > 0 ? "Inf" : "—");
+
+      const ml = ledger.last_ml_summary || {};
+      const aiSamples = ml.samples || 0;
+      const aiWr = ml.oof_filtered_win_rate_pct != null ? `${ml.oof_filtered_win_rate_pct}%` : "—";
+
+      document.getElementById("metricNetPnl").textContent = fmtINR(netPnl, true);
+      document.getElementById("metricLiveWr").textContent = trades.length ? `${liveWr.toFixed(1)}%` : "0.0%";
+      document.getElementById("metricAiSetups").textContent = `${aiSamples} Setups`;
+      document.getElementById("metricAiWr").textContent = aiWr;
+      document.getElementById("metricClosedCount").textContent = `${allTrades.length} Closed`;
+      document.getElementById("metricProfitFactor").textContent = pf;
+      document.getElementById("footerStartLabel").textContent = `Capital: ${fmtINR(initCap)}`;
+      document.getElementById("footerLastRun").textContent = `Last Bot Scan: ${fmtTime(ledger.last_run_utc)}`;
+      document.getElementById("footerSyncInfo").textContent =
+        `Source: ${state.sourceLabel} · Last Scan: ${fmtTime(ledger.last_run_utc)}`;
+
+      renderEquityChart(trades, initCap, equity);
+      renderHeatmap(allTrades);
+      renderRecentList(trades, openEntries, pendingEntries);
+      renderAnalyticsTables(ml, allTrades);
+      renderPositionsView(openEntries, pendingEntries, ledger.max_open_positions || 8);
+      renderFullTradesTable(allTrades);
+    }
+
+    function renderEquityChart(trades, initCap, currentEquity) {
+      const ctx = document.getElementById("equityChart").getContext("2d");
+      let labels = [];
+      let eqData = [];
+      let baseData = [];
+
+      if (trades.length > 0) {
+        labels.push("Start");
+        eqData.push(initCap);
+        baseData.push(initCap);
+        trades.forEach((t, idx) => {
+          const d = new Date(t.exit_time || t.entry_time);
+          labels.push(Number.isNaN(d.getTime()) ? `#${idx + 1}` : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }));
+          eqData.push(Number(t.equity_after || currentEquity));
+          baseData.push(initCap);
+        });
+        document.getElementById("chartSubLabel").textContent = `${trades.length} Closed Trades`;
+      } else {
+        labels = ["Start", "Live"];
+        eqData = [initCap, currentEquity];
+        baseData = [initCap, initCap];
+        document.getElementById("chartSubLabel").textContent = "Awaiting First Close";
+      }
+
+      if (equityChart) equityChart.destroy();
+      equityChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Virtual Equity",
+              data: eqData,
+              borderColor: "#C5F56B",
+              backgroundColor: "rgba(197, 245, 107, 0.08)",
+              borderWidth: 2.2,
+              tension: 0.42,
+              fill: true,
+              pointRadius: trades.length > 12 ? 0 : 3,
+              pointHoverRadius: 5,
+              pointBackgroundColor: "#C5F56B",
+            },
+            {
+              label: "Initial Capital",
+              data: baseData,
+              borderColor: "#5C5C6B",
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              tension: 0,
+              fill: false,
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#1D1D26",
+              borderColor: "#323242",
+              borderWidth: 1,
+              titleColor: "#F5F5F7",
+              bodyColor: "#C5F56B",
+              callbacks: {
+                label: (c) => `${c.dataset.label}: ${fmtINR(c.parsed.y)}`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#6E6E7E", font: { size: 10 }, maxTicksLimit: 6 },
+            },
+            y: {
+              grid: { color: "rgba(255,255,255,0.04)" },
+              ticks: {
+                color: "#6E6E7E",
+                font: { size: 10 },
+                callback: (v) => "₹" + Number(v).toLocaleString("en-IN"),
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderHeatmap(trades) {
+      const slots = [
+        { label: "00-04", start: 0, end: 4 },
+        { label: "04-08", start: 4, end: 8 },
+        { label: "08-12", start: 8, end: 12 },
+        { label: "12-16", start: 12, end: 16 },
+        { label: "16-20", start: 16, end: 20 },
+        { label: "20-24", start: 20, end: 24 },
+      ];
+      const grid = Array.from({ length: 6 }, () => Array(7).fill(0));
+      let maxVal = 0;
+
+      trades.forEach((t) => {
+        const d = new Date(t.entry_time || t.exit_time);
+        if (Number.isNaN(d.getTime())) return;
+        const dayIdx = (d.getUTCDay() + 6) % 7;
+        const hr = d.getUTCHours();
+        const slotIdx = Math.min(5, Math.floor(hr / 4));
+        grid[slotIdx][dayIdx] += 1;
+        if (grid[slotIdx][dayIdx] > maxVal) maxVal = grid[slotIdx][dayIdx];
+      });
+
+      const container = document.getElementById("heatmapRows");
+      container.innerHTML = "";
+      slots.forEach((s, rIdx) => {
+        const row = document.createElement("div");
+        row.className = "heatmap-row";
+        const lbl = document.createElement("div");
+        lbl.className = "heatmap-time";
+        lbl.textContent = s.label;
+        row.appendChild(lbl);
+
+        for (let c = 0; c < 7; c++) {
+          const val = grid[rIdx][c];
+          const cell = document.createElement("div");
+          let cls = "heat-cell";
+          if (maxVal > 0 && val > 0) {
+            const ratio = val / maxVal;
+            if (ratio >= 0.75) cls += " heat-l4";
+            else if (ratio >= 0.5) cls += " heat-l3";
+            else if (ratio >= 0.25) cls += " heat-l2";
+            else cls += " heat-l1";
+          }
+          cell.className = cls;
+          cell.title = `${val} trade(s) during ${s.label} UTC`;
+          row.appendChild(cell);
+        }
+        container.appendChild(row);
+      });
+      document.getElementById("heatmapCountLabel").textContent =
+        trades.length ? `${trades.length} Executions` : "UTC 4H Blocks";
+    }
+
+    function renderRecentList(trades, openEntries, pendingEntries) {
+      const q = (document.getElementById("recentSearch").value || "").toLowerCase().trim();
+      const wrap = document.getElementById("recentTxList");
+      wrap.innerHTML = "";
+
+      if (trades.length > 0) {
+        document.getElementById("recentCardTitle").textContent = "Recent trades";
+        const filtered = [...trades].reverse().filter((t) =>
+          !q || `${t.symbol} ${t.market} ${t.exit_reason}`.toLowerCase().includes(q)
+        );
+        document.getElementById("recentCountBadge").textContent = String(filtered.length);
+        if (!filtered.length) {
+          wrap.innerHTML = `<div class="empty-state">No matching closed trades.</div>`;
+          return;
+        }
+        filtered.slice(0, 10).forEach((t) => {
+          const pnl = Number(t.net_pnl || 0);
+          const color = MARKET_COLORS[t.market] || "#8B6BFF";
+          const row = document.createElement("div");
+          row.className = "tx-row";
+          row.innerHTML = `
+            <div>
+              <div class="tx-sym">${t.symbol}</div>
+              <div class="tx-sub">${t.exit_reason || "CLOSED"} &middot; ${Number(t.r_multiple || 0).toFixed(2)}R</div>
+            </div>
+            <div><span class="mkt-pill"><span class="mkt-dot" style="background:${color};"></span>${t.market}</span></div>
+            <div class="tx-amt ${pnl >= 0 ? "pos" : "neg"}">${fmtINR(pnl, true)}</div>
+          `;
+          wrap.appendChild(row);
+        });
+        return;
+      }
+
+      const activeItems = [
+        ...openEntries.map(([sym, p]) => ({
+          sym, market: p.market || "GLOBAL", sub: `${p.direction === 1 ? "LONG" : "SHORT"} OPEN`, val: fmtPrice(p.entry), cls: "pos"
+        })),
+        ...pendingEntries.map(([sym, o]) => ({
+          sym, market: o.market || "GLOBAL", sub: `LIMIT · AI ${Math.round((o.ai_win_prob || 0) * 100)}%`, val: fmtPrice(o.entry), cls: "neutral"
+        })),
+      ].filter((x) => !q || `${x.sym} ${x.market} ${x.sub}`.toLowerCase().includes(q));
+
+      document.getElementById("recentCardTitle").textContent = activeItems.length ? "Active signals" : "Recent trades";
+      document.getElementById("recentCountBadge").textContent = String(activeItems.length);
+
+      if (!activeItems.length) {
+        wrap.innerHTML = `<div class="empty-state">No closed trades or active orders yet.<br />Live bot executions will appear here automatically after the next hourly scan.</div>`;
+        return;
+      }
+
+      activeItems.forEach((item) => {
+        const color = MARKET_COLORS[item.market] || "#8B6BFF";
+        const row = document.createElement("div");
+        row.className = "tx-row";
+        row.innerHTML = `
+          <div>
+            <div class="tx-sym">${item.sym}</div>
+            <div class="tx-sub">${item.sub}</div>
+          </div>
+          <div><span class="mkt-pill"><span class="mkt-dot" style="background:${color};"></span>${item.market}</span></div>
+          <div class="tx-amt ${item.cls}">@ ${item.val}</div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderAnalyticsTables(ml, allTrades) {
+      const thresh = ml.active_threshold != null ? Math.round(ml.active_threshold * 100) : null;
+      document.getElementById("analyticsGateLabel").textContent =
+        ml.status === "trained"
+          ? (thresh > 0 ? `Active Gate: AI P(Win) >= ${thresh}%` : "Active Gate: Rules-Only Auto-Selected")
+          : `AI Status: ${ml.status || "Pending Scan"}`;
+
+      const mlWrap = document.getElementById("mlMarketTableWrap");
+      const byMkt = ml.oof_by_market || {};
+      const mktKeys = Object.keys(byMkt);
+      if (!mktKeys.length) {
+        mlWrap.innerHTML = `<div class="empty-state">Walk-forward backtest data will populate once synced with <code>bot_state/live</code>.</div>`;
+      } else {
+        let html = `<table><thead><tr><th>Market</th><th>OOF Setups</th><th>Rules WR</th><th>Approved</th><th>Gate WR</th></tr></thead><tbody>`;
+        mktKeys.forEach((m) => {
+          const info = byMkt[m];
+          html += `<tr>
+            <td><strong>${m}</strong></td>
+            <td>${info.oof_setups}</td>
+            <td>${info.baseline_wr_pct}%</td>
+            <td>${info.ai_approved}</td>
+            <td style="color:var(--accent-lime);font-weight:600;">${info.ai_wr_pct != null ? info.ai_wr_pct + "%" : "—"}</td>
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+        mlWrap.innerHTML = html;
+      }
+
+      const liveWrap = document.getElementById("liveMarketTableWrap");
+      if (!allTrades.length) {
+        liveWrap.innerHTML = `<div class="empty-state">No closed paper trades yet. Market breakdown updates automatically as trades close.</div>`;
+      } else {
+        const grouped = {};
+        allTrades.forEach((t) => {
+          const m = t.market || "OTHER";
+          if (!grouped[m]) grouped[m] = { n: 0, w: 0, pnl: 0 };
+          grouped[m].n += 1;
+          if (Number(t.net_pnl) > 0) grouped[m].w += 1;
+          grouped[m].pnl += Number(t.net_pnl || 0);
+        });
+        let html = `<table><thead><tr><th>Market</th><th>Trades</th><th>Win Rate</th><th>Net P&amp;L</th></tr></thead><tbody>`;
+        Object.entries(grouped).forEach(([m, g]) => {
+          html += `<tr>
+            <td><strong>${m}</strong></td>
+            <td>${g.n}</td>
+            <td>${((g.w / g.n) * 100).toFixed(1)}%</td>
+            <td style="color:${g.pnl >= 0 ? "var(--accent-green)" : "var(--accent-red)"};font-weight:600;">${fmtINR(g.pnl, true)}</td>
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+        liveWrap.innerHTML = html;
+      }
+    }
+
+    function renderPositionsView(openEntries, pendingEntries, maxSlots) {
+      document.getElementById("posLimitQuota").textContent = `Active Slots: ${openEntries.length + pendingEntries.length} / ${maxSlots}`;
+      document.getElementById("openPosCount").textContent = String(openEntries.length);
+      document.getElementById("pendingOrdCount").textContent = String(pendingEntries.length);
+
+      const openWrap = document.getElementById("openPositionsList");
+      if (!openEntries.length) {
+        openWrap.innerHTML = `<div class="empty-state">No open positions currently active.</div>`;
+      } else {
+        openWrap.innerHTML = openEntries.map(([sym, p]) => `
+          <div class="pos-card">
+            <div class="pos-card-top">
+              <div><strong>${sym}</strong> <span style="font-size:11.5px;color:var(--text-muted);">&middot; ${p.market}</span></div>
+              <span class="side-badge ${p.direction === 1 ? "long" : "short"}">${p.direction === 1 ? "LONG" : "SHORT"}</span>
+            </div>
+            <div class="pos-metrics">
+              <div><span>Entry</span>${fmtPrice(p.entry)}</div>
+              <div><span>Stop Loss</span>${fmtPrice(p.sl)} ${p.be_activated ? "(BE)" : ""}</div>
+              <div><span>TP2 Runner</span>${fmtPrice(p.tp2)}</div>
+              <div><span>Risk (INR)</span>${fmtINR(p.risk_dollars)}</div>
+              <div><span>TP1 (80%)</span>${p.tp1_hit ? "Hit" : "Open"}</div>
+              <div><span>Opened</span>${fmtTime(p.entry_time)}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const pendWrap = document.getElementById("pendingOrdersList");
+      if (!pendingEntries.length) {
+        pendWrap.innerHTML = `<div class="empty-state">No pending limit orders waiting for pullback fill.</div>`;
+      } else {
+        pendWrap.innerHTML = pendingEntries.map(([sym, o]) => `
+          <div class="pos-card">
+            <div class="pos-card-top">
+              <div><strong>${sym}</strong> <span style="font-size:11.5px;color:var(--text-muted);">&middot; ${o.market}</span></div>
+              <span class="side-badge ${o.direction === 1 ? "long" : "short"}">${o.direction === 1 ? "BUY LIMIT" : "SELL LIMIT"}</span>
+            </div>
+            <div class="pos-metrics">
+              <div><span>Limit Entry</span>${fmtPrice(o.entry)}</div>
+              <div><span>Stop Loss</span>${fmtPrice(o.sl)}</div>
+              <div><span>TP2 Target</span>${fmtPrice(o.tp2)}</div>
+              <div><span>AI Confidence</span>${Math.round((o.ai_win_prob || 0) * 100)}%</div>
+              <div><span>Bars Elapsed</span>${o.bars_elapsed || 0} / 10</div>
+              <div><span>Created</span>${fmtTime(o.created_bar_time)}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderFullTradesTable(allTrades) {
+      const q = (document.getElementById("fullTradesSearch").value || "").toLowerCase().trim();
+      const wrap = document.getElementById("fullTradesTableWrap");
+      const filtered = [...allTrades].reverse().filter((t) =>
+        !q || `${t.symbol} ${t.market} ${t.exit_reason}`.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state">No closed paper trades logged yet.</div>`;
+        return;
+      }
+
+      let html = `<table><thead><tr>
+        <th>Exit Time</th><th>Market</th><th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Reason</th><th>R-Mult</th><th>Net P&amp;L</th><th>Equity After</th>
+      </tr></thead><tbody>`;
+      filtered.forEach((t) => {
+        const pnl = Number(t.net_pnl || 0);
+        html += `<tr>
+          <td>${fmtTime(t.exit_time)}</td>
+          <td>${t.market}</td>
+          <td><strong>${t.symbol}</strong></td>
+          <td>${Number(t.direction) === 1 ? "LONG" : "SHORT"}</td>
+          <td>${fmtPrice(t.entry_price)}</td>
+          <td>${t.exit_reason}</td>
+          <td>${Number(t.r_multiple || 0).toFixed(2)}R</td>
+          <td style="color:${pnl >= 0 ? "var(--accent-green)" : "var(--accent-red)"};font-weight:600;">${fmtINR(pnl, true)}</td>
+          <td>${fmtINR(t.equity_after)}</td>
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
+    async function stopActiveListeners() {
+      if (firestoreUnsub) {
+        firestoreUnsub();
+        firestoreUnsub = null;
+      }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    async function fetchFromUrls(ledgerUrl, csvUrl, badgeLabel) {
+      const bust = `?t=${Date.now()}`;
+      const ledgerRes = await fetch(ledgerUrl + bust, { cache: "no-store" });
+      if (!ledgerRes.ok) throw new Error(`HTTP ${ledgerRes.status} reading paper_ledger.json`);
+      const ledgerData = await ledgerRes.json();
+
+      let trades = [];
+      try {
+        const csvRes = await fetch(csvUrl + bust, { cache: "no-store" });
+        if (csvRes.ok) {
+          trades = parseCSV(await csvRes.text());
+        }
+      } catch (_) {}
+
+      state.ledger = ledgerData;
+      state.trades = trades;
+      setLiveStatus("ok", badgeLabel);
+      renderAll();
+    }
+
+    async function connectLiveSource() {
+      await stopActiveListeners();
+      const cfg = loadSettings();
+
+      if (cfg.mode === "firebase") {
+        if (!cfg.fbConfig.trim()) {
+          setLiveStatus("err", "FIREBASE UNSET", "Paste your Firebase Web App Config JSON in Settings to enable real-time Firestore sync.");
+          renderAll();
+          return;
+        }
+        try {
+          const fbObj = JSON.parse(cfg.fbConfig);
+          for (const existing of getApps()) {
+            await deleteApp(existing);
+          }
+          const app = initializeApp(fbObj);
+          const db = getFirestore(app);
+          setLiveStatus("connecting", "CONNECTING FIRESTORE...");
+          firestoreUnsub = onSnapshot(
+            doc(db, "bot_state", "live"),
+            (snap) => {
+              if (!snap.exists()) {
+                setLiveStatus(
+                  "err",
+                  "WAITING FOR BOT PUSH",
+                  "Connected to ict-paperbot Firestore, but `bot_state/live` has no data yet. Run your GitHub Actions workflow once with FIREBASE_SERVICE_ACCOUNT set."
+                );
+                renderAll();
+                return;
+              }
+              const data = snap.data();
+              state.ledger = data.ledger || state.ledger;
+              state.trades = Array.isArray(data.trades) ? data.trades : [];
+              setLiveStatus("ok", "LIVE · FIRESTORE");
+              renderAll();
+            },
+            (err) => {
+              setLiveStatus("err", "FIRESTORE ERROR", `Firestore listener error: ${err.message}`);
+              renderAll();
+            }
+          );
+        } catch (err) {
+          setLiveStatus("err", "INVALID CONFIG", `Invalid Firebase Config JSON: ${err.message}`);
+          renderAll();
+        }
+        return;
+      }
+
+      if (cfg.mode === "github") {
+        if (!cfg.ghUser.trim()) {
+          setLiveStatus("err", "SET GITHUB USER", "Enter your GitHub username in Settings to stream live data from ICI-ai-paper-bot.");
+          renderAll();
+          return;
+        }
+        const base = `https://raw.githubusercontent.com/${cfg.ghUser.trim()}/${cfg.ghRepo.trim()}/${cfg.ghBranch.trim()}`;
+        const runFetch = async () => {
+          try {
+            await fetchFromUrls(`${base}/paper_ledger.json`, `${base}/trades.csv`, "LIVE · GITHUB");
+          } catch (err) {
+            setLiveStatus("err", "SYNC FAILED", `Could not fetch from ${cfg.ghUser}/${cfg.ghRepo} (${err.message}).`);
+            renderAll();
+          }
+        };
+        await runFetch();
+        pollTimer = setInterval(runFetch, 60000);
+        return;
+      }
+
+      const runAuto = async () => {
+        try {
+          await fetchFromUrls("./paper_ledger.json", "./trades.csv", "LIVE · REPO SYNC");
+        } catch (_) {
+          setLiveStatus(
+            "err",
+            "SETUP REQUIRED",
+            "Deploy index.html inside your ICI-ai-paper-bot repo or switch to Firebase Spark Real-Time in Settings."
+          );
+          renderAll();
+        }
+      };
+      await runAuto();
+      pollTimer = setInterval(runAuto, 60000);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.view === viewName);
+      });
+    }
+
+    function syncSettingsForm() {
+      const cfg = loadSettings();
+      document.getElementById("sourceMode").value = cfg.mode;
+      document.getElementById("ghUser").value = cfg.ghUser;
+      document.getElementById("ghRepo").value = cfg.ghRepo;
+      document.getElementById("ghBranch").value = cfg.ghBranch;
+      document.getElementById("fbConfigInput").value = cfg.fbConfig;
+      toggleSourceFields(cfg.mode);
+    }
+
+    function toggleSourceFields(mode) {
+      document.getElementById("githubFields").style.display = mode === "github" ? "block" : "none";
+      document.getElementById("firebaseFields").style.display = mode === "firebase" ? "block" : "none";
+    }
+
+    document.getElementById("navPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-pill");
+      if (btn) switchView(btn.dataset.view);
+    });
+
+    document.getElementById("rangePills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".range-pill");
+      if (!btn) return;
+      state.range = btn.dataset.range;
+      document.querySelectorAll(".range-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderAll();
+    });
+
+    document.getElementById("sourceMode").addEventListener("change", (e) => toggleSourceFields(e.target.value));
+    document.getElementById("liveBadge").addEventListener("click", () => switchView("settings"));
+    document.getElementById("bannerSettingsBtn").addEventListener("click", () => switchView("settings"));
+    document.getElementById("heroSourceBtn").addEventListener("click", () => switchView("settings"));
+    document.getElementById("heroViewTradesBtn").addEventListener("click", () => switchView("trades"));
+    document.getElementById("refreshBtn").addEventListener("click", () => connectLiveSource());
+    document.getElementById("heroSyncBtn").addEventListener("click", () => connectLiveSource());
+    document.getElementById("recentSearch").addEventListener("input", () => renderAll());
+    document.getElementById("fullTradesSearch").addEventListener("input", () => renderAll());
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const cfg = {
+        mode: document.getElementById("sourceMode").value,
+        ghUser: document.getElementById("ghUser").value.trim(),
+        ghRepo: document.getElementById("ghRepo").value.trim() || "ICI-ai-paper-bot",
+        ghBranch: document.getElementById("ghBranch").value.trim() || "main",
+        fbConfig: document.getElementById("fbConfigInput").value.trim(),
+      };
+      saveSettings(cfg);
+      document.getElementById("settingsStatus").textContent = "Saved. Syncing live bot data...";
+      await connectLiveSource();
+      document.getElementById("settingsStatus").textContent = `Active status: ${state.sourceLabel}`;
+    });
+
+    document.getElementById("testSyncBtn").addEventListener("click", async () => {
+      document.getElementById("settingsStatus").textContent = "Testing live connection...";
+      await connectLiveSource();
+      document.getElementById("settingsStatus").textContent = `Connection result: ${state.sourceLabel}`;
+    });
+
+    initEqualizerBars();
+    syncSettingsForm();
+    renderAll();
+    connectLiveSource();
+  </script>
+</body>
+</html>
