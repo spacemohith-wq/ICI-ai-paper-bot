@@ -3,30 +3,42 @@
   "equity": 100000.0,
   "risk_per_trade": 0.0075,
   "max_open_positions": 8,
-  "pending_orders": {},
+  "pending_orders": {
+    "BTC-USD": {
+      "market": "CRYPTO",
+      "created_bar_time": "2026-12-17T15:00:00+00:00",
+      "last_checked_bar": "2026-12-17T15:00:00+00:00",
+      "bars_elapsed": 0,
+      "direction": -1,
+      "entry": 45635.16816,
+      "sl": 46384.61063,
+      "tp2": 42485.35938,
+      "ai_win_prob": 0.632
+    }
+  },
   "open_positions": {},
-  "last_run_utc": "2026-12-17T09:21:45.673631+00:00",
+  "last_run_utc": "2026-12-17T16:19:52.613013+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 2751,
+    "samples": 3261,
     "active_threshold": 0.0,
-    "oof_total_setups": 2293,
-    "oof_baseline_win_rate_pct": 64.5,
-    "oof_passed_gate": 2293,
-    "oof_filtered_win_rate_pct": 64.5,
+    "oof_total_setups": 2718,
+    "oof_baseline_win_rate_pct": 64.09,
+    "oof_passed_gate": 2718,
+    "oof_filtered_win_rate_pct": 64.09,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 1105,
-        "baseline_wr_pct": 64.43,
-        "ai_approved": 1105,
-        "ai_wr_pct": 64.43
+        "oof_setups": 1349,
+        "baseline_wr_pct": 63.31,
+        "ai_approved": 1349,
+        "ai_wr_pct": 63.31
       },
       "FOREX": {
-        "oof_setups": 654,
-        "baseline_wr_pct": 62.54,
-        "ai_approved": 654,
-        "ai_wr_pct": 62.54
+        "oof_setups": 834,
+        "baseline_wr_pct": 63.43,
+        "ai_approved": 834,
+        "ai_wr_pct": 63.43
       },
       "INDIA": {
         "oof_setups": 263,
@@ -35,11 +47,33 @@
         "ai_wr_pct": 66.54
       },
       "US": {
-        "oof_setups": 271,
-        "baseline_wr_pct": 67.53,
-        "ai_approved": 271,
-        "ai_wr_pct": 67.53
+        "oof_setups": 272,
+        "baseline_wr_pct": 67.65,
+        "ai_approved": 272,
+        "ai_wr_pct": 67.65
       }
     }
+  },
+  "symbol_last_processed_bar": {
+    "RELIANCE.NS": "2026-12-17T09:45:00+00:00",
+    "HDFCBANK.NS": "2026-12-17T09:45:00+00:00",
+    "ICICIBANK.NS": "2026-12-17T09:45:00+00:00",
+    "TCS.NS": "2026-12-17T09:45:00+00:00",
+    "INFY.NS": "2026-12-17T09:45:00+00:00",
+    "SBIN.NS": "2026-12-17T09:45:00+00:00",
+    "AAPL": "2026-12-17T14:30:00+00:00",
+    "MSFT": "2026-12-17T14:30:00+00:00",
+    "NVDA": "2026-12-17T14:30:00+00:00",
+    "AMZN": "2026-12-17T14:30:00+00:00",
+    "META": "2026-12-17T14:30:00+00:00",
+    "TSLA": "2026-12-17T14:30:00+00:00",
+    "BTC-USD": "2026-12-17T15:00:00+00:00",
+    "ETH-USD": "2026-12-17T15:00:00+00:00",
+    "SOL-USD": "2026-12-17T15:00:00+00:00",
+    "BNB-USD": "2026-12-17T15:00:00+00:00",
+    "EURUSD=X": "2026-12-17T15:00:00+00:00",
+    "GBPUSD=X": "2026-12-17T15:00:00+00:00",
+    "USDJPY=X": "2026-12-17T15:00:00+00:00",
+    "AUDUSD=X": "2026-12-17T15:00:00+00:00"
   }
 }
