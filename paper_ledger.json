@@ -3,12 +3,24 @@
   "equity": 97621.48,
   "risk_per_trade": 0.0075,
   "max_open_positions": 8,
-  "pending_orders": {},
+  "pending_orders": {
+    "CL=F": {
+      "market": "METALS",
+      "created_bar_time": "2026-12-18T16:00:00+00:00",
+      "last_checked_bar": "2026-12-18T16:00:00+00:00",
+      "bars_elapsed": 0,
+      "direction": -1,
+      "entry": 80.88,
+      "sl": 81.73181,
+      "tp2": 75.57,
+      "ai_win_prob": 0.693
+    }
+  },
   "open_positions": {
     "XRP-USD": {
       "market": "CRYPTO",
       "entry_time": "2026-12-18T00:00:00+00:00",
-      "last_checked_bar": "2026-12-18T15:00:00+00:00",
+      "last_checked_bar": "2026-12-18T16:00:00+00:00",
       "direction": -1,
       "entry": 0.773,
       "initial_sl": 0.79559,
@@ -24,45 +36,45 @@
       "be_activated": true
     }
   },
-  "last_run_utc": "2026-12-18T16:17:37.425885+00:00",
+  "last_run_utc": "2026-12-18T17:08:26.327546+00:00",
   "total_closed_trades": 3,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 5435,
+    "samples": 5444,
     "active_threshold": 0.0,
-    "oof_total_setups": 4530,
-    "oof_baseline_win_rate_pct": 65.25,
-    "oof_passed_gate": 4530,
-    "oof_filtered_win_rate_pct": 65.25,
+    "oof_total_setups": 4537,
+    "oof_baseline_win_rate_pct": 65.44,
+    "oof_passed_gate": 4537,
+    "oof_filtered_win_rate_pct": 65.44,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 2016,
-        "baseline_wr_pct": 64.14,
-        "ai_approved": 2016,
-        "ai_wr_pct": 64.14
+        "oof_setups": 2013,
+        "baseline_wr_pct": 64.33,
+        "ai_approved": 2013,
+        "ai_wr_pct": 64.33
       },
       "FOREX": {
-        "oof_setups": 1254,
-        "baseline_wr_pct": 65.15,
-        "ai_approved": 1254,
-        "ai_wr_pct": 65.15
+        "oof_setups": 1262,
+        "baseline_wr_pct": 65.21,
+        "ai_approved": 1262,
+        "ai_wr_pct": 65.21
       },
       "INDIA": {
-        "oof_setups": 354,
-        "baseline_wr_pct": 67.8,
-        "ai_approved": 354,
-        "ai_wr_pct": 67.8
+        "oof_setups": 355,
+        "baseline_wr_pct": 68.17,
+        "ai_approved": 355,
+        "ai_wr_pct": 68.17
       },
       "METALS": {
-        "oof_setups": 557,
-        "baseline_wr_pct": 67.32,
-        "ai_approved": 557,
-        "ai_wr_pct": 67.32
+        "oof_setups": 555,
+        "baseline_wr_pct": 67.75,
+        "ai_approved": 555,
+        "ai_wr_pct": 67.75
       },
       "US": {
-        "oof_setups": 349,
+        "oof_setups": 352,
         "baseline_wr_pct": 66.19,
-        "ai_approved": 349,
+        "ai_approved": 352,
         "ai_wr_pct": 66.19
       }
     }
@@ -74,34 +86,73 @@
     "TCS.NS": "2026-12-18T09:45:00+00:00",
     "INFY.NS": "2026-12-18T09:45:00+00:00",
     "SBIN.NS": "2026-12-18T09:45:00+00:00",
-    "AAPL": "2026-12-18T14:30:00+00:00",
-    "MSFT": "2026-12-18T14:30:00+00:00",
-    "NVDA": "2026-12-18T14:30:00+00:00",
-    "AMZN": "2026-12-18T14:30:00+00:00",
-    "META": "2026-12-18T14:30:00+00:00",
-    "TSLA": "2026-12-18T14:30:00+00:00",
-    "BTC-USD": "2026-12-18T15:00:00+00:00",
-    "ETH-USD": "2026-12-18T15:00:00+00:00",
-    "SOL-USD": "2026-12-18T15:00:00+00:00",
-    "BNB-USD": "2026-12-18T15:00:00+00:00",
-    "EURUSD=X": "2026-12-18T15:00:00+00:00",
-    "GBPUSD=X": "2026-12-18T15:00:00+00:00",
-    "USDJPY=X": "2026-12-18T15:00:00+00:00",
-    "AUDUSD=X": "2026-12-18T15:00:00+00:00",
+    "AAPL": "2026-12-18T15:30:00+00:00",
+    "MSFT": "2026-12-18T15:30:00+00:00",
+    "NVDA": "2026-12-18T15:30:00+00:00",
+    "AMZN": "2026-12-18T15:30:00+00:00",
+    "META": "2026-12-18T15:30:00+00:00",
+    "TSLA": "2026-12-18T15:30:00+00:00",
+    "BTC-USD": "2026-12-18T16:00:00+00:00",
+    "ETH-USD": "2026-12-18T16:00:00+00:00",
+    "SOL-USD": "2026-12-18T16:00:00+00:00",
+    "BNB-USD": "2026-12-18T16:00:00+00:00",
+    "EURUSD=X": "2026-12-18T16:00:00+00:00",
+    "GBPUSD=X": "2026-12-18T16:00:00+00:00",
+    "USDJPY=X": "2026-12-18T16:00:00+00:00",
+    "AUDUSD=X": "2026-12-18T16:00:00+00:00",
     "LT.NS": "2026-12-18T09:45:00+00:00",
     "ITC.NS": "2026-12-18T09:45:00+00:00",
-    "SPY": "2026-12-18T14:30:00+00:00",
-    "QQQ": "2026-12-18T14:30:00+00:00",
-    "XRP-USD": "2026-12-18T15:00:00+00:00",
-    "AVAX-USD": "2026-12-18T15:00:00+00:00",
-    "USDCAD=X": "2026-12-18T15:00:00+00:00",
-    "USDCHF=X": "2026-12-18T15:00:00+00:00",
-    "GC=F": "2026-12-18T15:00:00+00:00",
-    "SI=F": "2026-12-18T15:00:00+00:00",
-    "CL=F": "2026-12-18T15:00:00+00:00",
-    "GLD": "2026-12-18T14:30:00+00:00"
+    "SPY": "2026-12-18T15:30:00+00:00",
+    "QQQ": "2026-12-18T15:30:00+00:00",
+    "XRP-USD": "2026-12-18T16:00:00+00:00",
+    "AVAX-USD": "2026-12-18T16:00:00+00:00",
+    "USDCAD=X": "2026-12-18T16:00:00+00:00",
+    "USDCHF=X": "2026-12-18T16:00:00+00:00",
+    "GC=F": "2026-12-18T16:00:00+00:00",
+    "SI=F": "2026-12-18T16:00:00+00:00",
+    "CL=F": "2026-12-18T16:00:00+00:00",
+    "GLD": "2026-12-18T15:30:00+00:00"
   },
   "recent_signals": [
+    {
+      "strategy_id": "VWAP_ENGULF",
+      "symbol": "CL=F",
+      "market": "METALS",
+      "bar_time": "2026-12-18T16:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.531,
+      "threshold": 0.52,
+      "status": "APPROVED",
+      "entry": 80.83,
+      "sl": 81.503,
+      "tp2": 79.417
+    },
+    {
+      "strategy_id": "BB_RSI_REVERT",
+      "symbol": "EURUSD=X",
+      "market": "FOREX",
+      "bar_time": "2026-12-18T16:00:00+00:00",
+      "direction": 1,
+      "ai_win_prob": 0.749,
+      "threshold": 0.52,
+      "status": "APPROVED",
+      "entry": 1.06952,
+      "sl": 1.06738,
+      "tp2": 1.07358
+    },
+    {
+      "strategy_id": "ICT_SMC_ML",
+      "symbol": "CL=F",
+      "market": "METALS",
+      "bar_time": "2026-12-18T16:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.693,
+      "threshold": 0.0,
+      "status": "APPROVED",
+      "entry": 80.88,
+      "sl": 81.732,
+      "tp2": 75.57
+    },
     {
       "strategy_id": "CHANDELIER_RIDER",
       "symbol": "GLD",
@@ -791,7 +842,7 @@
         "XRP-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-18T00:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 0.773,
           "initial_sl": 0.79559,
@@ -807,7 +858,19 @@
           "be_activated": true
         }
       },
-      "pending_orders": {},
+      "pending_orders": {
+        "CL=F": {
+          "market": "METALS",
+          "created_bar_time": "2026-12-18T16:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
+          "bars_elapsed": 0,
+          "direction": -1,
+          "entry": 80.88,
+          "sl": 81.73181,
+          "tp2": 75.57,
+          "ai_win_prob": 0.693
+        }
+      },
       "recent_trades": [
         {
           "symbol": "CL=F",
@@ -870,7 +933,7 @@
         "USDJPY=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T10:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 161.48,
           "initial_sl": 161.10281,
@@ -888,7 +951,7 @@
         "USDCAD=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T10:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 1.4435,
           "initial_sl": 1.44061,
@@ -906,7 +969,7 @@
         "EURUSD=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T12:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 1.07158,
           "initial_sl": 1.07372,
@@ -955,33 +1018,35 @@
     },
     "BB_RSI_REVERT": {
       "initial_capital": 100000.0,
-      "equity": 99018.94,
-      "closed_trades": 2,
+      "equity": 98246.91,
+      "closed_trades": 3,
       "wins": 0,
       "gross_profit": 0.0,
-      "gross_loss": 981.06,
-      "open_positions": {
-        "QQQ": {
-          "market": "US",
-          "entry_time": "2026-12-17T19:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "direction": -1,
-          "entry": 663.5,
-          "initial_sl": 670.31272,
-          "sl": 670.31272,
-          "tp2": 651.2371,
-          "initial_risk": 6.812720000000013,
-          "risk_dollars": 750.0,
-          "total_qty": 110.088188,
-          "remaining_qty": 110.088188,
-          "realized_gross": 0.0,
-          "realized_fees": 10.956526910700001,
-          "tp1_hit": false,
-          "be_activated": false
+      "gross_loss": 1753.09,
+      "open_positions": {},
+      "pending_orders": {
+        "EURUSD=X": {
+          "market": "FOREX",
+          "created_bar_time": "2026-12-18T16:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
+          "bars_elapsed": 0,
+          "direction": 1,
+          "entry": 1.06952,
+          "sl": 1.06738,
+          "tp2": 1.07358,
+          "ai_win_prob": 0.749
         }
       },
-      "pending_orders": {},
       "recent_trades": [
+        {
+          "symbol": "QQQ",
+          "market": "US",
+          "exit_time": "2026-12-18T15:30:00+00:00",
+          "direction": -1,
+          "r_multiple": -1.029,
+          "net_pnl": -772.03,
+          "exit_reason": "STOP_LOSS"
+        },
         {
           "symbol": "SPY",
           "market": "US",
@@ -1004,34 +1069,16 @@
     },
     "ORB_DONCHIAN": {
       "initial_capital": 100000.0,
-      "equity": 99168.89,
-      "closed_trades": 1,
+      "equity": 99020.22,
+      "closed_trades": 2,
       "wins": 0,
       "gross_profit": 0.0,
-      "gross_loss": 831.11,
+      "gross_loss": 979.78,
       "open_positions": {
-        "EURUSD=X": {
-          "market": "FOREX",
-          "entry_time": "2026-12-18T14:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
-          "direction": -1,
-          "entry": 1.0694,
-          "initial_sl": 1.07154,
-          "sl": 1.0694,
-          "tp2": 1.06384,
-          "initial_risk": 0.0021400000000000308,
-          "risk_dollars": 743.766675,
-          "total_qty": 347554.521028,
-          "remaining_qty": 347554.521028,
-          "realized_gross": 0.0,
-          "realized_fees": 74.33496095746862,
-          "tp1_hit": false,
-          "be_activated": true
-        },
         "USDCHF=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T14:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 0.86892,
           "initial_sl": 0.86666,
@@ -1043,6 +1090,42 @@
           "remaining_qty": 329100.298673,
           "realized_gross": 0.0,
           "realized_fees": 57.19236630458863,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "AAPL": {
+          "market": "US",
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
+          "direction": 1,
+          "entry": 334.4501,
+          "initial_sl": 329.83159,
+          "sl": 329.83159,
+          "tp2": 346.45823,
+          "initial_risk": 4.618510000000015,
+          "risk_dollars": 743.766675,
+          "total_qty": 161.040395,
+          "remaining_qty": 161.040395,
+          "realized_gross": 0.0,
+          "realized_fees": 8.078996431768426,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "AMZN": {
+          "market": "US",
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
+          "direction": 1,
+          "entry": 264.85001,
+          "initial_sl": 260.19589,
+          "sl": 260.19589,
+          "tp2": 276.95071,
+          "initial_risk": 4.654119999999978,
+          "risk_dollars": 743.766675,
+          "total_qty": 159.808229,
+          "remaining_qty": 159.808229,
+          "realized_gross": 0.0,
+          "realized_fees": 6.348781657309845,
           "tp1_hit": false,
           "be_activated": false
         }
@@ -1058,31 +1141,18 @@
           "sl": 301.71916,
           "tp2": 315.87017,
           "ai_win_prob": 0.62
-        },
-        "AAPL": {
-          "market": "US",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
-          "direction": 1,
-          "entry": 334.4501,
-          "sl": 329.83159,
-          "tp2": 346.45823,
-          "ai_win_prob": 0.62
-        },
-        "AMZN": {
-          "market": "US",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
-          "direction": 1,
-          "entry": 264.85001,
-          "sl": 260.19589,
-          "tp2": 276.95071,
-          "ai_win_prob": 0.62
         }
       },
       "recent_trades": [
+        {
+          "symbol": "EURUSD=X",
+          "market": "FOREX",
+          "exit_time": "2026-12-18T16:00:00+00:00",
+          "direction": -1,
+          "r_multiple": -0.2,
+          "net_pnl": -148.67,
+          "exit_reason": "BE_STOP"
+        },
         {
           "symbol": "ITC.NS",
           "market": "INDIA",
@@ -1105,7 +1175,7 @@
         "GC=F": {
           "market": "METALS",
           "entry_time": "2026-12-18T10:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 3670.30005,
           "initial_sl": 3694.42528,
@@ -1123,7 +1193,7 @@
         "EURUSD=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T13:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 1.07089,
           "initial_sl": 1.07303,
@@ -1141,7 +1211,7 @@
         "USDJPY=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T14:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 161.64999,
           "initial_sl": 161.29302,
@@ -1159,7 +1229,7 @@
         "USDCHF=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T14:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 0.86892,
           "initial_sl": 0.86679,
@@ -1173,32 +1243,45 @@
           "realized_fees": 60.97157791428788,
           "tp1_hit": false,
           "be_activated": false
-        }
-      },
-      "pending_orders": {
+        },
         "AAPL": {
           "market": "US",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
           "direction": 1,
           "entry": 334.4501,
+          "initial_sl": 330.08818,
           "sl": 330.08818,
           "tp2": 344.91873,
-          "ai_win_prob": 0.61
+          "initial_risk": 4.361919999999998,
+          "risk_dollars": 747.3039,
+          "total_qty": 171.324531,
+          "remaining_qty": 171.324531,
+          "realized_gross": 0.0,
+          "realized_fees": 8.594925978810467,
+          "tp1_hit": false,
+          "be_activated": false
         },
         "GLD": {
           "market": "METALS",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
           "direction": -1,
           "entry": 332.85001,
+          "initial_sl": 336.41041,
           "sl": 336.41041,
           "tp2": 324.30505,
-          "ai_win_prob": 0.61
+          "initial_risk": 3.5604000000000156,
+          "risk_dollars": 747.3039,
+          "total_qty": 209.893242,
+          "remaining_qty": 209.893242,
+          "realized_gross": 0.0,
+          "realized_fees": 20.958890309589723,
+          "tp1_hit": false,
+          "be_activated": false
         }
       },
+      "pending_orders": {},
       "recent_trades": [
         {
           "symbol": "AVAX-USD",
@@ -1222,11 +1305,11 @@
     },
     "VWAP_ENGULF": {
       "initial_capital": 100000.0,
-      "equity": 101495.51,
-      "closed_trades": 3,
+      "equity": 100590.13,
+      "closed_trades": 4,
       "wins": 2,
       "gross_profit": 1695.8,
-      "gross_loss": 200.29,
+      "gross_loss": 1105.67,
       "open_positions": {
         "SBIN.NS": {
           "market": "INDIA",
@@ -1249,7 +1332,7 @@
         "USDJPY=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T12:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 161.52,
           "initial_sl": 161.19557,
@@ -1263,28 +1346,31 @@
           "realized_fees": 74.52909328963202,
           "tp1_hit": false,
           "be_activated": false
-        },
-        "USDCAD=X": {
-          "market": "FOREX",
-          "entry_time": "2026-12-18T15:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
-          "direction": 1,
-          "entry": 1.44431,
-          "initial_sl": 1.44142,
-          "sl": 1.44142,
-          "tp2": 1.45038,
-          "initial_risk": 0.002890000000000059,
-          "risk_dollars": 754.669275,
-          "total_qty": 261131.237024,
-          "remaining_qty": 261131.237024,
-          "realized_gross": 0.0,
-          "realized_fees": 75.4308913892267,
-          "tp1_hit": false,
-          "be_activated": false
         }
       },
-      "pending_orders": {},
+      "pending_orders": {
+        "CL=F": {
+          "market": "METALS",
+          "created_bar_time": "2026-12-18T16:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
+          "bars_elapsed": 0,
+          "direction": -1,
+          "entry": 80.83,
+          "sl": 81.50269,
+          "tp2": 79.41735,
+          "ai_win_prob": 0.531
+        }
+      },
       "recent_trades": [
+        {
+          "symbol": "USDCAD=X",
+          "market": "FOREX",
+          "exit_time": "2026-12-18T16:00:00+00:00",
+          "direction": 1,
+          "r_multiple": -1.2,
+          "net_pnl": -905.38,
+          "exit_reason": "STOP_LOSS"
+        },
         {
           "symbol": "GC=F",
           "market": "METALS",
@@ -1382,31 +1468,45 @@
       "wins": 0,
       "gross_profit": 0.0,
       "gross_loss": 0.0,
-      "open_positions": {},
-      "pending_orders": {
+      "open_positions": {
         "EURUSD=X": {
           "market": "FOREX",
-          "created_bar_time": "2026-12-18T15:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
-          "bars_elapsed": 0,
+          "entry_time": "2026-12-18T16:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 1.06803,
+          "initial_sl": 1.07025,
           "sl": 1.07025,
           "tp2": 1.06249,
-          "ai_win_prob": 0.63
+          "initial_risk": 0.0022199999999998887,
+          "risk_dollars": 750.0,
+          "total_qty": 337837.837838,
+          "remaining_qty": 337837.837838,
+          "realized_gross": 0.0,
+          "realized_fees": 72.16418918922383,
+          "tp1_hit": false,
+          "be_activated": false
         },
         "USDJPY=X": {
           "market": "FOREX",
-          "created_bar_time": "2026-12-18T15:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
-          "bars_elapsed": 0,
+          "entry_time": "2026-12-18T16:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 161.67799,
+          "initial_sl": 161.30304,
           "sl": 161.30304,
           "tp2": 162.61538,
-          "ai_win_prob": 0.63
+          "initial_risk": 0.37494999999998413,
+          "risk_dollars": 750.0,
+          "total_qty": 2000.266702,
+          "remaining_qty": 2000.266702,
+          "realized_gross": 0.0,
+          "realized_fees": 64.6798199686578,
+          "tp1_hit": false,
+          "be_activated": false
         }
       },
+      "pending_orders": {},
       "recent_trades": []
     },
     "RSI2_CONNORS": {
@@ -1422,16 +1522,16 @@
     },
     "SESSION_ORB": {
       "initial_capital": 100000.0,
-      "equity": 97589.73,
-      "closed_trades": 3,
+      "equity": 96713.31,
+      "closed_trades": 4,
       "wins": 0,
       "gross_profit": 0.0,
-      "gross_loss": 2410.27,
+      "gross_loss": 3286.69,
       "open_positions": {
         "USDJPY=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T10:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": 1,
           "entry": 161.48,
           "initial_sl": 161.10281,
@@ -1446,28 +1546,10 @@
           "tp1_hit": false,
           "be_activated": false
         },
-        "AUDUSD=X": {
-          "market": "FOREX",
-          "entry_time": "2026-12-18T15:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
-          "direction": -1,
-          "entry": 0.64591,
-          "initial_sl": 0.64722,
-          "sl": 0.64722,
-          "tp2": 0.64278,
-          "initial_risk": 0.0013100000000000334,
-          "risk_dollars": 731.922975,
-          "total_qty": 558719.828244,
-          "remaining_qty": 558719.828244,
-          "realized_gross": 0.0,
-          "realized_fees": 72.17654485221641,
-          "tp1_hit": false,
-          "be_activated": false
-        },
         "GC=F": {
           "market": "METALS",
           "entry_time": "2026-12-18T14:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 3655.0,
           "initial_sl": 3678.572,
@@ -1479,6 +1561,24 @@
           "remaining_qty": 31.050525,
           "realized_gross": 0.0,
           "realized_fees": 34.0469006625,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "GLD": {
+          "market": "METALS",
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
+          "direction": -1,
+          "entry": 332.85001,
+          "initial_sl": 336.30569,
+          "sl": 336.30569,
+          "tp2": 324.55637,
+          "initial_risk": 3.4556800000000294,
+          "risk_dollars": 725.349825,
+          "total_qty": 209.90075,
+          "remaining_qty": 209.90075,
+          "realized_gross": 0.0,
+          "realized_fees": 20.95964002095225,
           "tp1_hit": false,
           "be_activated": false
         }
@@ -1505,20 +1605,18 @@
           "sl": 302.04673,
           "tp2": 314.29784,
           "ai_win_prob": 0.61
-        },
-        "GLD": {
-          "market": "METALS",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
-          "direction": -1,
-          "entry": 332.85001,
-          "sl": 336.30569,
-          "tp2": 324.55637,
-          "ai_win_prob": 0.61
         }
       },
       "recent_trades": [
+        {
+          "symbol": "AUDUSD=X",
+          "market": "FOREX",
+          "exit_time": "2026-12-18T16:00:00+00:00",
+          "direction": -1,
+          "r_multiple": -1.197,
+          "net_pnl": -876.42,
+          "exit_reason": "STOP_LOSS"
+        },
         {
           "symbol": "XRP-USD",
           "market": "CRYPTO",
@@ -1621,7 +1719,7 @@
         "EURUSD=X": {
           "market": "FOREX",
           "entry_time": "2026-12-18T13:00:00+00:00",
-          "last_checked_bar": "2026-12-18T15:00:00+00:00",
+          "last_checked_bar": "2026-12-18T16:00:00+00:00",
           "direction": -1,
           "entry": 1.07089,
           "initial_sl": 1.07303,
@@ -1635,31 +1733,37 @@
           "realized_fees": 120.00081308424014,
           "tp1_hit": true,
           "be_activated": true
-        }
-      },
-      "pending_orders": {
+        },
         "GLD": {
           "market": "METALS",
-          "created_bar_time": "2026-12-18T14:30:00+00:00",
-          "last_checked_bar": "2026-12-18T14:30:00+00:00",
-          "bars_elapsed": 0,
+          "entry_time": "2026-12-18T15:30:00+00:00",
+          "last_checked_bar": "2026-12-18T15:30:00+00:00",
           "direction": -1,
           "entry": 332.85001,
+          "initial_sl": 336.72456,
           "sl": 336.72456,
           "tp2": 322.38872,
-          "ai_win_prob": 0.64
+          "initial_risk": 3.8745499999999993,
+          "risk_dollars": 750.0,
+          "total_qty": 193.570866,
+          "remaining_qty": 193.570866,
+          "realized_gross": 0.0,
+          "realized_fees": 19.329019405142596,
+          "tp1_hit": false,
+          "be_activated": false
         }
       },
+      "pending_orders": {},
       "recent_trades": []
     }
   },
   "signal_funnel": {
-    "candles_scanned": 334243,
-    "htf_aligned": 334243,
-    "raw_setups": 89058,
-    "approved": 57888,
-    "filled": 4541,
-    "wins": 40656,
+    "candles_scanned": 335146,
+    "htf_aligned": 335146,
+    "raw_setups": 42719,
+    "approved": 27767,
+    "filled": 3101,
+    "wins": 19451,
     "market_counts": {
       "INDIA": 8,
       "US": 8,
@@ -1668,16 +1772,16 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 783,
-      "Tue": 783,
-      "Wed": 896,
-      "Thu": 848,
-      "Fri": 730,
-      "Sat": 154,
-      "Sun": 306
+      "Mon": 545,
+      "Tue": 513,
+      "Wed": 600,
+      "Thu": 592,
+      "Fri": 508,
+      "Sat": 112,
+      "Sun": 182
     }
   },
   "watched_count": 32,
   "history_daily_bars": 83920,
-  "history_1h_bars": 334243
+  "history_1h_bars": 335146
 }
