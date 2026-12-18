@@ -3,7 +3,19 @@
   "equity": 99194.75,
   "risk_per_trade": 0.0075,
   "max_open_positions": 8,
-  "pending_orders": {},
+  "pending_orders": {
+    "ETH-USD": {
+      "market": "CRYPTO",
+      "created_bar_time": "2026-12-17T23:00:00+00:00",
+      "last_checked_bar": "2026-12-18T01:00:00+00:00",
+      "bars_elapsed": 2,
+      "direction": -1,
+      "entry": 1472.31995,
+      "sl": 1511.62896,
+      "tp2": 1303.25,
+      "ai_win_prob": 0.626
+    }
+  },
   "open_positions": {
     "TSLA": {
       "market": "US",
@@ -22,42 +34,66 @@
       "realized_fees": 4.741947146316599,
       "tp1_hit": false,
       "be_activated": false
+    },
+    "XRP-USD": {
+      "market": "CRYPTO",
+      "entry_time": "2026-12-18T00:00:00+00:00",
+      "last_checked_bar": "2026-12-18T01:00:00+00:00",
+      "direction": -1,
+      "entry": 0.773,
+      "initial_sl": 0.79559,
+      "sl": 0.79559,
+      "tp2": 0.7149,
+      "initial_risk": 0.02259,
+      "risk_dollars": 743.9606249999999,
+      "total_qty": 32933.183931,
+      "remaining_qty": 32933.183931,
+      "realized_gross": 0.0,
+      "realized_fees": 15.274410707197802,
+      "tp1_hit": false,
+      "be_activated": false
     }
   },
-  "last_run_utc": "2026-12-18T00:16:39.870479+00:00",
+  "last_run_utc": "2026-12-18T02:28:47.961428+00:00",
   "total_closed_trades": 1,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 3257,
+    "samples": 4403,
     "active_threshold": 0.0,
-    "oof_total_setups": 2715,
-    "oof_baseline_win_rate_pct": 64.01,
-    "oof_passed_gate": 2715,
-    "oof_filtered_win_rate_pct": 64.01,
+    "oof_total_setups": 3670,
+    "oof_baseline_win_rate_pct": 66.13,
+    "oof_passed_gate": 3670,
+    "oof_filtered_win_rate_pct": 66.13,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 1349,
-        "baseline_wr_pct": 63.23,
-        "ai_approved": 1349,
-        "ai_wr_pct": 63.23
+        "oof_setups": 1593,
+        "baseline_wr_pct": 65.91,
+        "ai_approved": 1593,
+        "ai_wr_pct": 65.91
       },
       "FOREX": {
-        "oof_setups": 834,
-        "baseline_wr_pct": 63.43,
-        "ai_approved": 834,
-        "ai_wr_pct": 63.43
+        "oof_setups": 1059,
+        "baseline_wr_pct": 65.16,
+        "ai_approved": 1059,
+        "ai_wr_pct": 65.16
       },
       "INDIA": {
-        "oof_setups": 263,
-        "baseline_wr_pct": 66.54,
-        "ai_approved": 263,
-        "ai_wr_pct": 66.54
+        "oof_setups": 300,
+        "baseline_wr_pct": 68.0,
+        "ai_approved": 300,
+        "ai_wr_pct": 68.0
+      },
+      "METALS": {
+        "oof_setups": 446,
+        "baseline_wr_pct": 68.39,
+        "ai_approved": 446,
+        "ai_wr_pct": 68.39
       },
       "US": {
-        "oof_setups": 269,
-        "baseline_wr_pct": 67.29,
-        "ai_approved": 269,
-        "ai_wr_pct": 67.29
+        "oof_setups": 272,
+        "baseline_wr_pct": 65.44,
+        "ai_approved": 272,
+        "ai_wr_pct": 65.44
       }
     }
   },
@@ -74,13 +110,374 @@
     "AMZN": "2026-12-17T20:30:00+00:00",
     "META": "2026-12-17T20:30:00+00:00",
     "TSLA": "2026-12-17T20:30:00+00:00",
-    "BTC-USD": "2026-12-17T22:00:00+00:00",
-    "ETH-USD": "2026-12-17T22:00:00+00:00",
-    "SOL-USD": "2026-12-17T22:00:00+00:00",
-    "BNB-USD": "2026-12-17T22:00:00+00:00",
-    "EURUSD=X": "2026-12-17T22:00:00+00:00",
-    "GBPUSD=X": "2026-12-17T22:00:00+00:00",
-    "USDJPY=X": "2026-12-17T22:00:00+00:00",
-    "AUDUSD=X": "2026-12-17T22:00:00+00:00"
-  }
+    "BTC-USD": "2026-12-18T01:00:00+00:00",
+    "ETH-USD": "2026-12-18T01:00:00+00:00",
+    "SOL-USD": "2026-12-18T01:00:00+00:00",
+    "BNB-USD": "2026-12-18T01:00:00+00:00",
+    "EURUSD=X": "2026-12-18T01:00:00+00:00",
+    "GBPUSD=X": "2026-12-18T01:00:00+00:00",
+    "USDJPY=X": "2026-12-18T01:00:00+00:00",
+    "AUDUSD=X": "2026-12-18T01:00:00+00:00",
+    "LT.NS": "2026-12-17T09:45:00+00:00",
+    "ITC.NS": "2026-12-17T09:45:00+00:00",
+    "SPY": "2026-12-17T20:30:00+00:00",
+    "QQQ": "2026-12-17T20:30:00+00:00",
+    "XRP-USD": "2026-12-18T01:00:00+00:00",
+    "AVAX-USD": "2026-12-18T01:00:00+00:00",
+    "USDCAD=X": "2026-12-18T01:00:00+00:00",
+    "USDCHF=X": "2026-12-18T01:00:00+00:00",
+    "GC=F": "2026-12-18T01:00:00+00:00",
+    "SI=F": "2026-12-18T01:00:00+00:00",
+    "CL=F": "2026-12-18T01:00:00+00:00",
+    "GLD": "2026-12-17T20:30:00+00:00"
+  },
+  "recent_signals": [
+    {
+      "strategy_id": "MACD_SUPERTREND",
+      "symbol": "ITC.NS",
+      "market": "INDIA",
+      "bar_time": "2026-12-17T07:45:00+00:00",
+      "direction": 1,
+      "ai_win_prob": 0.62,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 299.65,
+      "sl": 296.288,
+      "tp2": 307.383
+    },
+    {
+      "strategy_id": "ORB_DONCHIAN",
+      "symbol": "ITC.NS",
+      "market": "INDIA",
+      "bar_time": "2026-12-17T08:45:00+00:00",
+      "direction": 1,
+      "ai_win_prob": 0.63,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 303.2,
+      "sl": 299.352,
+      "tp2": 313.204
+    },
+    {
+      "strategy_id": "BB_RSI_REVERT",
+      "symbol": "QQQ",
+      "market": "US",
+      "bar_time": "2026-12-17T18:30:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.61,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 663.5,
+      "sl": 670.313,
+      "tp2": 651.237
+    },
+    {
+      "strategy_id": "BB_RSI_REVERT",
+      "symbol": "SPY",
+      "market": "US",
+      "bar_time": "2026-12-17T18:30:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.55,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 716.23,
+      "sl": 721.487,
+      "tp2": 706.768
+    },
+    {
+      "strategy_id": "FIBO_GOLDEN_POCKET",
+      "symbol": "SOL-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-18T01:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.65,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 56.11,
+      "sl": 57.082,
+      "tp2": 53.777
+    },
+    {
+      "strategy_id": "FIBO_GOLDEN_POCKET",
+      "symbol": "ITC.NS",
+      "market": "INDIA",
+      "bar_time": "2026-12-17T07:45:00+00:00",
+      "direction": 1,
+      "ai_win_prob": 0.65,
+      "threshold": 0.5,
+      "status": "APPROVED",
+      "entry": 299.65,
+      "sl": 296.396,
+      "tp2": 307.459
+    },
+    {
+      "strategy_id": "ICT_SMC_ML",
+      "symbol": "XRP-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-17T23:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.622,
+      "threshold": 0.0,
+      "status": "APPROVED",
+      "entry": 0.773,
+      "sl": 0.79559,
+      "tp2": 0.7149
+    },
+    {
+      "strategy_id": "ICT_SMC_ML",
+      "symbol": "ETH-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-17T23:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.626,
+      "threshold": 0.0,
+      "status": "APPROVED",
+      "entry": 1472.32,
+      "sl": 1511.63,
+      "tp2": 1303.25
+    }
+  ],
+  "strategy_portfolios": {
+    "ICT_SMC_ML": {
+      "initial_capital": 100000.0,
+      "equity": 99194.75,
+      "closed_trades": 1,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {
+        "TSLA": {
+          "market": "US",
+          "entry_time": "2026-12-17T19:30:00+00:00",
+          "last_checked_bar": "2026-12-17T20:30:00+00:00",
+          "direction": -1,
+          "entry": 374.484,
+          "initial_sl": 383.36842,
+          "sl": 383.36842,
+          "tp2": 343.60001,
+          "initial_risk": 8.884420000000034,
+          "risk_dollars": 750.0,
+          "total_qty": 84.417441,
+          "remaining_qty": 84.417441,
+          "realized_gross": 0.0,
+          "realized_fees": 4.741947146316599,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "XRP-USD": {
+          "market": "CRYPTO",
+          "entry_time": "2026-12-18T00:00:00+00:00",
+          "last_checked_bar": "2026-12-18T01:00:00+00:00",
+          "direction": -1,
+          "entry": 0.773,
+          "initial_sl": 0.79559,
+          "sl": 0.79559,
+          "tp2": 0.7149,
+          "initial_risk": 0.02259,
+          "risk_dollars": 743.9606249999999,
+          "total_qty": 32933.183931,
+          "remaining_qty": 32933.183931,
+          "realized_gross": 0.0,
+          "realized_fees": 15.274410707197802,
+          "tp1_hit": false,
+          "be_activated": false
+        }
+      },
+      "pending_orders": {
+        "ETH-USD": {
+          "market": "CRYPTO",
+          "created_bar_time": "2026-12-17T23:00:00+00:00",
+          "last_checked_bar": "2026-12-18T01:00:00+00:00",
+          "bars_elapsed": 2,
+          "direction": -1,
+          "entry": 1472.31995,
+          "sl": 1511.62896,
+          "tp2": 1303.25,
+          "ai_win_prob": 0.626
+        }
+      },
+      "recent_trades": []
+    },
+    "EMA_PULLBACK": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {},
+      "pending_orders": {},
+      "recent_trades": []
+    },
+    "FIBO_GOLDEN_POCKET": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {
+        "ITC.NS": {
+          "market": "INDIA",
+          "entry_time": "2026-12-17T08:45:00+00:00",
+          "last_checked_bar": "2026-12-17T09:45:00+00:00",
+          "direction": 1,
+          "entry": 299.64999,
+          "initial_sl": 296.39639,
+          "sl": 299.64999,
+          "tp2": 307.45865,
+          "initial_risk": 3.253600000000006,
+          "risk_dollars": 750.0,
+          "total_qty": 230.513892,
+          "remaining_qty": 57.628472999999985,
+          "realized_gross": 562.4999992584011,
+          "realized_fees": 82.50438482724536,
+          "tp1_hit": true,
+          "be_activated": true
+        }
+      },
+      "pending_orders": {
+        "SOL-USD": {
+          "market": "CRYPTO",
+          "created_bar_time": "2026-12-18T01:00:00+00:00",
+          "last_checked_bar": "2026-12-18T01:00:00+00:00",
+          "bars_elapsed": 0,
+          "direction": -1,
+          "entry": 56.11,
+          "sl": 57.08203,
+          "tp2": 53.77714,
+          "ai_win_prob": 0.65
+        }
+      },
+      "recent_trades": []
+    },
+    "BB_RSI_REVERT": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {
+        "SPY": {
+          "market": "US",
+          "entry_time": "2026-12-17T19:30:00+00:00",
+          "last_checked_bar": "2026-12-17T20:30:00+00:00",
+          "direction": -1,
+          "entry": 716.22998,
+          "initial_sl": 721.48656,
+          "sl": 721.48656,
+          "tp2": 706.76814,
+          "initial_risk": 5.256580000000099,
+          "risk_dollars": 750.0,
+          "total_qty": 142.678319,
+          "remaining_qty": 142.678319,
+          "realized_gross": 0.0,
+          "realized_fees": 15.328573434570544,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "QQQ": {
+          "market": "US",
+          "entry_time": "2026-12-17T19:30:00+00:00",
+          "last_checked_bar": "2026-12-17T20:30:00+00:00",
+          "direction": -1,
+          "entry": 663.5,
+          "initial_sl": 670.31272,
+          "sl": 670.31272,
+          "tp2": 651.2371,
+          "initial_risk": 6.812720000000013,
+          "risk_dollars": 750.0,
+          "total_qty": 110.088188,
+          "remaining_qty": 110.088188,
+          "realized_gross": 0.0,
+          "realized_fees": 10.956526910700001,
+          "tp1_hit": false,
+          "be_activated": false
+        }
+      },
+      "pending_orders": {},
+      "recent_trades": []
+    },
+    "ORB_DONCHIAN": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {
+        "ITC.NS": {
+          "market": "INDIA",
+          "entry_time": "2026-12-17T09:45:00+00:00",
+          "last_checked_bar": "2026-12-17T09:45:00+00:00",
+          "direction": 1,
+          "entry": 303.20001,
+          "initial_sl": 299.35222,
+          "sl": 299.35222,
+          "tp2": 313.20427,
+          "initial_risk": 3.847790000000032,
+          "risk_dollars": 750.0,
+          "total_qty": 194.917082,
+          "remaining_qty": 194.917082,
+          "realized_gross": 0.0,
+          "realized_fees": 40.68460142404979,
+          "tp1_hit": false,
+          "be_activated": false
+        }
+      },
+      "pending_orders": {},
+      "recent_trades": []
+    },
+    "MACD_SUPERTREND": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {
+        "ITC.NS": {
+          "market": "INDIA",
+          "entry_time": "2026-12-17T08:45:00+00:00",
+          "last_checked_bar": "2026-12-17T09:45:00+00:00",
+          "direction": 1,
+          "entry": 299.64999,
+          "initial_sl": 296.28794,
+          "sl": 299.64999,
+          "tp2": 307.38273,
+          "initial_risk": 3.3620500000000106,
+          "risk_dollars": 750.0,
+          "total_qty": 223.078181,
+          "remaining_qty": 55.76954524999999,
+          "realized_gross": 562.4999988232893,
+          "realized_fees": 81.13966700693241,
+          "tp1_hit": true,
+          "be_activated": true
+        }
+      },
+      "pending_orders": {},
+      "recent_trades": []
+    },
+    "VWAP_ENGULF": {
+      "initial_capital": 100000.0,
+      "equity": 100000.0,
+      "closed_trades": 0,
+      "wins": 0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "open_positions": {},
+      "pending_orders": {},
+      "recent_trades": []
+    }
+  },
+  "signal_funnel": {
+    "candles_scanned": 335035,
+    "htf_aligned": 177045,
+    "raw_setups": 65022,
+    "approved": 64289,
+    "filled": 3678,
+    "wins": 25667
+  },
+  "watched_count": 32
 }

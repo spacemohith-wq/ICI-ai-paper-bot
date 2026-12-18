@@ -1,46 +1,27 @@
-# ICT + LightGBM Global Paper-Trading Scorecard (1H Execution + 4H/Daily HTF)
+# ICT Pulse — Multi-Market & Multi-Strategy Paper-Trading Scorecard
 
-**Last Updated (UTC):** `2026-12-18T00:16:39.870479+00:00`  
-**Virtual Account Balance:** `INR 99,194.75` (Started at `INR 100,000.00`)
-
----
-
-## 1. Live Paper-Trading Performance
-
-| Metric | Value |
-| :--- | :--- |
-| Total Closed Trades | **1** |
-| Live Win Rate | **0.0%** (0W / 1L) |
-| Profit Factor | **0.00** |
-| Total Net P&L | **INR -805.25** |
-| Open / Pending | **1 Open / 0 Pending** |
-
-### Live Win Rate by Market
-
-| Market | Trades | Win Rate | Net P&L (INR) |
-| :--- | :---: | :---: | :---: |
-| CRYPTO | 1 | 0.0% | -805.25 |
+**Last Updated (UTC):** `2026-12-18T02:28:47.961428+00:00`  
+**Primary Virtual Balance (ICT + ML):** `INR 99,194.75` (Started at `INR 100,000.00`)  
+**Instruments Watched:** `32` across 5 Markets | **Active Strategies:** `7`
 
 ---
 
-## 2. Historical AI Walk-Forward Backtest (2-Year Global 1H Data)
+## 1. Strategy Leaderboard (7 Strategies Side-by-Side)
 
-*Out-of-sample test across India, US, Crypto, and Forex (strict zero-lookahead):*
-
-- **Total Historical Setups Evaluated:** `3257` (~`31.3` setups/week)
-- **Baseline Out-of-Sample Win Rate (Rules Only):** `64.01%`
-- **Active Gatekeeper Win Rate (`Rules-Only Auto-Selected`):** `64.01%` (`2715` approved out of `2715`)
-
-| Market | OOF Setups | Rules-Only Win Rate | AI-Approved Trades | AI Win Rate |
-| :--- | :---: | :---: | :---: | :---: |
-| CRYPTO | 1349 | 63.23% | 1349 | 63.23% |
-| FOREX | 834 | 63.43% | 834 | 63.43% |
-| INDIA | 263 | 66.54% | 263 | 66.54% |
-| US | 269 | 67.29% | 269 | 67.29% |
+| Rank | Strategy | 2Y Win Rate | Profit Factor | Expectancy | Live Trades | Live P&L (INR) | Score |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| #1 | **ICT Sweep + IFVG + LightGBM** | 66.1% | 2.26 | +0.41R | 1 | -805.25 | **81.8** |
+| #2 | **MACD + SuperTrend Momentum** | 39.5% | 0.78 | -0.10R | 0 | +0.00 | **28.9** |
+| #3 | **Donchian 20-Bar Breakout** | 36.9% | 0.8 | -0.10R | 0 | +0.00 | **28.3** |
+| #4 | **Fib 0.618–0.65 Golden Pocket** | 38.1% | 0.73 | -0.13R | 0 | +0.00 | **26.7** |
+| #5 | **Bollinger + RSI Mean Reversion** | 38.3% | 0.69 | -0.13R | 0 | +0.00 | **26.0** |
+| #6 | **20/50 EMA Trend Pullback** | 38.6% | 0.69 | -0.15R | 0 | +0.00 | **25.6** |
+| #7 | **Session VWAP + Engulfing** | 38.2% | 0.65 | -0.17R | 0 | +0.00 | **24.3** |
 
 ---
 
-## 3. Currently Active Paper Positions & Pending Orders
+## 2. Primary ICT + LightGBM Live Summary
 
-- **Open Positions (1):** `['TSLA']`
-- **Pending Limit Orders (0):** `None`
+- **Open / Pending:** `2 Open / 1 Pending`
+- **Closed Trades:** `1`
+- **2Y OOF Filtered Win Rate:** `66.13%` (`3670` approved / `4403` setups)
