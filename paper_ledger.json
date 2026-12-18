@@ -8,7 +8,7 @@
     "TSLA": {
       "market": "US",
       "entry_time": "2026-12-17T19:30:00+00:00",
-      "last_checked_bar": "2026-12-17T19:30:00+00:00",
+      "last_checked_bar": "2026-12-17T20:30:00+00:00",
       "direction": -1,
       "entry": 374.484,
       "initial_sl": 383.36842,
@@ -24,40 +24,40 @@
       "be_activated": false
     }
   },
-  "last_run_utc": "2026-12-17T20:59:07.285275+00:00",
+  "last_run_utc": "2026-12-18T00:16:39.870479+00:00",
   "total_closed_trades": 1,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 3274,
+    "samples": 3257,
     "active_threshold": 0.0,
-    "oof_total_setups": 2729,
-    "oof_baseline_win_rate_pct": 64.13,
-    "oof_passed_gate": 2729,
-    "oof_filtered_win_rate_pct": 64.13,
+    "oof_total_setups": 2715,
+    "oof_baseline_win_rate_pct": 64.01,
+    "oof_passed_gate": 2715,
+    "oof_filtered_win_rate_pct": 64.01,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 1350,
-        "baseline_wr_pct": 63.33,
-        "ai_approved": 1350,
-        "ai_wr_pct": 63.33
+        "oof_setups": 1349,
+        "baseline_wr_pct": 63.23,
+        "ai_approved": 1349,
+        "ai_wr_pct": 63.23
       },
       "FOREX": {
-        "oof_setups": 842,
-        "baseline_wr_pct": 63.54,
-        "ai_approved": 842,
-        "ai_wr_pct": 63.54
+        "oof_setups": 834,
+        "baseline_wr_pct": 63.43,
+        "ai_approved": 834,
+        "ai_wr_pct": 63.43
       },
       "INDIA": {
-        "oof_setups": 264,
-        "baseline_wr_pct": 66.67,
-        "ai_approved": 264,
-        "ai_wr_pct": 66.67
+        "oof_setups": 263,
+        "baseline_wr_pct": 66.54,
+        "ai_approved": 263,
+        "ai_wr_pct": 66.54
       },
       "US": {
-        "oof_setups": 273,
-        "baseline_wr_pct": 67.4,
-        "ai_approved": 273,
-        "ai_wr_pct": 67.4
+        "oof_setups": 269,
+        "baseline_wr_pct": 67.29,
+        "ai_approved": 269,
+        "ai_wr_pct": 67.29
       }
     }
   },
@@ -68,19 +68,19 @@
     "TCS.NS": "2026-12-17T09:45:00+00:00",
     "INFY.NS": "2026-12-17T09:45:00+00:00",
     "SBIN.NS": "2026-12-17T09:45:00+00:00",
-    "AAPL": "2026-12-17T19:30:00+00:00",
-    "MSFT": "2026-12-17T19:30:00+00:00",
-    "NVDA": "2026-12-17T19:30:00+00:00",
-    "AMZN": "2026-12-17T19:30:00+00:00",
-    "META": "2026-12-17T19:30:00+00:00",
-    "TSLA": "2026-12-17T19:30:00+00:00",
-    "BTC-USD": "2026-12-17T19:00:00+00:00",
-    "ETH-USD": "2026-12-17T19:00:00+00:00",
-    "SOL-USD": "2026-12-17T19:00:00+00:00",
-    "BNB-USD": "2026-12-17T19:00:00+00:00",
-    "EURUSD=X": "2026-12-17T19:00:00+00:00",
-    "GBPUSD=X": "2026-12-17T19:00:00+00:00",
-    "USDJPY=X": "2026-12-17T19:00:00+00:00",
-    "AUDUSD=X": "2026-12-17T19:00:00+00:00"
+    "AAPL": "2026-12-17T20:30:00+00:00",
+    "MSFT": "2026-12-17T20:30:00+00:00",
+    "NVDA": "2026-12-17T20:30:00+00:00",
+    "AMZN": "2026-12-17T20:30:00+00:00",
+    "META": "2026-12-17T20:30:00+00:00",
+    "TSLA": "2026-12-17T20:30:00+00:00",
+    "BTC-USD": "2026-12-17T22:00:00+00:00",
+    "ETH-USD": "2026-12-17T22:00:00+00:00",
+    "SOL-USD": "2026-12-17T22:00:00+00:00",
+    "BNB-USD": "2026-12-17T22:00:00+00:00",
+    "EURUSD=X": "2026-12-17T22:00:00+00:00",
+    "GBPUSD=X": "2026-12-17T22:00:00+00:00",
+    "USDJPY=X": "2026-12-17T22:00:00+00:00",
+    "AUDUSD=X": "2026-12-17T22:00:00+00:00"
   }
 }

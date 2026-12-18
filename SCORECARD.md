@@ -1,6 +1,6 @@
 # ICT + LightGBM Global Paper-Trading Scorecard (1H Execution + 4H/Daily HTF)
 
-**Last Updated (UTC):** `2026-12-17T20:59:07.285275+00:00`  
+**Last Updated (UTC):** `2026-12-18T00:16:39.870479+00:00`  
 **Virtual Account Balance:** `INR 99,194.75` (Started at `INR 100,000.00`)
 
 ---
@@ -27,16 +27,16 @@
 
 *Out-of-sample test across India, US, Crypto, and Forex (strict zero-lookahead):*
 
-- **Total Historical Setups Evaluated:** `3274` (~`31.5` setups/week)
-- **Baseline Out-of-Sample Win Rate (Rules Only):** `64.13%`
-- **Active Gatekeeper Win Rate (`Rules-Only Auto-Selected`):** `64.13%` (`2729` approved out of `2729`)
+- **Total Historical Setups Evaluated:** `3257` (~`31.3` setups/week)
+- **Baseline Out-of-Sample Win Rate (Rules Only):** `64.01%`
+- **Active Gatekeeper Win Rate (`Rules-Only Auto-Selected`):** `64.01%` (`2715` approved out of `2715`)
 
 | Market | OOF Setups | Rules-Only Win Rate | AI-Approved Trades | AI Win Rate |
 | :--- | :---: | :---: | :---: | :---: |
-| CRYPTO | 1350 | 63.33% | 1350 | 63.33% |
-| FOREX | 842 | 63.54% | 842 | 63.54% |
-| INDIA | 264 | 66.67% | 264 | 66.67% |
-| US | 273 | 67.4% | 273 | 67.4% |
+| CRYPTO | 1349 | 63.23% | 1349 | 63.23% |
+| FOREX | 834 | 63.43% | 834 | 63.43% |
+| INDIA | 263 | 66.54% | 263 | 66.54% |
+| US | 269 | 67.29% | 269 | 67.29% |
 
 ---
 
