@@ -1,27 +1,32 @@
-# ICT Pulse — Multi-Market & Multi-Strategy Paper-Trading Scorecard
+# ICT Pulse — 16-Strategy Multi-Market Scorecard (Fee-Adjusted)
 
-**Last Updated (UTC):** `2026-12-18T06:18:58.150843+00:00`  
+**Last Updated (UTC):** `2026-12-18T12:23:19.833676+00:00`  
 **Primary Virtual Balance (ICT + ML):** `INR 99,194.75` (Started at `INR 100,000.00`)  
-**Instruments Watched:** `32` across 5 Markets | **Active Strategies:** `7`
+**Instruments:** `32` (5 Markets) | **1H Bars:** `335,116` | **10Y Daily Bars:** `83,911`
 
 ---
 
-## 1. Strategy Leaderboard (7 Strategies Side-by-Side)
+## 1. Apples-to-Apples Strategy Leaderboard (2Y 1H Fee-Adjusted)
 
-| Rank | Strategy | 2Y Win Rate | Profit Factor | Expectancy | Live Trades | Live P&L (INR) | Score |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| #1 | **ICT Sweep + IFVG + LightGBM** | 65.9% | 2.24 | +0.40R | 1 | -805.25 | **81.2** |
-| #2 | **MACD + SuperTrend Momentum** | 39.4% | 0.78 | -0.10R | 1 | +455.51 | **28.9** |
-| #3 | **Donchian 20-Bar Breakout** | 36.9% | 0.79 | -0.10R | 1 | -831.11 | **28.1** |
-| #4 | **Fib 0.618–0.65 Golden Pocket** | 38.2% | 0.73 | -0.13R | 1 | +453.95 | **26.8** |
-| #5 | **Bollinger + RSI Mean Reversion** | 38.2% | 0.69 | -0.13R | 0 | +0.00 | **25.9** |
-| #6 | **20/50 EMA Trend Pullback** | 38.6% | 0.69 | -0.15R | 0 | +0.00 | **25.6** |
-| #7 | **Session VWAP + Engulfing** | 38.2% | 0.65 | -0.17R | 0 | +0.00 | **24.3** |
+| Rank | Strategy | 2Y Trades | Win % | Non-Loss % | PF | Exp (R) | 10Y 1D PF | ML OOF WR | Live P&L | Score |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| #1 | **Keltner ADX** | 909 | 43.9% | 52.8% | 0.8 | -0.10R | 0.89 | 49.7% | +0.00 | **19.9** |
+| #2 | **BB/KC Squeeze** | 2229 | 45.2% | 54.1% | 0.89 | -0.06R | 1.00 | 44.7% | +0.00 | **19.0** |
+| #3 | **Donchian BO** | 4953 | 44.3% | 52.9% | 0.88 | -0.06R | 1.20 | 44.9% | -831.11 | **15.9** |
+| #4 | **Ichimoku** | 3295 | 45.5% | 52.5% | 0.85 | -0.08R | 1.13 | 44.8% | +0.00 | **15.7** |
+| #5 | **SuperTrend** | 7254 | 45.2% | 54.1% | 0.86 | -0.07R | 1.15 | 44.8% | +455.51 | **14.3** |
+| #6 | **Chandelier** | 3921 | 43.6% | 52.8% | 0.85 | -0.08R | 1.14 | 43.8% | +0.00 | **14.1** |
+| #7 | **ICT + ML** | 4507 | 49.3% | 57.1% | 0.79 | -0.10R | — | 49.0% | -805.25 | **14.0** |
+| #8 | **Z-Score Rev** | 8454 | 47.6% | 55.6% | 0.81 | -0.10R | 0.81 | 47.6% | +0.00 | **13.5** |
+| #9 | **SMC BOS + OB** | 1730 | 44.7% | 53.1% | 0.75 | -0.13R | 1.29 | 44.2% | +0.00 | **13.1** |
+| #10 | **StochRSI** | 6046 | 47.2% | 55.1% | 0.8 | -0.10R | 1.06 | 46.8% | +0.00 | **13.0** |
+| #11 | **Session ORB** | 9620 | 43.8% | 53.5% | 0.81 | -0.10R | 1.10 | 43.7% | +0.00 | **11.8** |
+| #12 | **RSI-2 Revert** | 8390 | 45.6% | 56.5% | 0.78 | -0.11R | 0.89 | 45.8% | +0.00 | **11.7** |
+| #13 | **EMA Pullback** | 7548 | 45.9% | 52.7% | 0.78 | -0.12R | 1.13 | 46.7% | +0.00 | **11.4** |
+| #14 | **Fib Pocket** | 4698 | 45.0% | 52.1% | 0.77 | -0.12R | 0.95 | 44.0% | +453.95 | **11.0** |
+| #15 | **BB + RSI** | 8436 | 45.2% | 56.0% | 0.76 | -0.12R | 0.75 | 44.7% | -200.29 | **10.8** |
+| #16 | **VWAP Engulf** | 7309 | 46.4% | 54.5% | 0.74 | -0.14R | 1.14 | 46.0% | -200.29 | **10.4** |
 
----
+## 2. Primary ICT LightGBM Gatekeeper Report
 
-## 2. Primary ICT + LightGBM Live Summary
-
-- **Open / Pending:** `2 Open / 1 Pending`
-- **Closed Trades:** `1`
-- **2Y OOF Filtered Win Rate:** `65.89%` (`3656` approved / `4387` setups)
+- **Historical Setups:** `5441` | **OOF Approved:** `4535` | **OOF Win Rate:** `65.47%`
