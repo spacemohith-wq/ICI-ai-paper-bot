@@ -22,12 +22,12 @@
     "TSLA": "2026-12-18T20:30:00+00:00",
     "SPY": "2026-12-18T20:30:00+00:00",
     "QQQ": "2026-12-18T20:30:00+00:00",
-    "BTC-USD": "2026-12-19T01:00:00+00:00",
-    "ETH-USD": "2026-12-19T01:00:00+00:00",
-    "SOL-USD": "2026-12-19T01:00:00+00:00",
-    "BNB-USD": "2026-12-19T01:00:00+00:00",
-    "XRP-USD": "2026-12-19T01:00:00+00:00",
-    "AVAX-USD": "2026-12-19T01:00:00+00:00",
+    "BTC-USD": "2026-12-19T06:00:00+00:00",
+    "ETH-USD": "2026-12-19T06:00:00+00:00",
+    "SOL-USD": "2026-12-19T06:00:00+00:00",
+    "BNB-USD": "2026-12-19T06:00:00+00:00",
+    "XRP-USD": "2026-12-19T06:00:00+00:00",
+    "AVAX-USD": "2026-12-19T06:00:00+00:00",
     "EURUSD=X": "2026-12-18T22:00:00+00:00",
     "GBPUSD=X": "2026-12-18T22:00:00+00:00",
     "USDJPY=X": "2026-12-18T21:00:00+00:00",
@@ -415,11 +415,11 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 334273,
-    "htf_aligned": 334273,
-    "raw_setups": 42635,
-    "approved": 27713,
-    "filled": 3049,
+    "candles_scanned": 334303,
+    "htf_aligned": 334303,
+    "raw_setups": 42641,
+    "approved": 27717,
+    "filled": 3048,
     "wins": 19389,
     "market_counts": {
       "INDIA": 8,
@@ -432,22 +432,22 @@
       "Mon": 541,
       "Tue": 515,
       "Wed": 597,
-      "Thu": 591,
+      "Thu": 590,
       "Fri": 511,
       "Sat": 112,
       "Sun": 182
     }
   },
-  "last_run_utc": "2026-12-19T02:24:44.661437+00:00",
+  "last_run_utc": "2026-12-19T07:32:11.931774+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 5426,
+    "samples": 5424,
     "active_threshold": 0.0,
-    "oof_total_setups": 4522,
-    "oof_baseline_win_rate_pct": 65.26,
-    "oof_passed_gate": 4522,
-    "oof_filtered_win_rate_pct": 65.26,
+    "oof_total_setups": 4520,
+    "oof_baseline_win_rate_pct": 65.27,
+    "oof_passed_gate": 4520,
+    "oof_filtered_win_rate_pct": 65.27,
     "oof_by_market": {
       "CRYPTO": {
         "oof_setups": 2011,
@@ -474,14 +474,14 @@
         "ai_wr_pct": 67.21
       },
       "US": {
-        "oof_setups": 349,
-        "baseline_wr_pct": 66.19,
-        "ai_approved": 349,
-        "ai_wr_pct": 66.19
+        "oof_setups": 347,
+        "baseline_wr_pct": 66.28,
+        "ai_approved": 347,
+        "ai_wr_pct": 66.28
       }
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83904,
-  "history_1h_bars": 334273
+  "history_daily_bars": 83929,
+  "history_1h_bars": 334303
 }
