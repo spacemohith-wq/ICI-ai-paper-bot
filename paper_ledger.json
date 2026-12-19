@@ -22,12 +22,12 @@
     "TSLA": "2026-12-18T20:30:00+00:00",
     "SPY": "2026-12-18T20:30:00+00:00",
     "QQQ": "2026-12-18T20:30:00+00:00",
-    "BTC-USD": "2026-12-19T06:00:00+00:00",
-    "ETH-USD": "2026-12-19T06:00:00+00:00",
-    "SOL-USD": "2026-12-19T06:00:00+00:00",
-    "BNB-USD": "2026-12-19T06:00:00+00:00",
-    "XRP-USD": "2026-12-19T06:00:00+00:00",
-    "AVAX-USD": "2026-12-19T06:00:00+00:00",
+    "BTC-USD": "2026-12-19T17:00:00+00:00",
+    "ETH-USD": "2026-12-19T17:00:00+00:00",
+    "SOL-USD": "2026-12-19T17:00:00+00:00",
+    "BNB-USD": "2026-12-19T17:00:00+00:00",
+    "XRP-USD": "2026-12-19T17:00:00+00:00",
+    "AVAX-USD": "2026-12-19T17:00:00+00:00",
     "EURUSD=X": "2026-12-18T22:00:00+00:00",
     "GBPUSD=X": "2026-12-18T22:00:00+00:00",
     "USDJPY=X": "2026-12-18T21:00:00+00:00",
@@ -415,12 +415,12 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 334303,
-    "htf_aligned": 334303,
-    "raw_setups": 42641,
-    "approved": 27717,
-    "filled": 3048,
-    "wins": 19389,
+    "candles_scanned": 335248,
+    "htf_aligned": 335248,
+    "raw_setups": 42721,
+    "approved": 27769,
+    "filled": 3051,
+    "wins": 19445,
     "market_counts": {
       "INDIA": 8,
       "US": 8,
@@ -429,59 +429,59 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 541,
-      "Tue": 515,
-      "Wed": 597,
-      "Thu": 590,
-      "Fri": 511,
+      "Mon": 545,
+      "Tue": 513,
+      "Wed": 600,
+      "Thu": 591,
+      "Fri": 509,
       "Sat": 112,
-      "Sun": 182
+      "Sun": 181
     }
   },
-  "last_run_utc": "2026-12-19T07:32:11.931774+00:00",
+  "last_run_utc": "2026-12-19T18:09:34.871701+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 5424,
+    "samples": 5433,
     "active_threshold": 0.0,
-    "oof_total_setups": 4520,
-    "oof_baseline_win_rate_pct": 65.27,
-    "oof_passed_gate": 4520,
-    "oof_filtered_win_rate_pct": 65.27,
+    "oof_total_setups": 4528,
+    "oof_baseline_win_rate_pct": 65.46,
+    "oof_passed_gate": 4528,
+    "oof_filtered_win_rate_pct": 65.46,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 2011,
-        "baseline_wr_pct": 64.15,
-        "ai_approved": 2011,
-        "ai_wr_pct": 64.15
+        "oof_setups": 2010,
+        "baseline_wr_pct": 64.33,
+        "ai_approved": 2010,
+        "ai_wr_pct": 64.33
       },
       "FOREX": {
-        "oof_setups": 1254,
-        "baseline_wr_pct": 65.15,
-        "ai_approved": 1254,
-        "ai_wr_pct": 65.15
+        "oof_setups": 1262,
+        "baseline_wr_pct": 65.21,
+        "ai_approved": 1262,
+        "ai_wr_pct": 65.21
       },
       "INDIA": {
         "oof_setups": 353,
-        "baseline_wr_pct": 67.99,
+        "baseline_wr_pct": 68.56,
         "ai_approved": 353,
-        "ai_wr_pct": 67.99
+        "ai_wr_pct": 68.56
       },
       "METALS": {
-        "oof_setups": 555,
-        "baseline_wr_pct": 67.21,
-        "ai_approved": 555,
-        "ai_wr_pct": 67.21
+        "oof_setups": 553,
+        "baseline_wr_pct": 67.63,
+        "ai_approved": 553,
+        "ai_wr_pct": 67.63
       },
       "US": {
-        "oof_setups": 347,
-        "baseline_wr_pct": 66.28,
-        "ai_approved": 347,
-        "ai_wr_pct": 66.28
+        "oof_setups": 350,
+        "baseline_wr_pct": 66.29,
+        "ai_approved": 350,
+        "ai_wr_pct": 66.29
       }
     }
   },
   "watched_count": 32,
   "history_daily_bars": 83929,
-  "history_1h_bars": 334303
+  "history_1h_bars": 335248
 }
