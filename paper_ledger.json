@@ -8,8 +8,8 @@
     "SOL-USD": {
       "market": "CRYPTO",
       "entry_time": "2026-12-19T19:00:00+00:00",
-      "last_checked_bar": "2026-12-20T04:00:00+00:00",
-      "bars_held": 9,
+      "last_checked_bar": "2026-12-20T05:00:00+00:00",
+      "bars_held": 10,
       "direction": -1,
       "entry": 59.92,
       "initial_sl": 60.89751,
@@ -27,8 +27,8 @@
     "BNB-USD": {
       "market": "CRYPTO",
       "entry_time": "2026-12-19T19:00:00+00:00",
-      "last_checked_bar": "2026-12-20T04:00:00+00:00",
-      "bars_held": 9,
+      "last_checked_bar": "2026-12-20T05:00:00+00:00",
+      "bars_held": 10,
       "direction": -1,
       "entry": 452.783,
       "initial_sl": 458.65974,
@@ -61,12 +61,12 @@
     "TSLA": "2026-12-18T20:30:00+00:00",
     "SPY": "2026-12-18T20:30:00+00:00",
     "QQQ": "2026-12-18T20:30:00+00:00",
-    "BTC-USD": "2026-12-20T04:00:00+00:00",
-    "ETH-USD": "2026-12-20T04:00:00+00:00",
-    "SOL-USD": "2026-12-20T04:00:00+00:00",
-    "BNB-USD": "2026-12-20T04:00:00+00:00",
-    "XRP-USD": "2026-12-20T04:00:00+00:00",
-    "AVAX-USD": "2026-12-20T04:00:00+00:00",
+    "BTC-USD": "2026-12-20T05:00:00+00:00",
+    "ETH-USD": "2026-12-20T05:00:00+00:00",
+    "SOL-USD": "2026-12-20T05:00:00+00:00",
+    "BNB-USD": "2026-12-20T05:00:00+00:00",
+    "XRP-USD": "2026-12-20T05:00:00+00:00",
+    "AVAX-USD": "2026-12-20T05:00:00+00:00",
     "EURUSD=X": "2026-12-18T22:00:00+00:00",
     "GBPUSD=X": "2026-12-18T22:00:00+00:00",
     "USDJPY=X": "2026-12-18T21:00:00+00:00",
@@ -339,8 +339,8 @@
         "SOL-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-19T19:00:00+00:00",
-          "last_checked_bar": "2026-12-20T04:00:00+00:00",
-          "bars_held": 9,
+          "last_checked_bar": "2026-12-20T05:00:00+00:00",
+          "bars_held": 10,
           "direction": -1,
           "entry": 59.92,
           "initial_sl": 60.89751,
@@ -358,8 +358,8 @@
         "BNB-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-19T19:00:00+00:00",
-          "last_checked_bar": "2026-12-20T04:00:00+00:00",
-          "bars_held": 9,
+          "last_checked_bar": "2026-12-20T05:00:00+00:00",
+          "bars_held": 10,
           "direction": -1,
           "entry": 452.783,
           "initial_sl": 458.65974,
@@ -545,12 +545,15 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 335101,
-    "htf_aligned": 335101,
-    "raw_setups": 42695,
-    "approved": 27752,
-    "filled": 3053,
-    "wins": 19448,
+    "candles_scanned": 335107,
+    "htf_aligned": 335107,
+    "raw_setups": 56084,
+    "approved": 21274,
+    "filled": 56084,
+    "wins": 27664,
+    "live_signals_approved": 2,
+    "live_fills": 2,
+    "live_wins": 0,
     "market_counts": {
       "INDIA": 8,
       "US": 8,
@@ -559,59 +562,66 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 543,
-      "Tue": 512,
-      "Wed": 601,
-      "Thu": 591,
-      "Fri": 509,
-      "Sat": 112,
-      "Sun": 183
+      "Mon": 316,
+      "Tue": 287,
+      "Wed": 323,
+      "Thu": 320,
+      "Fri": 256,
+      "Sat": 58,
+      "Sun": 78
     }
   },
-  "last_run_utc": "2026-12-20T05:56:57.502996+00:00",
+  "last_run_utc": "2026-12-20T06:28:12.151298+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 5433,
-    "active_threshold": 0.0,
-    "oof_total_setups": 4528,
-    "oof_baseline_win_rate_pct": 65.46,
-    "oof_passed_gate": 4528,
-    "oof_filtered_win_rate_pct": 65.46,
+    "gate_active": true,
+    "gate_status": "ACTIVE",
+    "gate_reason": "calibrated_lift",
+    "samples": 2631,
+    "active_threshold": 0.5,
+    "purge_embargo_hours": 48,
+    "threshold_method": "nested_chronological_val",
+    "oof_total_setups": 2193,
+    "oof_baseline_win_rate_pct": 50.84,
+    "oof_baseline_expectancy_r": -0.068,
+    "oof_passed_gate": 1519,
+    "oof_filtered_win_rate_pct": 52.14,
+    "oof_filtered_expectancy_r": -0.045,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 2013,
-        "baseline_wr_pct": 64.38,
-        "ai_approved": 2013,
-        "ai_wr_pct": 64.38
+        "oof_setups": 976,
+        "baseline_wr_pct": 50.1,
+        "ai_approved": 590,
+        "ai_wr_pct": 51.53
       },
       "FOREX": {
-        "oof_setups": 1262,
-        "baseline_wr_pct": 65.21,
-        "ai_approved": 1262,
-        "ai_wr_pct": 65.21
+        "oof_setups": 590,
+        "baseline_wr_pct": 48.81,
+        "ai_approved": 474,
+        "ai_wr_pct": 50.42
       },
       "INDIA": {
-        "oof_setups": 353,
-        "baseline_wr_pct": 68.56,
-        "ai_approved": 353,
-        "ai_wr_pct": 68.56
+        "oof_setups": 201,
+        "baseline_wr_pct": 58.71,
+        "ai_approved": 161,
+        "ai_wr_pct": 59.01
       },
       "METALS": {
-        "oof_setups": 551,
-        "baseline_wr_pct": 67.51,
-        "ai_approved": 551,
-        "ai_wr_pct": 67.51
+        "oof_setups": 265,
+        "baseline_wr_pct": 48.68,
+        "ai_approved": 183,
+        "ai_wr_pct": 50.27
       },
       "US": {
-        "oof_setups": 349,
-        "baseline_wr_pct": 66.19,
-        "ai_approved": 349,
-        "ai_wr_pct": 66.19
+        "oof_setups": 161,
+        "baseline_wr_pct": 56.52,
+        "ai_approved": 111,
+        "ai_wr_pct": 55.86
       }
     }
   },
   "watched_count": 32,
   "history_daily_bars": 83925,
-  "history_1h_bars": 335101
+  "history_1h_bars": 335107
 }
