@@ -22,12 +22,12 @@
     "TSLA": "2026-12-18T20:30:00+00:00",
     "SPY": "2026-12-18T20:30:00+00:00",
     "QQQ": "2026-12-18T20:30:00+00:00",
-    "BTC-USD": "2026-12-20T15:00:00+00:00",
-    "ETH-USD": "2026-12-20T15:00:00+00:00",
-    "SOL-USD": "2026-12-20T15:00:00+00:00",
-    "BNB-USD": "2026-12-20T15:00:00+00:00",
-    "XRP-USD": "2026-12-20T15:00:00+00:00",
-    "AVAX-USD": "2026-12-20T15:00:00+00:00",
+    "BTC-USD": "2026-12-20T19:00:00+00:00",
+    "ETH-USD": "2026-12-20T19:00:00+00:00",
+    "SOL-USD": "2026-12-20T19:00:00+00:00",
+    "BNB-USD": "2026-12-20T19:00:00+00:00",
+    "XRP-USD": "2026-12-20T19:00:00+00:00",
+    "AVAX-USD": "2026-12-20T19:00:00+00:00",
     "EURUSD=X": "2026-12-18T22:00:00+00:00",
     "GBPUSD=X": "2026-12-18T22:00:00+00:00",
     "USDJPY=X": "2026-12-18T21:00:00+00:00",
@@ -597,8 +597,8 @@
         "SOL-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-20T15:00:00+00:00",
-          "last_checked_bar": "2026-12-20T15:00:00+00:00",
-          "bars_held": 1,
+          "last_checked_bar": "2026-12-20T19:00:00+00:00",
+          "bars_held": 5,
           "direction": -1,
           "entry": 59.95,
           "initial_sl": 61.04796,
@@ -641,8 +641,8 @@
         "AVAX-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-20T15:00:00+00:00",
-          "last_checked_bar": "2026-12-20T15:00:00+00:00",
-          "bars_held": 1,
+          "last_checked_bar": "2026-12-20T19:00:00+00:00",
+          "bars_held": 5,
           "direction": -1,
           "entry": 5.987,
           "initial_sl": 6.08585,
@@ -674,8 +674,8 @@
         "SOL-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-20T15:00:00+00:00",
-          "last_checked_bar": "2026-12-20T15:00:00+00:00",
-          "bars_held": 1,
+          "last_checked_bar": "2026-12-20T19:00:00+00:00",
+          "bars_held": 5,
           "direction": -1,
           "entry": 59.95,
           "initial_sl": 61.07686,
@@ -750,36 +750,24 @@
     },
     "SESSION_ORB": {
       "initial_capital": 100000.0,
-      "equity": 100000.0,
-      "closed_trades": 0,
+      "equity": 99551.97,
+      "closed_trades": 1,
       "wins": 0,
       "gross_profit": 0.0,
-      "gross_loss": 0.0,
-      "open_positions": {
-        "BTC-USD": {
-          "market": "CRYPTO",
-          "entry_time": "2026-12-20T15:00:00+00:00",
-          "last_checked_bar": "2026-12-20T15:00:00+00:00",
-          "bars_held": 1,
-          "direction": -1,
-          "entry": 46123.69141,
-          "initial_sl": 46894.46787,
-          "sl": 46894.46787,
-          "tp2": 44314.95991,
-          "initial_risk": 770.7764637500004,
-          "risk_dollars": 417.78,
-          "target_risk_dollars": 750.0,
-          "notional_inr": 25000.0,
-          "total_qty": 0.542021,
-          "remaining_qty": 0.542021,
-          "realized_gross": 0.0,
-          "realized_fees": 15.000005603824217,
-          "tp1_hit": false,
-          "be_activated": false
-        }
-      },
+      "gross_loss": 448.03,
+      "open_positions": {},
       "pending_orders": {},
-      "recent_trades": []
+      "recent_trades": [
+        {
+          "symbol": "BTC-USD",
+          "market": "CRYPTO",
+          "exit_time": "2026-12-20T18:00:00+00:00",
+          "direction": -1,
+          "r_multiple": -0.597,
+          "net_pnl": -448.03,
+          "exit_reason": "STOP_LOSS"
+        }
+      ]
     },
     "ZSCORE_REV": {
       "initial_capital": 100000.0,
@@ -827,12 +815,12 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 335167,
-    "htf_aligned": 335167,
-    "raw_setups": 51911,
-    "approved": 18186,
-    "filled": 51911,
-    "wins": 25545,
+    "candles_scanned": 335191,
+    "htf_aligned": 335191,
+    "raw_setups": 51924,
+    "approved": 18531,
+    "filled": 51924,
+    "wins": 25540,
     "live_signals_approved": 8,
     "live_fills": 8,
     "live_wins": 2,
@@ -853,7 +841,7 @@
       "Sun": 78
     }
   },
-  "last_run_utc": "2026-12-20T16:57:35.058907+00:00",
+  "last_run_utc": "2026-12-20T20:30:32.496536+00:00",
   "total_closed_trades": 2,
   "last_ml_summary": {
     "status": "gate_off",
@@ -904,6 +892,6 @@
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83931,
-  "history_1h_bars": 335167
+  "history_daily_bars": 83932,
+  "history_1h_bars": 335191
 }
