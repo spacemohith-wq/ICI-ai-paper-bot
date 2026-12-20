@@ -8,8 +8,8 @@
     "SOL-USD": {
       "market": "CRYPTO",
       "entry_time": "2026-12-19T19:00:00+00:00",
-      "last_checked_bar": "2026-12-19T20:00:00+00:00",
-      "bars_held": 1,
+      "last_checked_bar": "2026-12-19T21:00:00+00:00",
+      "bars_held": 2,
       "direction": -1,
       "entry": 59.92,
       "initial_sl": 60.89751,
@@ -27,8 +27,8 @@
     "BNB-USD": {
       "market": "CRYPTO",
       "entry_time": "2026-12-19T19:00:00+00:00",
-      "last_checked_bar": "2026-12-19T20:00:00+00:00",
-      "bars_held": 1,
+      "last_checked_bar": "2026-12-19T21:00:00+00:00",
+      "bars_held": 2,
       "direction": -1,
       "entry": 452.783,
       "initial_sl": 458.65974,
@@ -61,12 +61,12 @@
     "TSLA": "2026-12-18T20:30:00+00:00",
     "SPY": "2026-12-18T20:30:00+00:00",
     "QQQ": "2026-12-18T20:30:00+00:00",
-    "BTC-USD": "2026-12-19T20:00:00+00:00",
-    "ETH-USD": "2026-12-19T20:00:00+00:00",
-    "SOL-USD": "2026-12-19T20:00:00+00:00",
-    "BNB-USD": "2026-12-19T20:00:00+00:00",
-    "XRP-USD": "2026-12-19T20:00:00+00:00",
-    "AVAX-USD": "2026-12-19T20:00:00+00:00",
+    "BTC-USD": "2026-12-19T21:00:00+00:00",
+    "ETH-USD": "2026-12-19T21:00:00+00:00",
+    "SOL-USD": "2026-12-19T21:00:00+00:00",
+    "BNB-USD": "2026-12-19T21:00:00+00:00",
+    "XRP-USD": "2026-12-19T21:00:00+00:00",
+    "AVAX-USD": "2026-12-19T21:00:00+00:00",
     "EURUSD=X": "2026-12-18T22:00:00+00:00",
     "GBPUSD=X": "2026-12-18T22:00:00+00:00",
     "USDJPY=X": "2026-12-18T21:00:00+00:00",
@@ -326,8 +326,8 @@
         "SOL-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-19T19:00:00+00:00",
-          "last_checked_bar": "2026-12-19T20:00:00+00:00",
-          "bars_held": 1,
+          "last_checked_bar": "2026-12-19T21:00:00+00:00",
+          "bars_held": 2,
           "direction": -1,
           "entry": 59.92,
           "initial_sl": 60.89751,
@@ -345,8 +345,8 @@
         "BNB-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-19T19:00:00+00:00",
-          "last_checked_bar": "2026-12-19T20:00:00+00:00",
-          "bars_held": 1,
+          "last_checked_bar": "2026-12-19T21:00:00+00:00",
+          "bars_held": 2,
           "direction": -1,
           "entry": 452.783,
           "initial_sl": 458.65974,
@@ -532,12 +532,12 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 335266,
-    "htf_aligned": 335266,
-    "raw_setups": 42724,
-    "approved": 27771,
-    "filled": 3056,
-    "wins": 19446,
+    "candles_scanned": 335128,
+    "htf_aligned": 335128,
+    "raw_setups": 42708,
+    "approved": 27760,
+    "filled": 3053,
+    "wins": 19444,
     "market_counts": {
       "INDIA": 8,
       "US": 8,
@@ -546,25 +546,25 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 545,
-      "Tue": 513,
-      "Wed": 600,
+      "Mon": 543,
+      "Tue": 512,
+      "Wed": 601,
       "Thu": 591,
       "Fri": 509,
       "Sat": 115,
-      "Sun": 181
+      "Sun": 180
     }
   },
-  "last_run_utc": "2026-12-19T21:56:08.702189+00:00",
+  "last_run_utc": "2026-12-20T00:32:56.889142+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
     "status": "trained",
-    "samples": 5433,
+    "samples": 5432,
     "active_threshold": 0.0,
-    "oof_total_setups": 4528,
-    "oof_baseline_win_rate_pct": 65.46,
-    "oof_passed_gate": 4528,
-    "oof_filtered_win_rate_pct": 65.46,
+    "oof_total_setups": 4527,
+    "oof_baseline_win_rate_pct": 65.45,
+    "oof_passed_gate": 4527,
+    "oof_filtered_win_rate_pct": 65.45,
     "oof_by_market": {
       "CRYPTO": {
         "oof_setups": 2010,
@@ -585,10 +585,10 @@
         "ai_wr_pct": 68.56
       },
       "METALS": {
-        "oof_setups": 553,
-        "baseline_wr_pct": 67.63,
-        "ai_approved": 553,
-        "ai_wr_pct": 67.63
+        "oof_setups": 552,
+        "baseline_wr_pct": 67.57,
+        "ai_approved": 552,
+        "ai_wr_pct": 67.57
       },
       "US": {
         "oof_setups": 350,
@@ -599,6 +599,6 @@
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83929,
-  "history_1h_bars": 335266
+  "history_daily_bars": 83928,
+  "history_1h_bars": 335128
 }
