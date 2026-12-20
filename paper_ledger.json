@@ -545,12 +545,12 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 334228,
-    "htf_aligned": 334228,
-    "raw_setups": 51788,
-    "approved": 18954,
-    "filled": 51788,
-    "wins": 25463,
+    "candles_scanned": 335107,
+    "htf_aligned": 335107,
+    "raw_setups": 51906,
+    "approved": 18432,
+    "filled": 51906,
+    "wins": 25542,
     "live_signals_approved": 2,
     "live_fills": 2,
     "live_wins": 0,
@@ -562,66 +562,66 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 292,
-      "Tue": 270,
+      "Mon": 293,
+      "Tue": 271,
       "Wed": 318,
-      "Thu": 307,
-      "Fri": 254,
+      "Thu": 309,
+      "Fri": 246,
       "Sat": 58,
       "Sun": 78
     }
   },
-  "last_run_utc": "2026-12-20T06:40:26.520164+00:00",
+  "last_run_utc": "2026-12-20T06:47:43.306932+00:00",
   "total_closed_trades": 0,
   "last_ml_summary": {
-    "status": "trained",
-    "gate_active": true,
-    "gate_status": "ACTIVE",
-    "gate_reason": "calibrated_lift",
-    "samples": 2624,
-    "active_threshold": 0.5,
+    "status": "gate_off",
+    "gate_active": false,
+    "gate_status": "GATE_OFF",
+    "gate_reason": "no_calibration_lift_passthrough",
+    "samples": 2631,
+    "active_threshold": 0.0,
     "purge_embargo_hours": 48,
     "threshold_method": "nested_chronological_val",
-    "oof_total_setups": 2187,
-    "oof_baseline_win_rate_pct": 50.85,
-    "oof_baseline_expectancy_r": -0.027,
-    "oof_passed_gate": 1476,
-    "oof_filtered_win_rate_pct": 52.03,
-    "oof_filtered_expectancy_r": -0.02,
+    "oof_total_setups": 2193,
+    "oof_baseline_win_rate_pct": 50.66,
+    "oof_baseline_expectancy_r": -0.028,
+    "oof_passed_gate": 0,
+    "oof_filtered_win_rate_pct": 51.71,
+    "oof_filtered_expectancy_r": -0.021,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 977,
-        "baseline_wr_pct": 50.15,
-        "ai_approved": 572,
-        "ai_wr_pct": 51.4
+        "oof_setups": 976,
+        "baseline_wr_pct": 50.1,
+        "ai_approved": 588,
+        "ai_wr_pct": 51.53
       },
       "FOREX": {
-        "oof_setups": 586,
-        "baseline_wr_pct": 48.98,
-        "ai_approved": 471,
-        "ai_wr_pct": 50.74
+        "oof_setups": 590,
+        "baseline_wr_pct": 48.81,
+        "ai_approved": 477,
+        "ai_wr_pct": 50.1
       },
       "INDIA": {
-        "oof_setups": 199,
-        "baseline_wr_pct": 56.78,
-        "ai_approved": 149,
-        "ai_wr_pct": 57.05
+        "oof_setups": 201,
+        "baseline_wr_pct": 56.72,
+        "ai_approved": 160,
+        "ai_wr_pct": 56.88
       },
       "METALS": {
-        "oof_setups": 266,
-        "baseline_wr_pct": 49.25,
-        "ai_approved": 182,
-        "ai_wr_pct": 50.55
+        "oof_setups": 265,
+        "baseline_wr_pct": 48.68,
+        "ai_approved": 184,
+        "ai_wr_pct": 50.0
       },
       "US": {
-        "oof_setups": 159,
-        "baseline_wr_pct": 57.23,
-        "ai_approved": 102,
-        "ai_wr_pct": 56.86
+        "oof_setups": 161,
+        "baseline_wr_pct": 56.52,
+        "ai_approved": 111,
+        "ai_wr_pct": 54.95
       }
     }
   },
   "watched_count": 32,
   "history_daily_bars": 83925,
-  "history_1h_bars": 334228
+  "history_1h_bars": 335107
 }
