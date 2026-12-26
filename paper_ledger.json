@@ -44,12 +44,12 @@
     "TSLA": "2026-12-24T16:30:00+00:00",
     "SPY": "2026-12-24T16:30:00+00:00",
     "QQQ": "2026-12-24T16:30:00+00:00",
-    "BTC-USD": "2026-12-26T19:00:00+00:00",
-    "ETH-USD": "2026-12-26T19:00:00+00:00",
-    "SOL-USD": "2026-12-26T19:00:00+00:00",
-    "BNB-USD": "2026-12-26T19:00:00+00:00",
-    "XRP-USD": "2026-12-26T19:00:00+00:00",
-    "AVAX-USD": "2026-12-26T19:00:00+00:00",
+    "BTC-USD": "2026-12-26T22:00:00+00:00",
+    "ETH-USD": "2026-12-26T22:00:00+00:00",
+    "SOL-USD": "2026-12-26T22:00:00+00:00",
+    "BNB-USD": "2026-12-26T22:00:00+00:00",
+    "XRP-USD": "2026-12-26T22:00:00+00:00",
+    "AVAX-USD": "2026-12-26T22:00:00+00:00",
     "EURUSD=X": "2026-12-25T22:00:00+00:00",
     "GBPUSD=X": "2026-12-25T22:00:00+00:00",
     "USDJPY=X": "2026-12-25T08:00:00+00:00",
@@ -62,6 +62,58 @@
     "GLD": "2026-12-24T16:30:00+00:00"
   },
   "recent_signals": [
+    {
+      "strategy_id": "STOCH_RSI_MOM",
+      "symbol": "AVAX-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-26T21:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.431,
+      "threshold": 0.48,
+      "status": "REJECTED",
+      "entry": 5.726,
+      "sl": 5.80359,
+      "tp2": 5.56306
+    },
+    {
+      "strategy_id": "STOCH_RSI_MOM",
+      "symbol": "XRP-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-26T21:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.417,
+      "threshold": 0.48,
+      "status": "REJECTED",
+      "entry": 0.803,
+      "sl": 0.81344,
+      "tp2": 0.78107
+    },
+    {
+      "strategy_id": "STOCH_RSI_MOM",
+      "symbol": "SOL-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-26T21:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.37,
+      "threshold": 0.48,
+      "status": "REJECTED",
+      "entry": 59.9,
+      "sl": 60.689,
+      "tp2": 58.244
+    },
+    {
+      "strategy_id": "VWAP_ENGULF",
+      "symbol": "SOL-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-26T21:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.416,
+      "threshold": 0.55,
+      "status": "REJECTED",
+      "entry": 59.9,
+      "sl": 60.65,
+      "tp2": 58.325
+    },
     {
       "strategy_id": "ZSCORE_REV",
       "symbol": "AVAX-USD",
@@ -789,58 +841,6 @@
       "entry": 1.27517,
       "sl": 1.27772,
       "tp2": 1.27032
-    },
-    {
-      "strategy_id": "VWAP_ENGULF",
-      "symbol": "BNB-USD",
-      "market": "CRYPTO",
-      "bar_time": "2026-12-23T23:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.484,
-      "threshold": 0.52,
-      "status": "REJECTED",
-      "entry": 452.94,
-      "sl": 459.265,
-      "tp2": 439.658
-    },
-    {
-      "strategy_id": "ICT_SMC_ML",
-      "symbol": "GC=F",
-      "market": "METALS",
-      "bar_time": "2026-12-23T23:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.527,
-      "threshold": 0.0,
-      "status": "GATE_OFF",
-      "entry": 3635.45,
-      "sl": 3650.41,
-      "tp2": 3581.6
-    },
-    {
-      "strategy_id": "RSI2_CONNORS",
-      "symbol": "SI=F",
-      "market": "METALS",
-      "bar_time": "2026-12-23T18:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.449,
-      "threshold": 0.5,
-      "status": "REJECTED",
-      "entry": 41.86,
-      "sl": 42.396,
-      "tp2": 40.841
-    },
-    {
-      "strategy_id": "RSI2_CONNORS",
-      "symbol": "GC=F",
-      "market": "METALS",
-      "bar_time": "2026-12-23T18:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.467,
-      "threshold": 0.5,
-      "status": "REJECTED",
-      "entry": 3621.5,
-      "sl": 3644.89,
-      "tp2": 3577.05
     }
   ],
   "strategy_portfolios": {
@@ -2031,8 +2031,8 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 335127,
-    "htf_aligned": 335127,
+    "candles_scanned": 335145,
+    "htf_aligned": 335145,
     "raw_setups": 51843,
     "approved": 19342,
     "filled": 51843,
@@ -2057,7 +2057,7 @@
       "Sun": 77
     }
   },
-  "last_run_utc": "2026-12-26T20:02:57.124828+00:00",
+  "last_run_utc": "2026-12-26T23:30:12.001874+00:00",
   "total_closed_trades": 6,
   "last_ml_summary": {
     "status": "gate_off",
@@ -2108,6 +2108,6 @@
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83936,
-  "history_1h_bars": 335127
+  "history_daily_bars": 83937,
+  "history_1h_bars": 335145
 }
