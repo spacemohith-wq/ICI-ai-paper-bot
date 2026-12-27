@@ -44,12 +44,12 @@
     "TSLA": "2026-12-24T16:30:00+00:00",
     "SPY": "2026-12-24T16:30:00+00:00",
     "QQQ": "2026-12-24T16:30:00+00:00",
-    "BTC-USD": "2026-12-27T16:00:00+00:00",
-    "ETH-USD": "2026-12-27T16:00:00+00:00",
-    "SOL-USD": "2026-12-27T16:00:00+00:00",
-    "BNB-USD": "2026-12-27T16:00:00+00:00",
-    "XRP-USD": "2026-12-27T16:00:00+00:00",
-    "AVAX-USD": "2026-12-27T16:00:00+00:00",
+    "BTC-USD": "2026-12-27T20:00:00+00:00",
+    "ETH-USD": "2026-12-27T20:00:00+00:00",
+    "SOL-USD": "2026-12-27T20:00:00+00:00",
+    "BNB-USD": "2026-12-27T20:00:00+00:00",
+    "XRP-USD": "2026-12-27T20:00:00+00:00",
+    "AVAX-USD": "2026-12-27T20:00:00+00:00",
     "EURUSD=X": "2026-12-25T22:00:00+00:00",
     "GBPUSD=X": "2026-12-25T22:00:00+00:00",
     "USDJPY=X": "2026-12-25T08:00:00+00:00",
@@ -62,6 +62,84 @@
     "GLD": "2026-12-24T16:30:00+00:00"
   },
   "recent_signals": [
+    {
+      "strategy_id": "STOCH_RSI_MOM",
+      "symbol": "AVAX-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T20:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.435,
+      "threshold": 0.48,
+      "status": "REJECTED",
+      "entry": 5.756,
+      "sl": 5.84232,
+      "tp2": 5.57474
+    },
+    {
+      "strategy_id": "ZSCORE_REV",
+      "symbol": "ETH-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T18:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.634,
+      "threshold": 0.58,
+      "status": "APPROVED",
+      "entry": 1606.66,
+      "sl": 1628.36,
+      "tp2": 1563.27
+    },
+    {
+      "strategy_id": "SESSION_ORB",
+      "symbol": "XRP-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T20:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.418,
+      "threshold": 0.5,
+      "status": "REJECTED",
+      "entry": 0.799,
+      "sl": 0.81061,
+      "tp2": 0.77113
+    },
+    {
+      "strategy_id": "ICHIMOKU_CLOUD",
+      "symbol": "XRP-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T20:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.536,
+      "threshold": 0.48,
+      "status": "APPROVED",
+      "entry": 0.799,
+      "sl": 0.81172,
+      "tp2": 0.76721
+    },
+    {
+      "strategy_id": "VWAP_ENGULF",
+      "symbol": "XRP-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T20:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.473,
+      "threshold": 0.48,
+      "status": "REJECTED",
+      "entry": 0.799,
+      "sl": 0.80978,
+      "tp2": 0.77636
+    },
+    {
+      "strategy_id": "ICT_SMC_ML",
+      "symbol": "AVAX-USD",
+      "market": "CRYPTO",
+      "bar_time": "2026-12-27T20:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.518,
+      "threshold": 0.52,
+      "status": "REJECTED",
+      "entry": 5.793,
+      "sl": 5.85695,
+      "tp2": 5.534
+    },
     {
       "strategy_id": "MACD_SUPERTREND",
       "symbol": "XRP-USD",
@@ -763,84 +841,6 @@
       "entry": 80.91,
       "sl": 81.636,
       "tp2": 79.385
-    },
-    {
-      "strategy_id": "ZSCORE_REV",
-      "symbol": "SI=F",
-      "market": "METALS",
-      "bar_time": "2026-12-24T03:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.526,
-      "threshold": 0.48,
-      "status": "APPROVED",
-      "entry": 42.405,
-      "sl": 42.928,
-      "tp2": 41.36
-    },
-    {
-      "strategy_id": "ZSCORE_REV",
-      "symbol": "AUDUSD=X",
-      "market": "FOREX",
-      "bar_time": "2026-12-24T06:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.566,
-      "threshold": 0.48,
-      "status": "REJECTED",
-      "entry": 0.65168,
-      "sl": 0.65298,
-      "tp2": 0.64907
-    },
-    {
-      "strategy_id": "SESSION_ORB",
-      "symbol": "USDCHF=X",
-      "market": "FOREX",
-      "bar_time": "2026-12-24T08:00:00+00:00",
-      "direction": 1,
-      "ai_win_prob": 0.444,
-      "threshold": 0.48,
-      "status": "REJECTED",
-      "entry": 0.86525,
-      "sl": 0.86352,
-      "tp2": 0.8694
-    },
-    {
-      "strategy_id": "RSI2_CONNORS",
-      "symbol": "SI=F",
-      "market": "METALS",
-      "bar_time": "2026-12-24T03:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.504,
-      "threshold": 0.48,
-      "status": "APPROVED",
-      "entry": 42.405,
-      "sl": 42.928,
-      "tp2": 41.412
-    },
-    {
-      "strategy_id": "RSI2_CONNORS",
-      "symbol": "ITC.NS",
-      "market": "INDIA",
-      "bar_time": "2026-12-24T06:45:00+00:00",
-      "direction": 1,
-      "ai_win_prob": 0.439,
-      "threshold": 0.48,
-      "status": "REJECTED",
-      "entry": 298.2,
-      "sl": 294.899,
-      "tp2": 304.471
-    },
-    {
-      "strategy_id": "VWAP_ENGULF",
-      "symbol": "CL=F",
-      "market": "METALS",
-      "bar_time": "2026-12-24T02:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.492,
-      "threshold": 0.48,
-      "status": "APPROVED",
-      "entry": 81.1,
-      "sl": 81.796,
-      "tp2": 79.637
     }
   ],
   "strategy_portfolios": {
@@ -985,8 +985,8 @@
         "AVAX-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-27T10:00:00+00:00",
-          "last_checked_bar": "2026-12-27T16:00:00+00:00",
-          "bars_held": 7,
+          "last_checked_bar": "2026-12-27T20:00:00+00:00",
+          "bars_held": 11,
           "direction": -1,
           "entry": 5.771,
           "initial_sl": 5.84505,
@@ -1465,7 +1465,20 @@
       "gross_profit": 700.09,
       "gross_loss": 633.4,
       "open_positions": {},
-      "pending_orders": {},
+      "pending_orders": {
+        "XRP-USD": {
+          "order_type": "MARKET_NEXT_OPEN",
+          "market": "CRYPTO",
+          "created_bar_time": "2026-12-27T20:00:00+00:00",
+          "last_checked_bar": "2026-12-27T20:00:00+00:00",
+          "bars_elapsed": 0,
+          "direction": -1,
+          "entry": 0.799,
+          "sl": 0.81172,
+          "tp2": 0.76721,
+          "ai_win_prob": 0.536
+        }
+      },
       "recent_trades": [
         {
           "symbol": "ETH-USD",
@@ -1540,8 +1553,8 @@
         "AVAX-USD": {
           "market": "CRYPTO",
           "entry_time": "2026-12-27T10:00:00+00:00",
-          "last_checked_bar": "2026-12-27T16:00:00+00:00",
-          "bars_held": 7,
+          "last_checked_bar": "2026-12-27T20:00:00+00:00",
+          "bars_held": 11,
           "direction": -1,
           "entry": 5.771,
           "initial_sl": 5.84166,
@@ -1761,6 +1774,27 @@
           "remaining_qty": 6.773361,
           "realized_gross": 0.0,
           "realized_fees": 7.415204589140845,
+          "tp1_hit": false,
+          "be_activated": false
+        },
+        "ETH-USD": {
+          "market": "CRYPTO",
+          "entry_time": "2026-12-27T19:00:00+00:00",
+          "last_checked_bar": "2026-12-27T20:00:00+00:00",
+          "bars_held": 2,
+          "direction": -1,
+          "entry": 1606.33997,
+          "initial_sl": 1628.35602,
+          "sl": 1628.35602,
+          "tp2": 1563.26805,
+          "initial_risk": 22.016054179687444,
+          "risk_dollars": 338.57,
+          "target_risk_dollars": 741.08,
+          "notional_inr": 24702.51,
+          "total_qty": 15.378135,
+          "remaining_qty": 15.378135,
+          "realized_gross": 0.0,
+          "realized_fees": 14.821507710168092,
           "tp1_hit": false,
           "be_activated": false
         }
@@ -2083,14 +2117,14 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 335040,
-    "htf_aligned": 335040,
-    "raw_setups": 51809,
-    "approved": 19981,
-    "filled": 51809,
-    "wins": 25452,
-    "live_signals_approved": 20,
-    "live_fills": 90,
+    "candles_scanned": 334185,
+    "htf_aligned": 334185,
+    "raw_setups": 51690,
+    "approved": 20062,
+    "filled": 51690,
+    "wins": 25371,
+    "live_signals_approved": 19,
+    "live_fills": 91,
     "live_wins": 33,
     "market_counts": {
       "INDIA": 8,
@@ -2100,66 +2134,66 @@
       "METALS": 4
     },
     "weekday_counts": {
-      "Mon": 293,
-      "Tue": 269,
+      "Mon": 292,
+      "Tue": 268,
       "Wed": 312,
-      "Thu": 313,
-      "Fri": 241,
+      "Thu": 311,
+      "Fri": 248,
       "Sat": 56,
-      "Sun": 78
+      "Sun": 79
     }
   },
-  "last_run_utc": "2026-12-27T17:52:08.753571+00:00",
+  "last_run_utc": "2026-12-27T21:57:03.123450+00:00",
   "total_closed_trades": 6,
   "last_ml_summary": {
     "status": "trained",
     "gate_active": true,
     "gate_status": "ACTIVE",
     "gate_reason": "calibrated_lift",
-    "samples": 2615,
-    "active_threshold": 0.5,
+    "samples": 2608,
+    "active_threshold": 0.52,
     "purge_embargo_hours": 48,
     "threshold_method": "nested_chronological_val",
-    "oof_total_setups": 2180,
-    "oof_baseline_win_rate_pct": 50.55,
-    "oof_baseline_expectancy_r": -0.029,
-    "oof_passed_gate": 1648,
-    "oof_filtered_win_rate_pct": 50.67,
-    "oof_filtered_expectancy_r": -0.028,
+    "oof_total_setups": 2174,
+    "oof_baseline_win_rate_pct": 50.74,
+    "oof_baseline_expectancy_r": -0.028,
+    "oof_passed_gate": 1563,
+    "oof_filtered_win_rate_pct": 51.63,
+    "oof_filtered_expectancy_r": -0.023,
     "oof_by_market": {
       "CRYPTO": {
-        "oof_setups": 960,
-        "baseline_wr_pct": 50.1,
-        "ai_approved": 628,
-        "ai_wr_pct": 50.48
+        "oof_setups": 961,
+        "baseline_wr_pct": 50.05,
+        "ai_approved": 612,
+        "ai_wr_pct": 50.65
       },
       "FOREX": {
-        "oof_setups": 589,
-        "baseline_wr_pct": 48.73,
-        "ai_approved": 521,
-        "ai_wr_pct": 49.52
+        "oof_setups": 585,
+        "baseline_wr_pct": 48.89,
+        "ai_approved": 487,
+        "ai_wr_pct": 50.51
       },
       "INDIA": {
-        "oof_setups": 205,
-        "baseline_wr_pct": 56.59,
-        "ai_approved": 170,
-        "ai_wr_pct": 56.47
+        "oof_setups": 203,
+        "baseline_wr_pct": 56.65,
+        "ai_approved": 162,
+        "ai_wr_pct": 55.56
       },
       "METALS": {
-        "oof_setups": 268,
-        "baseline_wr_pct": 48.51,
-        "ai_approved": 206,
-        "ai_wr_pct": 49.03
+        "oof_setups": 269,
+        "baseline_wr_pct": 49.44,
+        "ai_approved": 193,
+        "ai_wr_pct": 51.81
       },
       "US": {
-        "oof_setups": 158,
-        "baseline_wr_pct": 55.7,
-        "ai_approved": 123,
-        "ai_wr_pct": 51.22
+        "oof_setups": 156,
+        "baseline_wr_pct": 56.41,
+        "ai_approved": 109,
+        "ai_wr_pct": 55.96
       }
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83942,
-  "history_1h_bars": 335040
+  "history_daily_bars": 83943,
+  "history_1h_bars": 334185
 }
