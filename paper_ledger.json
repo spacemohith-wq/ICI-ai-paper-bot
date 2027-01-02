@@ -7,28 +7,15 @@
     "BNB-USD": {
       "order_type": "LIMIT",
       "market": "CRYPTO",
-      "created_bar_time": "2027-01-01T21:00:00+00:00",
-      "last_checked_bar": "2027-01-02T04:00:00+00:00",
-      "bars_elapsed": 7,
+      "created_bar_time": "2027-01-02T12:00:00+00:00",
+      "last_checked_bar": "2027-01-02T12:00:00+00:00",
+      "bars_elapsed": 0,
       "direction": -1,
-      "entry": 463.07999,
-      "sl": 467.02716,
-      "tp2": 451.26999,
-      "ai_win_prob": 0.508,
-      "gate_active": true
-    },
-    "XRP-USD": {
-      "order_type": "LIMIT",
-      "market": "CRYPTO",
-      "created_bar_time": "2027-01-01T20:00:00+00:00",
-      "last_checked_bar": "2027-01-02T04:00:00+00:00",
-      "bars_elapsed": 8,
-      "direction": -1,
-      "entry": 0.7475,
-      "sl": 0.75674,
-      "tp2": 0.7244,
-      "ai_win_prob": 0.516,
-      "gate_active": true
+      "entry": 448.23399,
+      "sl": 451.71245,
+      "tp2": 439.53786,
+      "ai_win_prob": 0.487,
+      "gate_active": false
     }
   },
   "open_positions": {
@@ -92,12 +79,12 @@
     "TSLA": "2026-12-31T20:30:00+00:00",
     "SPY": "2026-12-31T20:30:00+00:00",
     "QQQ": "2026-12-31T20:30:00+00:00",
-    "BTC-USD": "2027-01-02T04:00:00+00:00",
-    "ETH-USD": "2027-01-02T04:00:00+00:00",
-    "SOL-USD": "2027-01-02T04:00:00+00:00",
-    "BNB-USD": "2027-01-02T04:00:00+00:00",
-    "XRP-USD": "2027-01-02T04:00:00+00:00",
-    "AVAX-USD": "2027-01-02T04:00:00+00:00",
+    "BTC-USD": "2027-01-02T12:00:00+00:00",
+    "ETH-USD": "2027-01-02T12:00:00+00:00",
+    "SOL-USD": "2027-01-02T12:00:00+00:00",
+    "BNB-USD": "2027-01-02T12:00:00+00:00",
+    "XRP-USD": "2027-01-02T12:00:00+00:00",
+    "AVAX-USD": "2027-01-02T12:00:00+00:00",
     "EURUSD=X": "2027-01-01T22:00:00+00:00",
     "GBPUSD=X": "2027-01-01T22:00:00+00:00",
     "USDJPY=X": "2027-01-01T21:00:00+00:00",
@@ -110,6 +97,58 @@
     "GLD": "2026-12-31T20:30:00+00:00"
   },
   "recent_signals": [
+    {
+      "strategy_id": "SESSION_ORB",
+      "symbol": "AVAX-USD",
+      "market": "CRYPTO",
+      "bar_time": "2027-01-02T12:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.443,
+      "threshold": 0.5,
+      "status": "REJECTED",
+      "entry": 5.253,
+      "sl": 5.3614,
+      "tp2": 4.99283
+    },
+    {
+      "strategy_id": "VWAP_ENGULF",
+      "symbol": "BNB-USD",
+      "market": "CRYPTO",
+      "bar_time": "2027-01-02T12:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.454,
+      "threshold": 0.52,
+      "status": "REJECTED",
+      "entry": 447.52,
+      "sl": 453.077,
+      "tp2": 435.85
+    },
+    {
+      "strategy_id": "ORB_DONCHIAN",
+      "symbol": "AVAX-USD",
+      "market": "CRYPTO",
+      "bar_time": "2027-01-02T12:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.495,
+      "threshold": 0.52,
+      "status": "REJECTED",
+      "entry": 5.253,
+      "sl": 5.36915,
+      "tp2": 4.95102
+    },
+    {
+      "strategy_id": "ICT_SMC_ML",
+      "symbol": "BNB-USD",
+      "market": "CRYPTO",
+      "bar_time": "2027-01-02T12:00:00+00:00",
+      "direction": -1,
+      "ai_win_prob": 0.487,
+      "threshold": 0.0,
+      "status": "GATE_OFF",
+      "entry": 448.234,
+      "sl": 451.712,
+      "tp2": 439.538
+    },
     {
       "strategy_id": "ICHIMOKU_CLOUD",
       "symbol": "AVAX-USD",
@@ -837,58 +876,6 @@
       "entry": 1585.66,
       "sl": 1621.6,
       "tp2": 1499.41
-    },
-    {
-      "strategy_id": "ORB_DONCHIAN",
-      "symbol": "USDCHF=X",
-      "market": "FOREX",
-      "bar_time": "2026-12-31T16:00:00+00:00",
-      "direction": 1,
-      "ai_win_prob": 0.471,
-      "threshold": 0.52,
-      "status": "REJECTED",
-      "entry": 0.87358,
-      "sl": 0.87093,
-      "tp2": 0.88047
-    },
-    {
-      "strategy_id": "ORB_DONCHIAN",
-      "symbol": "USDCAD=X",
-      "market": "FOREX",
-      "bar_time": "2026-12-31T18:00:00+00:00",
-      "direction": 1,
-      "ai_win_prob": 0.426,
-      "threshold": 0.52,
-      "status": "REJECTED",
-      "entry": 1.44581,
-      "sl": 1.44228,
-      "tp2": 1.45499
-    },
-    {
-      "strategy_id": "ORB_DONCHIAN",
-      "symbol": "EURUSD=X",
-      "market": "FOREX",
-      "bar_time": "2026-12-31T16:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.513,
-      "threshold": 0.52,
-      "status": "REJECTED",
-      "entry": 1.05574,
-      "sl": 1.05815,
-      "tp2": 1.04948
-    },
-    {
-      "strategy_id": "ORB_DONCHIAN",
-      "symbol": "AVAX-USD",
-      "market": "CRYPTO",
-      "bar_time": "2026-12-31T16:00:00+00:00",
-      "direction": -1,
-      "ai_win_prob": 0.417,
-      "threshold": 0.52,
-      "status": "REJECTED",
-      "entry": 5.464,
-      "sl": 5.60846,
-      "tp2": 5.08841
     }
   ],
   "strategy_portfolios": {
@@ -947,28 +934,15 @@
         "BNB-USD": {
           "order_type": "LIMIT",
           "market": "CRYPTO",
-          "created_bar_time": "2027-01-01T21:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_elapsed": 7,
+          "created_bar_time": "2027-01-02T12:00:00+00:00",
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_elapsed": 0,
           "direction": -1,
-          "entry": 463.07999,
-          "sl": 467.02716,
-          "tp2": 451.26999,
-          "ai_win_prob": 0.508,
-          "gate_active": true
-        },
-        "XRP-USD": {
-          "order_type": "LIMIT",
-          "market": "CRYPTO",
-          "created_bar_time": "2027-01-01T20:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_elapsed": 8,
-          "direction": -1,
-          "entry": 0.7475,
-          "sl": 0.75674,
-          "tp2": 0.7244,
-          "ai_win_prob": 0.516,
-          "gate_active": true
+          "entry": 448.23399,
+          "sl": 451.71245,
+          "tp2": 439.53786,
+          "ai_win_prob": 0.487,
+          "gate_active": false
         }
       },
       "recent_trades": [
@@ -1229,36 +1203,23 @@
     },
     "FIBO_GOLDEN_POCKET": {
       "initial_capital": 100000.0,
-      "equity": 101009.15,
-      "closed_trades": 6,
-      "wins": 5,
-      "gross_profit": 1536.31,
+      "equity": 101717.16,
+      "closed_trades": 7,
+      "wins": 6,
+      "gross_profit": 2244.32,
       "gross_loss": 527.16,
-      "open_positions": {
-        "AVAX-USD": {
-          "market": "CRYPTO",
-          "entry_time": "2027-01-01T22:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 7,
-          "direction": -1,
-          "entry": 5.517,
-          "initial_sl": 5.62649,
-          "sl": 5.517,
-          "tp2": 5.25763,
-          "initial_risk": 0.10948980163574262,
-          "risk_dollars": 498.76,
-          "target_risk_dollars": 753.95,
-          "notional_inr": 25131.77,
-          "total_qty": 4555.332445,
-          "remaining_qty": 1594.36635575,
-          "realized_gross": 324.1955897621431,
-          "realized_fees": 24.685934596386154,
-          "tp1_hit": true,
-          "be_activated": true
-        }
-      },
+      "open_positions": {},
       "pending_orders": {},
       "recent_trades": [
+        {
+          "symbol": "AVAX-USD",
+          "market": "CRYPTO",
+          "exit_time": "2027-01-02T12:00:00+00:00",
+          "direction": -1,
+          "r_multiple": 0.939,
+          "net_pnl": 708.01,
+          "exit_reason": "TP2_RUNNER"
+        },
         {
           "symbol": "XRP-USD",
           "market": "CRYPTO",
@@ -1498,36 +1459,23 @@
     },
     "ORB_DONCHIAN": {
       "initial_capital": 100000.0,
-      "equity": 98852.37,
-      "closed_trades": 11,
-      "wins": 4,
-      "gross_profit": 1668.77,
+      "equity": 99085.99,
+      "closed_trades": 12,
+      "wins": 5,
+      "gross_profit": 1902.39,
       "gross_loss": 2816.4,
-      "open_positions": {
-        "BNB-USD": {
-          "market": "CRYPTO",
-          "entry_time": "2027-01-01T23:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 6,
-          "direction": -1,
-          "entry": 450.29001,
-          "initial_sl": 457.55401,
-          "sl": 450.29001,
-          "tp2": 431.4036,
-          "initial_risk": 7.26400145507813,
-          "risk_dollars": 398.67,
-          "target_risk_dollars": 741.39,
-          "notional_inr": 24713.09,
-          "total_qty": 54.882613,
-          "remaining_qty": 21.9530452,
-          "realized_gross": 263.1204712557228,
-          "realized_fees": 23.56669633166376,
-          "tp1_hit": true,
-          "be_activated": true
-        }
-      },
+      "open_positions": {},
       "pending_orders": {},
       "recent_trades": [
+        {
+          "symbol": "BNB-USD",
+          "market": "CRYPTO",
+          "exit_time": "2027-01-02T11:00:00+00:00",
+          "direction": -1,
+          "r_multiple": 0.315,
+          "net_pnl": 233.62,
+          "exit_reason": "TP1_BE_EXIT"
+        },
         {
           "symbol": "EURUSD=X",
           "market": "FOREX",
@@ -1963,8 +1911,8 @@
         "BTC-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-01T22:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 7,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 15,
           "direction": -1,
           "entry": 47761.10938,
           "initial_sl": 48613.60316,
@@ -2015,8 +1963,8 @@
         "ETH-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-02T03:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 2,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 10,
           "direction": -1,
           "entry": 1542.90002,
           "initial_sl": 1577.35529,
@@ -2036,8 +1984,8 @@
         "SOL-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-02T03:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 2,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 10,
           "direction": -1,
           "entry": 57.87,
           "initial_sl": 59.36271,
@@ -2283,8 +2231,8 @@
         "BTC-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-01T22:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 7,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 15,
           "direction": -1,
           "entry": 47761.10938,
           "initial_sl": 48575.95127,
@@ -2304,23 +2252,23 @@
         "XRP-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-01T23:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 6,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 14,
           "direction": -1,
           "entry": 0.7291,
           "initial_sl": 0.74193,
-          "sl": 0.74193,
+          "sl": 0.7291,
           "tp2": 0.69899,
           "initial_risk": 0.012830011062622049,
           "risk_dollars": 434.58,
           "target_risk_dollars": 740.88,
           "notional_inr": 24696.07,
           "total_qty": 33871.996811,
-          "remaining_qty": 33871.996811,
-          "realized_gross": 0.0,
-          "realized_fees": 14.817643500112199,
-          "tp1_hit": false,
-          "be_activated": false
+          "remaining_qty": 11855.198883849996,
+          "realized_gross": 296.59954901729014,
+          "realized_fees": 24.271152191912865,
+          "tp1_hit": true,
+          "be_activated": true
         }
       },
       "pending_orders": {},
@@ -2863,8 +2811,8 @@
         "BTC-USD": {
           "market": "CRYPTO",
           "entry_time": "2027-01-01T22:00:00+00:00",
-          "last_checked_bar": "2027-01-02T04:00:00+00:00",
-          "bars_held": 7,
+          "last_checked_bar": "2027-01-02T12:00:00+00:00",
+          "bars_held": 15,
           "direction": -1,
           "entry": 47761.10938,
           "initial_sl": 48651.25504,
@@ -2960,15 +2908,15 @@
     }
   },
   "signal_funnel": {
-    "candles_scanned": 334926,
-    "htf_aligned": 334926,
-    "raw_setups": 51896,
-    "approved": 18534,
-    "filled": 51896,
-    "wins": 25528,
+    "candles_scanned": 334974,
+    "htf_aligned": 334974,
+    "raw_setups": 51897,
+    "approved": 18537,
+    "filled": 51897,
+    "wins": 25527,
     "live_signals_approved": 24,
     "live_fills": 193,
-    "live_wins": 91,
+    "live_wins": 93,
     "market_counts": {
       "INDIA": 8,
       "US": 8,
@@ -2986,7 +2934,7 @@
       "Sun": 78
     }
   },
-  "last_run_utc": "2027-01-02T05:08:13.664093+00:00",
+  "last_run_utc": "2027-01-02T13:11:10.881729+00:00",
   "total_closed_trades": 15,
   "last_ml_summary": {
     "status": "gate_off",
@@ -3037,6 +2985,6 @@
     }
   },
   "watched_count": 32,
-  "history_daily_bars": 83951,
-  "history_1h_bars": 334926
+  "history_daily_bars": 83965,
+  "history_1h_bars": 334974
 }
